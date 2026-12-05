@@ -1,0 +1,106 @@
+{
+  "key": "group_vp_contact_page",
+  "title": "Contact Us page",
+  "fields": [
+    {
+      "name": "contact_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "layouts": {
+        "layout_vp_contact_hero": {
+          "key": "layout_vp_contact_hero",
+          "name": "contact_hero",
+          "label": "Contact introduction",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "eyebrow",
+              "label": "Introductory label",
+              "type": "text",
+              "key": "field_vp_contact_hero_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1,
+              "key": "field_vp_contact_hero_heading"
+            },
+            {
+              "name": "body",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "key": "field_vp_contact_hero_body"
+            }
+          ]
+        },
+        "layout_vp_contact_form": {
+          "key": "layout_vp_contact_form",
+          "name": "contact_form",
+          "label": "Enquiry form and contact details",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1,
+              "key": "field_vp_contact_form_heading"
+            },
+            {
+              "name": "fluent_form",
+              "label": "Enquiry form",
+              "type": "select",
+              "choices": {},
+              "allow_null": 1,
+              "ui": 1,
+              "key": "field_vp_contact_form_fluent_form",
+              "instructions": "Leave empty to use Contact Us. Edit fields, notifications and confirmations in Fluent Forms."
+            },
+            {
+              "name": "contact_heading",
+              "label": "Contact details heading",
+              "type": "text",
+              "instructions": "Address, phone, email and social links come from Theme Settings.",
+              "key": "field_vp_contact_form_contact_heading"
+            },
+            {
+              "name": "notice_label",
+              "label": "Privacy notice link label",
+              "type": "text",
+              "key": "field_vp_contact_form_notice_label"
+            },
+            {
+              "name": "notice_url",
+              "label": "Privacy notice URL",
+              "type": "url",
+              "instructions": "Leave empty to use the published WordPress privacy policy.",
+              "key": "field_vp_contact_form_notice_url"
+            }
+          ]
+        }
+      },
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "key": "field_vp_contact_contact_sections"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-contact-us.php"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "menu_order": -10,
+  "modified": 1796515200,
+  "hide_on_screen": [
+    "the_content"
+  ]
+}

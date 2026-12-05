@@ -1,0 +1,194 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-pad-16-16-16-16 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-48 sd-pad-48-54-48-54 sd-round-20 sd-bg-001c56 sd-navy-panel",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full sd-spread sd-align-center",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-gap-32",
+              "children": [
+                {
+                  "tag": "h2",
+                  "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-ffffff sd-center",
+                  "style_field": "appearance",
+                  "styles": {
+                    "1": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-ffffff sd-center",
+                    "2": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-ff9a15 sd-center"
+                  },
+                  "kind": "text",
+                  "field": "heading"
+                },
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-20",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-420 sd-spread sd-align-center sd-pad-32-32-32-32 sd-round-20 sd-bg-80808026 sd-border-glass liquid-glass sd-resource sd-link-assessment",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-layer-icon sd-w-200 sd-symbol-200",
+                          "children": [
+                            {
+                              "tag": "figure",
+                              "class": "wp-block-image size-full sd-icon sd-w-180 sd-icon-180",
+                              "kind": "icon",
+                              "asset": "group-1-a78285.svg"
+                            },
+                            {
+                              "tag": "figure",
+                              "class": "wp-block-image size-full sd-icon sd-w-90 sd-icon-90",
+                              "kind": "icon",
+                              "asset": "button-primary-basil-document-solid-f7c1fc.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-18-600-125 sd-ink-fff9f9 sd-center",
+                          "kind": "text",
+                          "field": "label_assessment"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-420 sd-spread sd-align-center sd-pad-32-32-32-32 sd-round-20 sd-bg-80808026 sd-border-glass liquid-glass sd-resource sd-link-profile",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-layer-icon sd-w-200 sd-symbol-200",
+                          "children": [
+                            {
+                              "tag": "figure",
+                              "class": "wp-block-image size-full sd-icon sd-w-180 sd-icon-180",
+                              "kind": "icon",
+                              "asset": "group-1-a78285.svg"
+                            },
+                            {
+                              "tag": "figure",
+                              "class": "wp-block-image size-full sd-icon sd-w-90 sd-icon-90",
+                              "kind": "icon",
+                              "asset": "button-primary-basil-document-solid-f7c1fc.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-18-600-125 sd-ink-fff9f9 sd-center",
+                          "kind": "text",
+                          "field": "label_profile"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-420 sd-spread sd-align-center sd-pad-32-32-32-32 sd-round-20 sd-bg-80808026 sd-border-glass liquid-glass sd-resource sd-link-digital",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-layer-icon sd-w-200 sd-symbol-200",
+                          "children": [
+                            {
+                              "tag": "figure",
+                              "class": "wp-block-image size-full sd-icon sd-w-180 sd-icon-180",
+                              "kind": "icon",
+                              "asset": "group-1-a78285.svg"
+                            },
+                            {
+                              "tag": "figure",
+                              "class": "wp-block-image size-full sd-icon sd-w-90 sd-icon-90",
+                              "kind": "icon",
+                              "asset": "heroicons-user-group-solid-31e356.svg"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-18-600-125 sd-ink-fff9f9 sd-center",
+                          "kind": "text",
+                          "field": "label_digital"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-w-458 sd-gap-24 sd-resource-contacts",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-w-116 sd-align-center sd-gap-8 sd-link-email",
+              "children": [
+                {
+                  "tag": "figure",
+                  "class": "wp-block-image size-full sd-icon sd-icon-24",
+                  "kind": "icon",
+                  "asset": "griddy-icons-email-fast-85ba25.svg"
+                },
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-84 sd-type-16-400-125 sd-ink-ffffff sd-center",
+                  "kind": "text",
+                  "field": "label_email",
+                  "presentation": "sd-tracked"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-w-101 sd-align-center sd-gap-8 sd-link-podcast",
+              "children": [
+                {
+                  "tag": "figure",
+                  "class": "wp-block-image size-full sd-icon sd-icon-24",
+                  "kind": "icon",
+                  "asset": "andrsrxn-podcast-7717b4.svg"
+                },
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-69 sd-type-16-400-125 sd-ink-ffffff sd-center",
+                  "kind": "text",
+                  "field": "label_podcast",
+                  "presentation": "sd-tracked"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-w-145 sd-align-center sd-gap-8 sd-link-chat",
+              "children": [
+                {
+                  "tag": "figure",
+                  "class": "wp-block-image size-full sd-icon sd-icon-24",
+                  "kind": "icon",
+                  "asset": "carbon-chat-41d1dc.svg"
+                },
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-113 sd-type-16-400-125 sd-ink-ffffff sd-center",
+                  "kind": "text",
+                  "field": "label_chat",
+                  "presentation": "sd-tracked"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

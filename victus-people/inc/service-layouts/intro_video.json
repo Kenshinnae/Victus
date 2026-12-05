@@ -1,0 +1,38 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-64 sd-pad-96-70-96-70 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-32 sd-pad-0-200-0-200",
+      "presentation": "sd-center",
+      "children": [
+        {
+          "tag": "h2",
+          "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+          "kind": "text",
+          "field": "heading"
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full sd-gap-16",
+          "children": [
+            {
+              "kind": "paragraphs",
+              "tag": "p",
+              "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+              "field": "copy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "figure",
+      "class": "wp-block-image size-full sd-image sd-w-1096 sd-ratio-1776 sd-media-rounded",
+      "kind": "image",
+      "field": "photo",
+      "url": "image_link"
+    }
+  ]
+}

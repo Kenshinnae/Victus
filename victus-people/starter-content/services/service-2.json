@@ -1,0 +1,236 @@
+[
+    {
+        "acf_fc_layout": "results",
+        "heading": "How to build \na High-Performing Team?",
+        "title": "Client Satisfaction Score",
+        "number": "10.4%",
+        "description": "+",
+        "description_2": "Improvement in team performance across 20 dimensions, in 90 days",
+        "description_3": "80 %",
+        "description_4": "+",
+        "description_5": "Faster sales closure across the team",
+        "number_2": "100%",
+        "description_6": "Team members report stronger communication",
+        "description_7": "Data from our 2025 pilot engagement with a client team in Bangkok. \n*Disclaimer: Team performance results vary by team and engagement depth."
+    },
+    {
+        "acf_fc_layout": "team_practices",
+        "heading": "What High Performing Teams Actually Do",
+        "description": "High functioning teams aren’t built on talent alone, they’re built on habits. You can spot a high-performing team by watching it work. 5 behaviours show up consistently",
+        "points": [
+            {
+                "description": "People share ideas, concerns, and mistakes without fear of being judged"
+            },
+            {
+                "description": "Roles, priorities, and expectations are clear and actually followed"
+            },
+            {
+                "description": "Information flows freely; disagreement stays constructive"
+            },
+            {
+                "description": "Members follow through, deliver reliably, and support each other under pressure"
+            },
+            {
+                "description": "The team adapts, learns, and moves forward together when things change"
+            }
+        ],
+        "description_2": "If fewer than 5 of these are true for your team right now, you’re in the right place.",
+        "photo": "@media:team-development-workshop",
+        "image_link": ""
+    },
+    {
+        "acf_fc_layout": "team_modules",
+        "eyebrow": "Our Modules",
+        "heading": "For Building High-Performing Teams",
+        "description": "Each module is a standalone masterclass for building and leading effective teams, half-day or full-day, with its own framework and its own deliverables. Most teams start with one. Teams ready for deeper, measurable change bundle them into our 90-day Journey.",
+        "modules": [
+            {
+                "icon": "grommet-icons-group-29e01b.svg",
+                "title": "TEAM effectiveness",
+                "sequence": "Module 1 of 3 in the 90-Day Journey",
+                "audience": "For: Teams that are capable but not clicking",
+                "label": "Framework:",
+                "framework": "Insights Discovery® + Lencioni’s Five Dysfunctions of a Team\n\nYour team maps the team wheel, assesses performance against goals, and has an honest conversation about which behaviours are helping and which are getting in the way",
+                "label_2": "Outcome:",
+                "outcome": "A shared language for the team + team level commitments that everyone owns.",
+                "copy": "<p>Format:</p>\n<p>Half-day or full-day | In-person or virtual</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            },
+            {
+                "icon": "hugeicons-team-work-977bd7.svg",
+                "title": "Building Team Norms & Internal Alignment",
+                "sequence": "Module 2 of 3 in the 90-Day Journey",
+                "audience": "For: Teams where everyone’s busy but no one’s rowing together",
+                "label": "Framework:",
+                "framework": "Rockefeller Quarterly Theme framework + Vanessa Druskat’s Team Emotional Intelligence Norms",
+                "label_2": "Outcome:",
+                "outcome": "A written Team Charter with the norms the team has chosen for how decisions get made, disagreements handled, and commitments kept.",
+                "copy": "<p>Format:</p>\n<p>Half-day or Full-day |  In-person</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            },
+            {
+                "icon": "streamline-ultimate-workflow-teamwork-fistbum-1a95b2.svg",
+                "title": "Stakeholder Management",
+                "sequence": "Module 3 of 3 in the 90-Day Journey",
+                "audience": "For: Teams that work well together but need to drive greater impact across the organisation.",
+                "label": "Framework:",
+                "framework": "Stakeholder Management Framework \n\nYour team identifies the relationships that matter most, builds a clear picture of where to focus, and develops the skills to influence and lead regardless of where they sit in the organisation",
+                "label_2": "Outcome:",
+                "outcome": "A completed stakeholder map and a personal influence plan to manage the relationships that drive team success.",
+                "copy": "<p>Format:</p>\n<p>Half-day |  In-person or virtual.</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "gallery",
+        "photos": [
+            "@media:building-high-performing-teams-training-workshop",
+            "@media:building-high-performing-teams-training-workshop-458ca8",
+            "@media:building-high-performing-teams-training-workshop-4d30a7",
+            "@media:building-high-performing-teams-training-workshop-2c306c",
+            "@media:building-high-performing-teams-training-workshop-cc5cc4",
+            "@media:building-high-performing-teams-training-workshop-de19b4",
+            "@media:building-high-performing-teams-training-workshop-250ca6",
+            "@media:building-high-performing-teams-training-workshop-8c7abe"
+        ]
+    },
+    {
+        "acf_fc_layout": "programme_steps",
+        "heading": "<span style=\"color:#ff9a15;font-weight:600\">In </span><span style=\"color:#ff9a15;font-weight:600;font-size:1.3333em\">90</span><span style=\"color:#ff9a15;font-weight:600\"> Days,</span> <br>High-Performing Team Journey",
+        "title": "Mix & Match Or Go Deep",
+        "description": "Most teams start with one module. Teams ready for change that sticks bundle all three into our 90-Day High Performing Teams Journey.\nA single masterclass sparks change. Change that lasts needs reinforcement, measurement, and coaching between sessions. That’s what the Journey adds.",
+        "items": [
+            {
+                "number": "01",
+                "title": "Program kick off",
+                "description": "<ul><li>Performance Assessment</li><li>Insights® Discovery® Profile</li><li>Focus Group with key stakeholders / 360 degree interview</li></ul>"
+            },
+            {
+                "number": "02",
+                "title": "Program, Built Around Your Needs",
+                "description": "<ul><li>Insights® Personal Effectiveness</li><li>Insights® Team Effectiveness</li><li>Building Team Norms &amp; Internal Alignment</li><li>Stakeholder Management</li><li>One-on-one Leadership Coaching (ICF certified)</li></ul>"
+            },
+            {
+                "number": "03",
+                "title": "Program Follow up",
+                "description": "<ul><li>30-Day Development Tracker</li><li>Manager Toolkit</li><li>Weekly email prompts</li><li>Reflection Session</li><li>Post-Program Impact Report</li></ul>"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "trusted",
+        "heading": "Trusted by Fortune 500s",
+        "title": "Teams often struggle with accountability, miscommunication, and conflict.",
+        "description": "We give teams a tool that helps them understand why members are behaving the way they are and up-skill the team to build workplace EQ, resilience, and the habits of a high performing team.",
+        "description_2": "<ul><li>Our Chemical &amp; Gas clients used it to improve trust, psychological safety and respect among team members</li><li>Our Manufacturing clients used it to bridge cultural gaps among global teams</li><li>Our Pharmaceutical clients used it to improve interdepartmental collaboration</li></ul>",
+        "photo": "@media:team-members-using-the-insights-discovery-model",
+        "image_link": "",
+        "photo_2": "@media:how-well-does-your-team-communicate",
+        "image_link_2": ""
+    },
+    {
+        "acf_fc_layout": "how_we_work",
+        "heading": "How We Work",
+        "description": "Every engagement,single module or full Journey runs through the same five stages:",
+        "points": [
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Understand: </span>We start with a team performance assessment, a short focus group, and Insights profiles to identify where your team is strong and where it’s stuck."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Customise: </span>We tailor the content, examples, and language to your team’s industry, challenges, and communication norms."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Build: </span>Your team gains practical tools for collaboration, communication, and trust in sessions designed for application."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Embed: </span>Post-session, your team receives a 30-day behaviour tracker, manager toolkit, and best-practice guides to reinforce new behaviours."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Measure: </span>A follow-up team performance assessment and written impact report show exactly how your team has shifted."
+            }
+        ],
+        "photo": "@media:facilitated-team-workshop",
+        "image_link": ""
+    },
+    {
+        "acf_fc_layout": "why_choose",
+        "heading": "Why Choose Victus People for Building High-Performing Teams in Thailand",
+        "description": "Victus People helps organisations build and develop high-performing teams through practical, evidence-based programs designed for real workplace challenges. Based in Bangkok and working with organisations across Thailand and APAC, we combine global frameworks with an understanding of how multicultural teams work in the region.",
+        "appearance": "2",
+        "appearance_2": "2",
+        "points": [
+            {
+                "description": "Proven results. Our 2025 pilot engagement showed a +10.4% improvement in team performance across 20 dimensions."
+            },
+            {
+                "description": "A structured 90-day approach.Building high-performing teams takes more than a one-off workshop. Our 90-day journey combines three focused masterclasses with practical application between sessions, giving teams time to turn new ideas into everyday behaviours."
+            },
+            {
+                "description": "Trusted across industries.Chemical, manufacturing, and pharmaceutical clients."
+            },
+            {
+                "description": "Built for Thailand and APAC. Sessions in English, Thai, or bilingual, for multicultural teams."
+            },
+            {
+                "description": "Based in Bangkok, working nationwide. In-person or virtual delivery anywhere in Thailand or APAC, with a team that can scale a rollout across offices, provinces, or regions."
+            }
+        ],
+        "appearance_3": "1",
+        "photo": "@media:victus-people-workshop-in-thailand",
+        "image_link": ""
+    },
+    {
+        "acf_fc_layout": "faq",
+        "eyebrow": "FAQs",
+        "heading": "Good Questions. \nHonest Answers.",
+        "questions": [
+            {
+                "question": "Can we start with one module, or do we have to commit to the Journey?",
+                "answer": "<p class=\"sd-body\">Most teams begin with Beginning the Journey workshop. Teams ready for measurable, lasting change bundle all three into the 90-Day Journey. You’re not locked into a path. Each module delivers its own value.</p>"
+            },
+            {
+                "question": "How long is each masterclass?",
+                "answer": "<p class=\"sd-body\">Half-day or full-day, depending on the module and your team’s depth. Typical sessions run 4 to 7 hours. We design around your team’s calendar.</p>"
+            },
+            {
+                "question": "We're a leadership team, does this work for us, or just for functional teams?",
+                "answer": "<p class=\"sd-body\">Yes. The same frameworks apply at every level. We’ve worked with executive teams, leadership teams, and cross-functional project teams. What changes is the conversation. Leadership teams often need more time on alignment and decision-making, while operational teams often focus on handover, trust, and communication rhythm.</p>"
+            },
+            {
+                "question": "How many people can join?",
+                "answer": "<p class=\"sd-body\">Masterclasses work best with intact teams of 8–20. For larger rollouts, we run multiple sessions or phase the program across functions.</p>"
+            },
+            {
+                "question": "Is this available in Thai?",
+                "answer": "<p class=\"sd-body\">Yes. All our masterclasses can be delivered in Thai, English, or bilingual.</p>"
+            },
+            {
+                "question": "We've already done Insights Discovery®. What's next?",
+                "answer": "<p class=\"sd-body\">The obvious next step is Building Team Norms. It uses the shared language Insights Discovery® gave you and turns it into specific agreements for how your team works. From there, most teams look at Stakeholder Management &amp; Team Leadership skills to complete the program and get a full program impact report.</p>"
+            },
+            {
+                "question": "What does the 90-Day Journey cost?",
+                "answer": "<p class=\"sd-body\">Journey pricing reflects the custom design, measurement, and 1:1 coaching included. We share pricing during the consultation once we understand your team size and goals.</p>"
+            },
+            {
+                "question": "How soon can we get started?",
+                "answer": "<p class=\"sd-body\">Typical lead time is 15 days from first conversation to kickoff. During those 15 days, we complete needs analysis, focus group discussion, content customisation, profile generation and any pre-work. This can be fast-tracked if needed.</p>"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "resources",
+        "appearance": "2",
+        "heading": "RESOURCES",
+        "label_assessment": "FREE INSIGHTS® TEAM PERFORMANCE ASSESMENT",
+        "label_profile": "Sample Full Profile",
+        "label_digital": "INSIGHTS® EXPLORE DIGITAL PROFILE",
+        "label_email": "E-mail Us",
+        "label_podcast": "Podcast",
+        "label_chat": "Chat with Us"
+    }
+]

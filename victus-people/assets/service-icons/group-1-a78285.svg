@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="200" viewBox="-10 -10 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  #ring { transform-box:fill-box; transform-origin:center; animation:expand 1s ease-in-out infinite alternate; }
+  @keyframes expand { to { transform:scale(1.1111); } }
+}
+</style>
+<g id="Group 1">
+<circle id="ring" cx="90" cy="90" r="90" fill="#073AA0" fill-opacity="0.2"/>
+<circle id="Ellipse 2" cx="90.0838" cy="90" r="66.6667" fill="#073AA0"/>
+</g>
+</svg>

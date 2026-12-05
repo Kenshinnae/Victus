@@ -1,0 +1,98 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-align-center sd-pad-96-70-96-70 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-spread",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-530 sd-gap-16",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+              "kind": "text",
+              "field": "heading"
+            },
+            {
+              "tag": "p",
+              "class": "sd-text sd-full sd-type-16-600-125 sd-ink-073aa0",
+              "kind": "text",
+              "field": "subtitle"
+            },
+            {
+              "tag": "figure",
+              "class": "wp-block-image size-full sd-image sd-full sd-ratio-1011",
+              "kind": "image",
+              "field": "photo",
+              "url": "image_link"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-justify-center sd-gap-4",
+              "children": [
+                {
+                  "kind": "repeat",
+                  "item": {
+                    "tag": "div",
+                    "class": "wp-block-group sd-row sd-full sd-align-center sd-gap-16",
+                    "children": [
+                      {
+                        "tag": "figure",
+                        "class": "wp-block-image size-full sd-icon sd-icon-12",
+                        "kind": "icon",
+                        "asset": "ellipse-7-2b8e02.svg",
+                        "field": "icon"
+                      },
+                      {
+                        "tag": "p",
+                        "class": "sd-text sd-w-531 sd-type-16-400-125 sd-ink-657087",
+                        "kind": "rich",
+                        "field": "description"
+                      }
+                    ]
+                  },
+                  "field": "points"
+                }
+              ],
+              "presentation": "sd-energy-legend"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-531 sd-gap-24",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-full",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-515 sd-type-24-600-110 sd-ink-232323",
+                  "kind": "text",
+                  "field": "title"
+                }
+              ],
+              "presentation": "sd-accent-rule"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-gap-16",
+              "children": [
+                {
+                  "kind": "paragraphs",
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+                  "field": "copy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

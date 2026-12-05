@@ -1,0 +1,494 @@
+{
+  "key": "group_vp_options",
+  "title": "Site-wide settings",
+  "fields": [
+    {
+      "key": "field_vp_options_brand",
+      "label": "Header & Button",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_vp_options_header_logo",
+      "label": "Logo on the hero",
+      "name": "header_logo",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "50",
+        "class": "vp-logo-dark"
+      },
+      "instructions": "Choose a light logo for the navy background. A wide PNG or WebP works best (about 211 × 48 px at display size)."
+    },
+    {
+      "key": "field_vp_options_header_scrolled_logo",
+      "label": "Logo on the white header",
+      "name": "header_scrolled_logo",
+      "type": "image",
+      "instructions": "Choose a dark logo for the sticky header, the open mobile menu and inner pages. Leave this empty to use the footer logo.",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "50",
+        "class": ""
+      }
+    },
+    {
+      "key": "field_vp_options_header_cta_label",
+      "label": "Header button text",
+      "name": "header_cta_label",
+      "type": "text",
+      "placeholder": "Talk to a Consultant",
+      "wrapper": {
+        "width": "45",
+        "class": ""
+      },
+      "instructions": "This label appears in the desktop header and the mobile menu. Leave it empty to hide the button."
+    },
+    {
+      "key": "field_vp_options_header_cta_url",
+      "label": "Header button link",
+      "name": "header_cta_url",
+      "type": "text",
+      "instructions": "Paste a web address or enter #contact to jump to the contact details on the homepage. Leave it empty to display the button as a label.",
+      "placeholder": "#contact",
+      "wrapper": {
+        "width": "55",
+        "class": ""
+      }
+    },
+    {
+      "key": "field_vp_options_social_tab",
+      "name": "",
+      "label": "Social Links",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_vp_options_socials",
+      "label": "Social icons and links",
+      "name": "socials",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add channel",
+      "sub_fields": [
+        {
+          "key": "field_vp_options_socials_platform",
+          "label": "Icon",
+          "name": "platform",
+          "type": "select",
+          "choices": {
+            "instagram": "Instagram",
+            "tiktok": "TikTok",
+            "mail": "Email",
+            "phone": "Phone",
+            "linkedin": "LinkedIn",
+            "youtube": "YouTube",
+            "custom": "Other (upload an icon)"
+          },
+          "wrapper": {
+            "width": "30",
+            "class": ""
+          }
+        },
+        {
+          "key": "field_vp_options_socials_url",
+          "label": "Destination",
+          "name": "url",
+          "type": "text",
+          "instructions": "Paste the profile link. For Email or Phone, leave this empty to use the details in the Contact tab. Other icons appear as images until you add a link.",
+          "placeholder": "https://…",
+          "wrapper": {
+            "width": "45",
+            "class": ""
+          }
+        },
+        {
+          "key": "field_vp_options_socials_placement",
+          "name": "placement",
+          "label": "Show this icon in",
+          "type": "select",
+          "choices": {
+            "both": "Header and footer",
+            "header": "Header only",
+            "footer": "Footer only",
+            "hidden": "Hidden"
+          },
+          "default_value": "both",
+          "wrapper": {
+            "width": "25",
+            "class": ""
+          }
+        },
+        {
+          "key": "field_vp_options_socials_custom_label",
+          "name": "custom_label",
+          "label": "Channel name",
+          "type": "text",
+          "placeholder": "e.g. LINE Official Account",
+          "instructions": "Screen readers use this name to identify the link.",
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_options_socials_platform",
+                "operator": "==",
+                "value": "custom"
+              }
+            ]
+          ],
+          "required": 1,
+          "wrapper": {
+            "width": "50",
+            "class": ""
+          }
+        },
+        {
+          "key": "field_vp_options_socials_custom_icon",
+          "name": "custom_icon",
+          "label": "Channel icon",
+          "type": "image",
+          "instructions": "Choose a square icon that is easy to see on both light and dark backgrounds, such as a 96 × 96 px PNG.",
+          "return_format": "id",
+          "preview_size": "thumbnail",
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_options_socials_platform",
+                "operator": "==",
+                "value": "custom"
+              }
+            ]
+          ],
+          "required": 1,
+          "wrapper": {
+            "width": "50",
+            "class": ""
+          }
+        }
+      ],
+      "collapsed": "field_vp_options_socials_platform",
+      "instructions": "Add one row per channel. Choose an icon, paste its link and select where it appears. Drag the row numbers to change the order."
+    },
+    {
+      "key": "field_vp_options_social_new_tab",
+      "name": "social_new_tab",
+      "label": "Open social websites in a new tab",
+      "type": "true_false",
+      "ui": 1,
+      "ui_on_text": "On",
+      "ui_off_text": "Off",
+      "default_value": 0,
+      "instructions": "Email and phone links open in the visitor’s email or calling app."
+    },
+    {
+      "key": "field_vp_options_contact",
+      "label": "Contact",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_vp_options_email",
+      "label": "Contact email",
+      "name": "email",
+      "type": "email",
+      "placeholder": "hello@example.com",
+      "wrapper": {
+        "width": "50",
+        "class": ""
+      },
+      "instructions": "Shown in the footer and used by the Email icon when its destination is empty."
+    },
+    {
+      "key": "field_vp_options_phone",
+      "label": "Phone number",
+      "name": "phone",
+      "type": "text",
+      "placeholder": "+66 2 123 4567",
+      "wrapper": {
+        "width": "50",
+        "class": ""
+      },
+      "instructions": "Enter the number as you want it to appear in the footer. The Phone icon uses this number when its destination is empty."
+    },
+    {
+      "key": "field_vp_options_address",
+      "label": "Company name and address",
+      "name": "address",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "instructions": "Press Enter to start a new line in the footer contact details."
+    },
+    {
+      "key": "field_vp_options_footer_tab",
+      "name": "",
+      "label": "Footer",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_vp_options_footer_logo",
+      "label": "Footer logo",
+      "name": "footer_logo",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all",
+      "wrapper": {
+        "width": "45",
+        "class": ""
+      },
+      "instructions": "Choose a dark logo for the white footer. The white header also uses this image when its own logo field is empty."
+    },
+    {
+      "key": "field_vp_options_footer_description",
+      "label": "Text below the logo",
+      "name": "footer_description",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "wrapper": {
+        "width": "55",
+        "class": ""
+      },
+      "instructions": "Write one or two short lines introducing the company."
+    },
+    {
+      "key": "field_vp_options_footer_explore_title",
+      "name": "footer_explore_title",
+      "label": "Navigation column heading",
+      "type": "text",
+      "default_value": "Explore",
+      "wrapper": {
+        "width": "33",
+        "class": ""
+      },
+      "instructions": "Defaults to “Explore”."
+    },
+    {
+      "key": "field_vp_options_footer_services_title",
+      "name": "footer_services_title",
+      "label": "Services column heading",
+      "type": "text",
+      "default_value": "Our Service",
+      "wrapper": {
+        "width": "33",
+        "class": ""
+      },
+      "instructions": "Defaults to “Our Service”."
+    },
+    {
+      "key": "field_vp_options_footer_contact_title",
+      "name": "footer_contact_title",
+      "label": "Contact column heading",
+      "type": "text",
+      "default_value": "Let’s connect",
+      "wrapper": {
+        "width": "34",
+        "class": ""
+      },
+      "instructions": "Defaults to “Let’s connect”."
+    },
+    {
+      "key": "field_vp_options_footer_payments",
+      "name": "footer_payments",
+      "label": "Payment icons",
+      "type": "checkbox",
+      "choices": {
+        "visa": "Visa",
+        "paypal": "PayPal",
+        "stripe": "Stripe",
+        "mastercard": "Mastercard",
+        "cash": "Cash on delivery"
+      },
+      "default_value": [
+        "visa",
+        "paypal",
+        "stripe",
+        "mastercard",
+        "cash"
+      ],
+      "layout": "horizontal",
+      "return_format": "value",
+      "instructions": "Select the icons to display in the bottom bar. Clear all selections to hide them."
+    },
+    {
+      "key": "field_vp_options_copyright",
+      "label": "Copyright text",
+      "name": "copyright",
+      "type": "text",
+      "instructions": "Shown in the bottom bar alongside the legal menu."
+    },
+    {
+      "key": "field_vp_options_resources_tab",
+      "label": "Service resources",
+      "name": "resources_tab",
+      "type": "tab"
+    },
+    {
+      "key": "field_vp_options_resource_assessment",
+      "name": "resource_assessment",
+      "label": "Team performance assessment URL",
+      "type": "url",
+      "instructions": "Paste the destination or Media Library file URL for this link on all service pages. Leave empty until it is available."
+    },
+    {
+      "key": "field_vp_options_resource_profile",
+      "name": "resource_profile",
+      "label": "Sample full profile URL",
+      "type": "url",
+      "instructions": "Paste the destination or Media Library file URL for this link on all service pages. Leave empty until it is available."
+    },
+    {
+      "key": "field_vp_options_resource_digital",
+      "name": "resource_digital",
+      "label": "Insights Explore digital profile URL",
+      "type": "url",
+      "instructions": "Paste the destination or Media Library file URL for this link on all service pages. Leave empty until it is available."
+    },
+    {
+      "key": "field_vp_options_resource_podcast",
+      "name": "resource_podcast",
+      "label": "Podcast URL",
+      "type": "url",
+      "instructions": "Paste the destination or Media Library file URL for this link on all service pages. Leave empty until it is available."
+    },
+    {
+      "key": "field_vp_options_resource_chat",
+      "name": "resource_chat",
+      "label": "Chat with us URL",
+      "type": "url",
+      "instructions": "Paste the destination or Media Library file URL for this link on all service pages. Leave empty until it is available."
+    },
+    {
+      "key": "field_vp_options_case_chart_tab",
+      "name": "",
+      "label": "Case study colours",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_vp_options_case_energy_red",
+      "name": "case_energy_red",
+      "label": "Red energy",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_options_case_energy_red_label",
+          "name": "label",
+          "label": "Display name",
+          "type": "text",
+          "required": 1,
+          "default_value": "Fiery Red"
+        },
+        {
+          "key": "field_vp_options_case_energy_red_description",
+          "name": "description",
+          "label": "Tooltip description",
+          "type": "textarea",
+          "default_value": "Determined, direct and purposeful. Keeps the team focused on the goal.",
+          "rows": 2,
+          "new_lines": ""
+        }
+      ]
+    },
+    {
+      "key": "field_vp_options_case_energy_blue",
+      "name": "case_energy_blue",
+      "label": "Blue energy",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_options_case_energy_blue_label",
+          "name": "label",
+          "label": "Display name",
+          "type": "text",
+          "required": 1,
+          "default_value": "Cool Blue"
+        },
+        {
+          "key": "field_vp_options_case_energy_blue_description",
+          "name": "description",
+          "label": "Tooltip description",
+          "type": "textarea",
+          "default_value": "Precise, deliberate and questioning. Looks closely at the details before deciding.",
+          "rows": 2,
+          "new_lines": ""
+        }
+      ]
+    },
+    {
+      "key": "field_vp_options_case_energy_yellow",
+      "name": "case_energy_yellow",
+      "label": "Yellow energy",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_options_case_energy_yellow_label",
+          "name": "label",
+          "label": "Display name",
+          "type": "text",
+          "required": 1,
+          "default_value": "Sunshine Yellow"
+        },
+        {
+          "key": "field_vp_options_case_energy_yellow_description",
+          "name": "description",
+          "label": "Tooltip description",
+          "type": "textarea",
+          "default_value": "Sociable, dynamic and enthusiastic. Brings people together to share ideas.",
+          "rows": 2,
+          "new_lines": ""
+        }
+      ]
+    },
+    {
+      "key": "field_vp_options_case_energy_green",
+      "name": "case_energy_green",
+      "label": "Green energy",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_options_case_energy_green_label",
+          "name": "label",
+          "label": "Display name",
+          "type": "text",
+          "required": 1,
+          "default_value": "Earth Green"
+        },
+        {
+          "key": "field_vp_options_case_energy_green_description",
+          "name": "description",
+          "label": "Tooltip description",
+          "type": "textarea",
+          "default_value": "Patient, relational, steady. Keeps people and harmony at the centre.",
+          "rows": 2,
+          "new_lines": ""
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "vp-settings"
+      }
+    ]
+  ],
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1796420000
+}

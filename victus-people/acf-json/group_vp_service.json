@@ -1,0 +1,3258 @@
+{
+  "key": "group_vp_service",
+  "title": "Service page",
+  "fields": [
+    {
+      "key": "field_vp_service_sections_tab",
+      "name": "sections_tab",
+      "label": "Page sections",
+      "type": "tab"
+    },
+    {
+      "key": "field_vp_service_design_preset",
+      "name": "design_preset",
+      "label": "Start with a service design",
+      "type": "select",
+      "instructions": "Choose a design and save the service to load its sections. For a blank page, leave Build my own sections selected and use Add section.",
+      "choices": {
+        "": "Build my own sections",
+        "1": "Insights Discovery®",
+        "2": "High-Performing Teams",
+        "3": "Leadership Development",
+        "4": "Executive Coaching",
+        "5": "Cross-Cultural Training"
+      },
+      "allow_null": 0
+    },
+    {
+      "key": "field_vp_service_service_sections",
+      "name": "service_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "layouts": {
+        "layout_vps_programme_steps": {
+          "key": "layout_vps_programme_steps",
+          "name": "programme_steps",
+          "label": "90-day programme timeline",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_80b3d3cbc39f2",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_5c4519d1a039b",
+              "name": "title",
+              "label": "Timeline subtitle",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_0f86b5372a25f",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_939dae59e0b8d",
+              "name": "items",
+              "label": "Programme milestones",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add milestone",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_a8e2fb4a312e9",
+                  "name": "number",
+                  "label": "Display value",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_79f8f942649f3",
+                  "name": "title",
+                  "label": "Title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_d7253f105e016",
+                  "name": "description",
+                  "label": "Description",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use the bulleted list button to add or reorder points."
+                }
+              ],
+              "collapsed": "field_vps_79f8f942649f3"
+            }
+          ]
+        },
+        "layout_vps_audience_workshop": {
+          "key": "layout_vps_audience_workshop",
+          "name": "audience_workshop",
+          "label": "Audience and workshop benefits",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_75114558d3d7c",
+              "name": "heading",
+              "label": "Audience heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_a555a190e5f7a",
+              "name": "questions",
+              "label": "Audience groups",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add audience group",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_550bec3b8f937",
+                  "name": "question",
+                  "label": "Audience group title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_8cc84fae24e7f",
+                  "name": "answer",
+                  "label": "Explanation",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_550bec3b8f937"
+            },
+            {
+              "key": "field_vps_1c5183fbf5801",
+              "name": "heading_2",
+              "label": "Benefits heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_d53f5dd29c1f9",
+              "name": "description",
+              "label": "Benefits summary",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f10d84a6f91f2",
+              "name": "label",
+              "label": "Button text",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f7580a73e6660",
+              "name": "destination",
+              "label": "Button destination",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            },
+            {
+              "key": "field_vps_1c8bd86336c61",
+              "name": "photos",
+              "label": "Workshop photos",
+              "type": "gallery",
+              "return_format": "id",
+              "preview_size": "thumbnail",
+              "instructions": "Add photos from the Media Library. Drag to change their order."
+            }
+          ]
+        },
+        "layout_vps_audience_video": {
+          "key": "layout_vps_audience_video",
+          "name": "audience_video",
+          "label": "Audience, video and questions",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_5e4773e171a9f",
+              "name": "heading",
+              "label": "Audience heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_678cc47def16e",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_6f24b66c6306d",
+              "name": "photo",
+              "label": "Video cover image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Same meeting, totally different reality"
+            },
+            {
+              "key": "field_vps_083176eb875cb",
+              "name": "image_link",
+              "label": "Video URL",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_1ec67edb7564d",
+              "name": "questions",
+              "label": "Audience groups",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add audience group",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_a1c423e7a62a3",
+                  "name": "question",
+                  "label": "Audience group title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_5c070797fdaaf",
+                  "name": "answer",
+                  "label": "Explanation",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_a1c423e7a62a3"
+            }
+          ]
+        },
+        "layout_vps_breakthrough": {
+          "key": "layout_vps_breakthrough",
+          "name": "breakthrough",
+          "label": "Breakthrough session steps",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_4e83e1f1dae8e",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_4204bf4092993",
+              "name": "title",
+              "label": "Session promise",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_cca6ac92de72c",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_281a1aa67e508",
+              "name": "title_2",
+              "label": "Steps heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_147c4f8f3f87d",
+              "name": "items",
+              "label": "Session steps",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add step",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_9fa0f19fa2ea7",
+                  "name": "number",
+                  "label": "Display value",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_b9b0c91f432ac",
+                  "name": "title",
+                  "label": "Title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_3a8a2ff4f91b4",
+                  "name": "description",
+                  "label": "Description",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use the bulleted list button to add or reorder points."
+                }
+              ],
+              "collapsed": "field_vps_b9b0c91f432ac"
+            }
+          ]
+        },
+        "layout_vps_trusted": {
+          "key": "layout_vps_trusted",
+          "name": "trusted",
+          "label": "Client proof and video",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_329f564530691",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_9329cee0d1f8b",
+              "name": "title",
+              "label": "Client proof headline",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_d2de8b3ea155c",
+              "name": "description",
+              "label": "Client profile",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_380d754c50939",
+              "name": "description_2",
+              "label": "Supporting evidence",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1,
+              "instructions": "Use the bulleted list button to add or reorder points."
+            },
+            {
+              "key": "field_vps_365605e2b1187",
+              "name": "photo",
+              "label": "Client artwork",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Team members using the Insights Discovery model"
+            },
+            {
+              "key": "field_vps_21983b16cad02",
+              "name": "image_link",
+              "label": "Artwork link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_13ffe20d4146f",
+              "name": "photo_2",
+              "label": "Video cover image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "How well does your team communicate?"
+            },
+            {
+              "key": "field_vps_639b29107184a",
+              "name": "image_link_2",
+              "label": "Video URL",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_results": {
+          "key": "layout_vps_results",
+          "name": "results",
+          "label": "Client results and satisfaction",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_df2cc304535fc",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_5d475b83d3c54",
+              "name": "title",
+              "label": "Score chart label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_result_score_override",
+              "name": "score_override",
+              "label": "Satisfaction score (%)",
+              "type": "number",
+              "min": 0,
+              "max": 100,
+              "step": "0.1",
+              "instructions": "Leave empty to use the current score from Home. Enter 0–100 to show a score specific to this service."
+            },
+            {
+              "key": "field_vps_82c559fcf98c7",
+              "name": "number",
+              "label": "Performance improvement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ff1facaa286e7",
+              "name": "description",
+              "label": "Improvement prefix",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_322aa4afd6272",
+              "name": "description_2",
+              "label": "Performance caption",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_c9461d91a90ad",
+              "name": "description_3",
+              "label": "Sales improvement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_4e129d83c622b",
+              "name": "description_4",
+              "label": "Sales prefix",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_0f88b147dd186",
+              "name": "description_5",
+              "label": "Sales caption",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_74d96912406b6",
+              "name": "number_2",
+              "label": "Communication score",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_3d5f9a4c4e595",
+              "name": "description_6",
+              "label": "Communication caption",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_64610bf507cf0",
+              "name": "description_7",
+              "label": "Data source and note",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_coaching_overview": {
+          "key": "layout_vps_coaching_overview",
+          "name": "coaching_overview",
+          "label": "Coaching and self-awareness",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_4393f966c9eb4",
+              "name": "heading",
+              "label": "Opening heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ce00a0b4a3d74",
+              "name": "title",
+              "label": "Introductory headline",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_a08cd9c6f40f7",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_9ebe9f34c0ded",
+              "name": "photo",
+              "label": "Profile graphic",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Insights Discovery colour wheel"
+            },
+            {
+              "key": "field_vps_b2055f2ee56c6",
+              "name": "image_link",
+              "label": "Graphic link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_a7a966fe1d2b8",
+              "name": "description_2",
+              "label": "Transition text",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_e6d7790573238",
+              "name": "heading_2",
+              "label": "Benefits heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_5113c679b613b",
+              "name": "description_3",
+              "label": "Benefits introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_c41608e8e3146",
+              "name": "points",
+              "label": "Coaching benefits",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_07e0c9abdc365",
+                  "name": "subtitle",
+                  "label": "Item text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_07e0c9abdc365"
+            }
+          ]
+        },
+        "layout_vps_coaching_method": {
+          "key": "layout_vps_coaching_method",
+          "name": "coaching_method",
+          "label": "Coaching and working method",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_3baa771d2c667",
+              "name": "heading",
+              "label": "Coaching heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_8d8e12e7e371f",
+              "name": "description",
+              "label": "Coaching introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f36b3d4972b2d",
+              "name": "label",
+              "label": "Benefits heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_7a952ddba7d34",
+              "name": "points",
+              "label": "Coaching benefits",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_4452ef05a1868",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_4452ef05a1868"
+            },
+            {
+              "key": "field_vps_cc9407e7c73b8",
+              "name": "description_2",
+              "label": "Closing paragraph",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_9e478e942060c",
+              "name": "photo",
+              "label": "Coaching photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Leadership coaching presentation"
+            },
+            {
+              "key": "field_vps_174ba01a4b273",
+              "name": "image_link",
+              "label": "Coaching photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_9e8d55c676bf8",
+              "name": "heading_2",
+              "label": "Method heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_22e2367831f97",
+              "name": "description_3",
+              "label": "Method introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_e7d073e9e83ec",
+              "name": "points_2",
+              "label": "Method checklist",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_f132bd0f62e70",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_f132bd0f62e70"
+            },
+            {
+              "key": "field_vps_6f643a3be0500",
+              "name": "photo_2",
+              "label": "Method photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Facilitated leadership workshop"
+            },
+            {
+              "key": "field_vps_e62b0995b2306",
+              "name": "image_link_2",
+              "label": "Method photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_coaching_benefits": {
+          "key": "layout_vps_coaching_benefits",
+          "name": "coaching_benefits",
+          "label": "Coaching benefits and photos",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_a31c38061dd7d",
+              "name": "heading",
+              "label": "Opening heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f2e8b12ec616d",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_95b7401051633",
+              "name": "photo",
+              "label": "Profile image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Personal colour energy profile"
+            },
+            {
+              "key": "field_vps_b70759a8edc7e",
+              "name": "image_link",
+              "label": "Profile image link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_c236d43c42de3",
+              "name": "subtitle",
+              "label": "Reflection question",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_9ce6e23231b99",
+              "name": "description_2",
+              "label": "Question follow-up",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_249a0fb623760",
+              "name": "description_3",
+              "label": "Client quotation",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_c7f54997ebfb8",
+              "name": "description_4",
+              "label": "Benefits introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_b272f23d5c20d",
+              "name": "points",
+              "label": "Coaching benefits",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_79637e97b99b3",
+                  "name": "subtitle",
+                  "label": "Item text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_79637e97b99b3"
+            },
+            {
+              "key": "field_vps_ec28af8b867f5",
+              "name": "heading_2",
+              "label": "Self-awareness heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ef66113e1886b",
+              "name": "description_5",
+              "label": "Research introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_7298e4885a5f0",
+              "name": "label",
+              "label": "Checklist heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ec06739f5dc4e",
+              "name": "points_2",
+              "label": "Self-awareness benefits",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_949d242af0a01",
+                  "name": "subtitle",
+                  "label": "Item text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_949d242af0a01"
+            },
+            {
+              "key": "field_vps_74aa2bdb9ced3",
+              "name": "photo_2",
+              "label": "Coaching photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Leadership coaching participant"
+            },
+            {
+              "key": "field_vps_db15a64e0c8bf",
+              "name": "image_link_2",
+              "label": "Coaching photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_colour_model": {
+          "key": "layout_vps_colour_model",
+          "name": "colour_model",
+          "label": "Colour model and introduction",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_ca4cd29df5935",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_4aa7dfc4ca9c8",
+              "name": "subtitle",
+              "label": "Model subtitle",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_72ec7f929cd86",
+              "name": "photo",
+              "label": "Colour wheel",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "The four Insights Discovery colour energies"
+            },
+            {
+              "key": "field_vps_33b754c6f066d",
+              "name": "image_link",
+              "label": "Colour wheel link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_43275df95ee39",
+              "name": "points",
+              "label": "Colour energies",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add colour energy",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_d392096459a67",
+                  "name": "icon",
+                  "label": "Colour energy",
+                  "type": "select",
+                  "choices": {
+                    "ellipse-7-2b8e02.svg": "Earth Green",
+                    "ellipse-7-57e52f.svg": "Fiery Red",
+                    "ellipse-7-a93f18.svg": "Cool Blue",
+                    "ellipse-7-fd11db.svg": "Sunshine Yellow"
+                  },
+                  "default_value": "ellipse-7-57e52f.svg"
+                },
+                {
+                  "key": "field_vps_e47f3c9ed58b1",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_e47f3c9ed58b1"
+            },
+            {
+              "key": "field_vps_b37c8c3ceb8cd",
+              "name": "title",
+              "label": "Lead statement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ab5dc2802358b",
+              "name": "copy",
+              "label": "Model explanation",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            }
+          ]
+        },
+        "layout_vps_mistakes": {
+          "key": "layout_vps_mistakes",
+          "name": "mistakes",
+          "label": "Common mistakes accordion",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_32263d47ffe4c",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_ebd919024e392",
+              "name": "title",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_8f2d670fe85b6",
+              "name": "questions",
+              "label": "Leadership mistakes",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add mistake",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_edbd07b201562",
+                  "name": "question",
+                  "label": "Mistake title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_4d36ecabec136",
+                  "name": "answer",
+                  "label": "Explanation",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_edbd07b201562"
+            }
+          ]
+        },
+        "layout_vps_culture_videos": {
+          "key": "layout_vps_culture_videos",
+          "name": "culture_videos",
+          "label": "Communication challenges and videos",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_937a7438014ee",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_e3db286c8de70",
+              "name": "photo",
+              "label": "First video poster",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Why won’t they take initiative?"
+            },
+            {
+              "key": "field_vps_3cdd2f1c31940",
+              "name": "image_link",
+              "label": "First video URL",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_4f7218db24803",
+              "name": "subtitle",
+              "label": "Opening statement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_86e9458495cc3",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_eed90d86a3ab1",
+              "name": "label",
+              "label": "Checklist heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_949ad085d0dd1",
+              "name": "points",
+              "label": "Cultural observations",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_9bac25dc4949e",
+                  "name": "subtitle",
+                  "label": "Item text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_9bac25dc4949e"
+            },
+            {
+              "key": "field_vps_5f0cc8b730461",
+              "name": "copy",
+              "label": "Supporting explanation",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_ab89f9aba3509",
+              "name": "description_2",
+              "label": "Closing statement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f1acd38b13913",
+              "name": "photo_2",
+              "label": "Second video poster",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Five mistakes in cross-cultural leadership"
+            },
+            {
+              "key": "field_vps_eadcd9323d504",
+              "name": "image_link_2",
+              "label": "Second video URL",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_consultation": {
+          "key": "layout_vps_consultation",
+          "name": "consultation",
+          "label": "Consultation call to action",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_a5f4d2e598c24",
+              "name": "photo",
+              "label": "Consultation photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Applying cross-cultural leadership at work"
+            },
+            {
+              "key": "field_vps_f1a24d0425766",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_efee2125eac66",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_4b4e089a20f8e",
+              "name": "description",
+              "label": "Invitation",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_02a82c2d665ce",
+              "name": "label",
+              "label": "Button text",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_b2c14b8d70147",
+              "name": "destination",
+              "label": "Button destination",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            }
+          ]
+        },
+        "layout_vps_course_topics": {
+          "key": "layout_vps_course_topics",
+          "name": "course_topics",
+          "label": "Course topics and format",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_e06062d667ff7",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_3b8548766a81b",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_cc01292ba426b",
+              "name": "questions",
+              "label": "Course topics",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add topic",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_8e69392be0060",
+                  "name": "question",
+                  "label": "Topic title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_d970888d4bf8c",
+                  "name": "answer",
+                  "label": "Explanation",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_8e69392be0060"
+            },
+            {
+              "key": "field_vps_7485395fccc7b",
+              "name": "label",
+              "label": "Format heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_23ac21e628f94",
+              "name": "format",
+              "label": "Delivery format",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_editorial": {
+          "key": "layout_vps_editorial",
+          "name": "editorial",
+          "label": "Editorial text",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_service_editorial_heading",
+              "name": "editorial_heading",
+              "label": "Heading",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_service_editorial_copy",
+              "name": "editorial_copy",
+              "label": "Body",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "full",
+              "media_upload": 1,
+              "delay": 1
+            }
+          ]
+        },
+        "layout_vps_journey": {
+          "key": "layout_vps_journey",
+          "name": "journey",
+          "label": "Four-phase leadership journey",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_567403001a6c3",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_414f6a5b80685",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_e42bf89fc8b02",
+              "name": "phases",
+              "label": "Phases",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add phase",
+              "min": 4,
+              "max": 4,
+              "sub_fields": [
+                {
+                  "key": "field_vps_9f89c0224bac2",
+                  "name": "question",
+                  "label": "Phase title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_3126e77a02197",
+                  "name": "answer",
+                  "label": "Phase description",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_9f89c0224bac2"
+            }
+          ]
+        },
+        "layout_vps_faq": {
+          "key": "layout_vps_faq",
+          "name": "faq",
+          "label": "Frequently asked questions",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_2afe922c86453",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_07a98abc21961",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_90096e0b385a3",
+              "name": "questions",
+              "label": "Questions and answers",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add question",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_91ce336dda25f",
+                  "name": "question",
+                  "label": "Question",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_b63c7578ebcb3",
+                  "name": "answer",
+                  "label": "Answer",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_91ce336dda25f"
+            }
+          ]
+        },
+        "layout_vps_how_we_work": {
+          "key": "layout_vps_how_we_work",
+          "name": "how_we_work",
+          "label": "How we work",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_992b4c2815a1e",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_d4f463aa5efe0",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_1aa0f4a0c3e54",
+              "name": "points",
+              "label": "Delivery checklist",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_51958d32ce670",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_51958d32ce670"
+            },
+            {
+              "key": "field_vps_2fea5415c9d66",
+              "name": "photo",
+              "label": "Workshop photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Facilitated team workshop"
+            },
+            {
+              "key": "field_vps_0e41e2d25c9f1",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_intro_video": {
+          "key": "layout_vps_intro_video",
+          "name": "intro_video",
+          "label": "Introduction and video",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_3271c973033d0",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_cae7993e41228",
+              "name": "copy",
+              "label": "Introduction",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_e271d80e9a99e",
+              "name": "photo",
+              "label": "Video cover image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Your Thai team won’t speak up because you’re doing this wrong"
+            },
+            {
+              "key": "field_vps_06d8a7409d885",
+              "name": "image_link",
+              "label": "Video URL",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_leadership_modules": {
+          "key": "layout_vps_leadership_modules",
+          "name": "leadership_modules",
+          "label": "Leadership masterclasses",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_12fab5b2da8e2",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_1659b90df1285",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_bddd0925701db",
+              "name": "description",
+              "label": "Catalogue introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_df9215dea1fd6",
+              "name": "modules",
+              "label": "Masterclasses",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add masterclass",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_3d77794a37146",
+                  "name": "icon",
+                  "label": "Icon",
+                  "type": "select",
+                  "choices": {
+                    "charm-person-1fb744.svg": "Charm person",
+                    "grommet-icons-group-29e01b.svg": "Group"
+                  },
+                  "default_value": "charm-person-1fb744.svg"
+                },
+                {
+                  "key": "field_vps_2257b4023c2da",
+                  "name": "title",
+                  "label": "Masterclass title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_354662ab72d8c",
+                  "name": "audience",
+                  "label": "Who it is for",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_867b93d5e78ef",
+                  "name": "label",
+                  "label": "Framework label",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_54023297ab1bf",
+                  "name": "framework",
+                  "label": "Framework",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_64c8b1b2c6bb0",
+                  "name": "label_2",
+                  "label": "Outcome label",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_81f48ff260cdd",
+                  "name": "outcome",
+                  "label": "Outcome",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_4fae3b537ad93",
+                  "name": "copy",
+                  "label": "Format label and description",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                },
+                {
+                  "key": "field_vps_62d3ed0c941cd",
+                  "name": "label_3",
+                  "label": "Button text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_99d3de28b7dd3",
+                  "name": "destination",
+                  "label": "Button destination",
+                  "type": "text",
+                  "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+                }
+              ],
+              "collapsed": "field_vps_2257b4023c2da"
+            }
+          ]
+        },
+        "layout_vps_leadership_training": {
+          "key": "layout_vps_leadership_training",
+          "name": "leadership_training",
+          "label": "Leadership training and benefits",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_edb4f2e500f36",
+              "name": "heading",
+              "label": "Training heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_a33f119dd8422",
+              "name": "description",
+              "label": "Lead statement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_68884f11c6c65",
+              "name": "copy",
+              "label": "Training introduction",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_e53b277cddf17",
+              "name": "photo",
+              "label": "Training photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Leadership training for managers"
+            },
+            {
+              "key": "field_vps_77f2e372bbf7c",
+              "name": "image_link",
+              "label": "Training photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_0dbc065b41afd",
+              "name": "photo_2",
+              "label": "Practice photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Managers practising leadership skills"
+            },
+            {
+              "key": "field_vps_7311ee9dc46d1",
+              "name": "image_link_2",
+              "label": "Practice photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_8d66c74066f14",
+              "name": "heading_2",
+              "label": "Development heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_dfc0ea59f3607",
+              "name": "subtitle",
+              "label": "Development subtitle",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_10f1099b6544e",
+              "name": "copy_2",
+              "label": "Development overview",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            }
+          ]
+        },
+        "layout_vps_comparison": {
+          "key": "layout_vps_comparison",
+          "name": "comparison",
+          "label": "Model comparison and colour energies",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_2d174f98c2cb0",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_622b470479d11",
+              "name": "heading",
+              "label": "Comparison heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_e12ba97a3a4b1",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_6d7576a70d1c5",
+              "name": "label",
+              "label": "Takeaway heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_e187cb84bb251",
+              "name": "title",
+              "label": "Featured model",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_2459a5c8faf30",
+              "name": "description_2",
+              "label": "Featured model summary",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_d36d03b117463",
+              "name": "items",
+              "label": "Other models",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add model",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_548f4afc0d28f",
+                  "name": "title",
+                  "label": "Title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_26de49757af32",
+                  "name": "description",
+                  "label": "Description",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_548f4afc0d28f"
+            },
+            {
+              "key": "field_vps_89c2aa39dbe43",
+              "name": "photo",
+              "label": "Comparison graphic",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Comparison of Insights Discovery, DISC and MBTI"
+            },
+            {
+              "key": "field_vps_edbd44e033624",
+              "name": "image_link",
+              "label": "Comparison graphic link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_07297e4858d0f",
+              "name": "heading_2",
+              "label": "Colour energies heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_3401af78e7fa8",
+              "name": "photo_2",
+              "label": "Colour wheel",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "The Insights Discovery colour wheel"
+            },
+            {
+              "key": "field_vps_d9863178bb147",
+              "name": "image_link_2",
+              "label": "Colour wheel link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_f59216018f844",
+              "name": "description_3",
+              "label": "Colour energies introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_1e9b773e0452d",
+              "name": "title_2",
+              "label": "Checklist heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_02609305ae454",
+              "name": "points",
+              "label": "Key takeaways",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add takeaway",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_10dade790eeff",
+                  "name": "subtitle",
+                  "label": "Item text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_10dade790eeff"
+            },
+            {
+              "key": "field_vps_5276e891ebcd6",
+              "name": "photo_3",
+              "label": "Working styles graphic",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Working with Fiery Red, Sunshine Yellow, Earth Green and Cool Blue"
+            },
+            {
+              "key": "field_vps_5af0080b2e55b",
+              "name": "image_link_3",
+              "label": "Working styles link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_f345f768b52e5",
+              "name": "photo_4",
+              "label": "Communication graphic",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Communication preferences of the four colour energies"
+            },
+            {
+              "key": "field_vps_a258fc7fec460",
+              "name": "image_link_4",
+              "label": "Communication graphic link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_audience_cards": {
+          "key": "layout_vps_audience_cards",
+          "name": "audience_cards",
+          "label": "Numbered audience cards",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_1e44177cdb65b",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_ea09fa358c784",
+              "name": "items",
+              "label": "Audience groups",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add audience group",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_777ec5da678ee",
+                  "name": "number",
+                  "label": "Display value",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_26bdef1fb3fa4",
+                  "name": "title",
+                  "label": "Title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_6368509c54d7f",
+                  "name": "description",
+                  "label": "Description",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_26bdef1fb3fa4"
+            }
+          ]
+        },
+        "layout_vps_online_support": {
+          "key": "layout_vps_online_support",
+          "name": "online_support",
+          "label": "Online learning and photo",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_b95ef0e5c622b",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_c852845ba431b",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_0ba62ccd3e0f8",
+              "name": "points",
+              "label": "Learning materials",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_3a44ea2654d19",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_3a44ea2654d19"
+            },
+            {
+              "key": "field_vps_05eac13b30cf9",
+              "name": "description_2",
+              "label": "Closing paragraph",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_dd3c4e19f4e18",
+              "name": "photo",
+              "label": "Course photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Filming the online coaching materials"
+            },
+            {
+              "key": "field_vps_91a316a1e4619",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_profile": {
+          "key": "layout_vps_profile",
+          "name": "profile",
+          "label": "Profile inclusions",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_d851714c7f5fe",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_30f8016c68b69",
+              "name": "description",
+              "label": "Lead statement",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_12f24b217b311",
+              "name": "description_2",
+              "label": "Profile introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ce41813eed261",
+              "name": "label",
+              "label": "Checklist heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_98f6d2fb66417",
+              "name": "points",
+              "label": "Profile components",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_4c8e09eeb7353",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_4c8e09eeb7353"
+            },
+            {
+              "key": "field_vps_31bae030138a3",
+              "name": "label_2",
+              "label": "Sample profile button",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f25815bbea19d",
+              "name": "destination",
+              "label": "Sample profile URL",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            },
+            {
+              "key": "field_vps_182cf431b5045",
+              "name": "photo",
+              "label": "Workshop photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Insights Discovery workshop participants"
+            },
+            {
+              "key": "field_vps_ac9be65ff5a56",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_d4907e9d9a7e6",
+              "name": "label_3",
+              "label": "Example heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_148a9fc81c6f9",
+              "name": "example_use",
+              "label": "Example story",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_report": {
+          "key": "layout_vps_report",
+          "name": "report",
+          "label": "Report download and cover",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_3cbdcf482b9ba",
+              "name": "photo",
+              "label": "Report cover",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Cross-Cultural Leadership in Thailand report"
+            },
+            {
+              "key": "field_vps_d2476a349edf0",
+              "name": "image_link",
+              "label": "Cover link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_921ecc45e5f06",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_01a4a1efd6545",
+              "name": "description",
+              "label": "Report introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_c1dcf0068734f",
+              "name": "label",
+              "label": "Button text",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_bd7965b4b72ce",
+              "name": "destination",
+              "label": "Report URL",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            }
+          ]
+        },
+        "layout_vps_evidence": {
+          "key": "layout_vps_evidence",
+          "name": "evidence",
+          "label": "Research and next steps",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_e14d6e988b22d",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_66fe875fe68f5",
+              "name": "heading",
+              "label": "Evidence heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_1ef595ef4b739",
+              "name": "questions",
+              "label": "Evidence topics",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add topic",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_660233187b25f",
+                  "name": "question",
+                  "label": "Topic title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": "",
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_426f6fe5f104c",
+                  "name": "answer",
+                  "label": "Explanation",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1,
+                  "instructions": "Use a new paragraph for each separate point."
+                }
+              ],
+              "collapsed": "field_vps_660233187b25f"
+            },
+            {
+              "key": "field_vps_6ee80bd4b1dc8",
+              "name": "label",
+              "label": "Documentation button",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_708141093d3bf",
+              "name": "destination",
+              "label": "Documentation URL",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            },
+            {
+              "key": "field_vps_16c95eed2e754",
+              "name": "photo",
+              "label": "Workshop photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Facilitator explaining the Insights Discovery profile"
+            },
+            {
+              "key": "field_vps_1f59c9cf5865a",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            },
+            {
+              "key": "field_vps_c6e1ad7ad7ce8",
+              "name": "description",
+              "label": "Follow-up eyebrow",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_052de0a4f18f5",
+              "name": "heading_2",
+              "label": "Follow-up heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_70ae4ae2041d1",
+              "name": "description_2",
+              "label": "Follow-up introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_942516fe8a519",
+              "name": "label_2",
+              "label": "Tip heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f0814ac6dcc88",
+              "name": "practical_tip",
+              "label": "Practical tip",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_resources": {
+          "key": "layout_vps_resources",
+          "name": "resources",
+          "label": "Resource links",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_84fa9209da817",
+              "name": "appearance",
+              "label": "Heading colour",
+              "type": "select",
+              "choices": {
+                "1": "White",
+                "2": "Orange"
+              },
+              "default_value": "1"
+            },
+            {
+              "key": "field_vps_835bfa313973c",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_dbfba4161ead3",
+              "name": "label_assessment",
+              "label": "Assessment label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_9864460aa6d52",
+              "name": "label_profile",
+              "label": "Sample profile label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_06dc079359a65",
+              "name": "label_digital",
+              "label": "Digital profile label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_b7b077f5951ab",
+              "name": "label_email",
+              "label": "Email label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_bc9c67c8497fa",
+              "name": "label_podcast",
+              "label": "Podcast label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_c159795172ac1",
+              "name": "label_chat",
+              "label": "Chat label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_programme_overview": {
+          "key": "layout_vps_programme_overview",
+          "name": "programme_overview",
+          "label": "Six-month programme overview",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_e40ab8dd5b1b3",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_88c0adc988286",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_3853f60ea6ef3",
+              "name": "label",
+              "label": "Audience checklist heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_9c7ac99e8b6a3",
+              "name": "points",
+              "label": "Audience checklist",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_be5087b1fb4bc",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_be5087b1fb4bc"
+            }
+          ]
+        },
+        "layout_vps_research_stats": {
+          "key": "layout_vps_research_stats",
+          "name": "research_stats",
+          "label": "Survey results",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_81a3a4444fbba",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "wysiwyg",
+              "tabs": "visual",
+              "toolbar": "basic",
+              "media_upload": 0,
+              "delay": 1
+            },
+            {
+              "key": "field_vps_44d3744540e9a",
+              "name": "number",
+              "label": "Featured result",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_66f71a8036abf",
+              "name": "subtitle",
+              "label": "Featured result caption",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ef8f1285cd01d",
+              "name": "items",
+              "label": "Supporting figures",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add figure",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_4674f78a1dc6b",
+                  "name": "number",
+                  "label": "Display value",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_6912af5b2b0c0",
+                  "name": "subtitle",
+                  "label": "Supporting heading",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                }
+              ],
+              "collapsed": "field_vps_4674f78a1dc6b"
+            },
+            {
+              "key": "field_vps_bdec6abd376c0",
+              "name": "description",
+              "label": "Survey source",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_team_modules": {
+          "key": "layout_vps_team_modules",
+          "name": "team_modules",
+          "label": "Team masterclasses",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_a56c055f92aca",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_4579039feee7e",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_dd05be977a27a",
+              "name": "description",
+              "label": "Catalogue introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_0b8fc035b9912",
+              "name": "modules",
+              "label": "Masterclasses",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add masterclass",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_b6b5c221cfa3f",
+                  "name": "icon",
+                  "label": "Icon",
+                  "type": "select",
+                  "choices": {
+                    "grommet-icons-group-29e01b.svg": "Group",
+                    "hugeicons-team-work-977bd7.svg": "Team work",
+                    "streamline-ultimate-workflow-teamwork-fistbum-1a95b2.svg": "Workflow teamwork fistbum"
+                  },
+                  "default_value": "grommet-icons-group-29e01b.svg"
+                },
+                {
+                  "key": "field_vps_9b77ef07639a2",
+                  "name": "title",
+                  "label": "Masterclass title",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_da494ea34fb25",
+                  "name": "sequence",
+                  "label": "Module position label",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_7e57c6b7e7ac4",
+                  "name": "audience",
+                  "label": "Who it is for",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_a397199892044",
+                  "name": "label",
+                  "label": "Framework label",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_1a797a8727487",
+                  "name": "framework",
+                  "label": "Framework",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_7c6a904e4b035",
+                  "name": "label_2",
+                  "label": "Outcome label",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_55facde75d529",
+                  "name": "outcome",
+                  "label": "Outcome",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_5d110046d70c5",
+                  "name": "copy",
+                  "label": "Format label and description",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                },
+                {
+                  "key": "field_vps_bd703b665f7a4",
+                  "name": "label_3",
+                  "label": "Button text",
+                  "type": "textarea",
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_vps_eb7797a9b4e81",
+                  "name": "destination",
+                  "label": "Button destination",
+                  "type": "text",
+                  "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+                }
+              ],
+              "collapsed": "field_vps_9b77ef07639a2"
+            }
+          ]
+        },
+        "layout_vps_team_practices": {
+          "key": "layout_vps_team_practices",
+          "name": "team_practices",
+          "label": "Team practices and photo",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_1b07e978ad848",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_b9b9771559e13",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_df4357bcef801",
+              "name": "points",
+              "label": "Team practices",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_fe6ddc1c5e9a8",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_fe6ddc1c5e9a8"
+            },
+            {
+              "key": "field_vps_d9ab4dc51a807",
+              "name": "description_2",
+              "label": "Closing question",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_b22003a5edd59",
+              "name": "photo",
+              "label": "Workshop photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Team development workshop"
+            },
+            {
+              "key": "field_vps_a6d4f0b4240f6",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_training_options": {
+          "key": "layout_vps_training_options",
+          "name": "training_options",
+          "label": "Training options and pricing",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_020a5f44f3b3c",
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_59f5fec51e290",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f0dc3df109d2a",
+              "name": "title",
+              "label": "Individual option title",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_527e2fea8d0aa",
+              "name": "label",
+              "label": "Individual audience label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_f417536fcab5d",
+              "name": "heading_2",
+              "label": "Individual price",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ac1b3ae237879",
+              "name": "description",
+              "label": "Individual description",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_6332371485e7a",
+              "name": "points",
+              "label": "Individual inclusions",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_c9151d6ec836f",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_c9151d6ec836f"
+            },
+            {
+              "key": "field_vps_672d5449a76db",
+              "name": "label_2",
+              "label": "Individual button text",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_54fafa5645518",
+              "name": "destination",
+              "label": "Individual button URL",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            },
+            {
+              "key": "field_vps_c6f7fa2e9bf05",
+              "name": "title_2",
+              "label": "Team option title",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_d482544cb8d1c",
+              "name": "description_2",
+              "label": "Team audience label",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_ce1168f3eb168",
+              "name": "heading_3",
+              "label": "Workshop duration",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_19964df840bdb",
+              "name": "description_3",
+              "label": "Team description",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_cf1a2c6df54ec",
+              "name": "points_2",
+              "label": "Team inclusions",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_3af58dc7e5929",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_3af58dc7e5929"
+            },
+            {
+              "key": "field_vps_8c297296b5cb4",
+              "name": "label_3",
+              "label": "Team button text",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_353218aca5f35",
+              "name": "destination_2",
+              "label": "Team button URL",
+              "type": "text",
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+            },
+            {
+              "key": "field_vps_6d854a6e6ac9a",
+              "name": "photo",
+              "label": "Video cover image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Bringing out the best in your team"
+            },
+            {
+              "key": "field_vps_29687799726a9",
+              "name": "image_link",
+              "label": "Video URL",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_intro_columns": {
+          "key": "layout_vps_intro_columns",
+          "name": "intro_columns",
+          "label": "Two-column introduction",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_036af6caf14d0",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_85844b0137274",
+              "name": "title",
+              "label": "Left headline",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_4cbcaf5c10d5e",
+              "name": "description",
+              "label": "Left description",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_260cb04774b43",
+              "name": "title_2",
+              "label": "Right headline",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_46e14415cefbb",
+              "name": "description_2",
+              "label": "Right description",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ]
+        },
+        "layout_vps_why_choose": {
+          "key": "layout_vps_why_choose",
+          "name": "why_choose",
+          "label": "Why choose us",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_6a7536456f077",
+              "name": "heading",
+              "label": "Section heading",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_fec533d378443",
+              "name": "description",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vps_86dd1730b2798",
+              "name": "appearance",
+              "label": "Checklist panel style",
+              "type": "select",
+              "choices": {
+                "1": "Outlined",
+                "2": "Outlined, Vertically centred",
+                "3": "Standard",
+                "4": "Vertically centred"
+              },
+              "default_value": "1"
+            },
+            {
+              "key": "field_vps_89ac486efb4d6",
+              "name": "appearance_2",
+              "label": "Checklist alignment",
+              "type": "select",
+              "choices": {
+                "1": "Vertically centred",
+                "2": "Standard"
+              },
+              "default_value": "1"
+            },
+            {
+              "key": "field_vps_60ec1c860e1c7",
+              "name": "points",
+              "label": "Reasons to choose us",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add item",
+              "min": 0,
+              "max": 0,
+              "sub_fields": [
+                {
+                  "key": "field_vps_a048d3f4f3a90",
+                  "name": "description",
+                  "label": "Item text",
+                  "type": "wysiwyg",
+                  "tabs": "visual",
+                  "toolbar": "basic",
+                  "media_upload": 0,
+                  "delay": 1
+                }
+              ],
+              "collapsed": "field_vps_a048d3f4f3a90"
+            },
+            {
+              "key": "field_vps_e118ce591dc32",
+              "name": "appearance_3",
+              "label": "Photo crop",
+              "type": "select",
+              "choices": {
+                "1": "Photo ratio 1.333",
+                "2": "Photo ratio 1.271"
+              },
+              "default_value": "1"
+            },
+            {
+              "key": "field_vps_734109a1b599b",
+              "name": "photo",
+              "label": "Workshop photo",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "instructions": "Victus People workshop in Thailand"
+            },
+            {
+              "key": "field_vps_c349227b3ee30",
+              "name": "image_link",
+              "label": "Photo link",
+              "type": "text",
+              "instructions": "Optional. Enter the destination to open when this image is selected."
+            }
+          ]
+        },
+        "layout_vps_gallery": {
+          "key": "layout_vps_gallery",
+          "name": "gallery",
+          "label": "Workshop photo gallery",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vps_ae74e988e58dd",
+              "name": "photos",
+              "label": "Workshop photos",
+              "type": "gallery",
+              "return_format": "id",
+              "preview_size": "thumbnail",
+              "instructions": "Add photos from the Media Library. Drag to change their order."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "field_vp_service_detail_tab",
+      "name": "detail_tab",
+      "label": "Service page hero",
+      "type": "tab"
+    },
+    {
+      "key": "field_vp_service_detail_hide_hero",
+      "name": "detail_hide_hero",
+      "label": "Hide the hero on this service",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "The title remains available to screen readers. Your hero content is kept for later."
+    },
+    {
+      "key": "field_vp_service_detail_eyebrow",
+      "name": "detail_eyebrow",
+      "label": "Section label",
+      "type": "text",
+      "default_value": "Our Service"
+    },
+    {
+      "key": "field_vp_service_detail_heading",
+      "name": "detail_heading",
+      "label": "Page headline",
+      "type": "textarea",
+      "rows": 2,
+      "instructions": "Leave empty to use the service title."
+    },
+    {
+      "key": "field_vp_service_detail_intro",
+      "name": "detail_intro",
+      "label": "Introduction",
+      "type": "textarea",
+      "rows": 5,
+      "instructions": "Separate paragraphs with a blank line."
+    },
+    {
+      "key": "field_vp_service_detail_spacious_intro",
+      "name": "detail_spacious_intro",
+      "label": "Extra space between introduction paragraphs",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "Adds a larger gap between paragraphs in the hero."
+    },
+    {
+      "key": "field_vp_service_detail_image",
+      "name": "detail_image",
+      "label": "Hero photo",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "instructions": "Leave empty to use the featured image."
+    },
+    {
+      "key": "field_vp_service_detail_cta_label",
+      "name": "detail_cta_label",
+      "label": "Hero button label",
+      "type": "text"
+    },
+    {
+      "key": "field_vp_service_detail_cta_url",
+      "name": "detail_cta_url",
+      "label": "Hero button destination",
+      "type": "text",
+      "instructions": "Enter the actual web address or #contact to reach the contact details. Leave an unassigned program or download link empty."
+    },
+    {
+      "key": "field_vp_service_card_tab",
+      "name": "card_tab",
+      "label": "Homepage card",
+      "type": "tab"
+    },
+    {
+      "key": "field_vp_service_teaser",
+      "label": "Short description",
+      "name": "teaser",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_vp_service_service_cta_label",
+      "label": "Button label",
+      "name": "service_cta_label",
+      "type": "text"
+    },
+    {
+      "key": "field_vp_service_service_cta_url",
+      "label": "Button URL",
+      "name": "service_cta_url",
+      "type": "text",
+      "instructions": "Leave empty to link to this service page. Enter a URL to use a different destination."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "service"
+      }
+    ]
+  ],
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1796369999
+}

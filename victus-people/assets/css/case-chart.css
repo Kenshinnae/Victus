@@ -1,0 +1,24 @@
+.case-chart { min-width: 0; display: grid; gap: 24px; justify-items: center; }
+.case-chart svg { width: min(100%,590px); height: auto; aspect-ratio: 590/500; overflow: visible; touch-action: manipulation; }
+.case-chart figcaption { text-align: center; font-weight: 600; color: var(--muted); }
+.case-chart .slice[role="button"] { cursor: pointer; outline: none; }
+.case-chart :is(.hit,.raised-hit) { fill: transparent; pointer-events: fill; }
+.case-chart .lift { transform-box: fill-box; transform-origin: center; transition: transform 300ms cubic-bezier(.22,.8,.25,1), filter 300ms ease; }
+.case-chart .slice.active .lift { transform: translate(7px,-17px) scale(1.018); filter: drop-shadow(-3px 9px 5px rgb(15 31 55 / 21%)) brightness(1.035); }
+.case-chart .slice:focus-visible .raised-hit { stroke: var(--navy); stroke-width: 2.5; stroke-linejoin: round; }
+.case-chart .stat { pointer-events: none; fill: white; text-anchor: middle; user-select: none; filter: drop-shadow(0 1px 1.5px #102a1c38); }
+.case-chart .traits { font-size: 17px; font-weight: 600; }
+.case-chart .traits-blue { transform: translate(10px, 6px); }
+.case-chart .traits-red { transform: translate(-9px, 9px); }
+.case-chart .traits-green { transform: translate(16px, -9px); }
+.case-chart .traits-yellow { transform: translate(-7px, -10px); }
+.case-chart .number { font-size: 54px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.case-chart .percent { font-size: 31px; letter-spacing: 0; }
+.case-chart .count { font-size: 17px; font-weight: 500; }
+.case-wheel-tip { position: fixed; z-index: 15; inset: 0 auto auto 0; pointer-events: none; width: min(315px,calc(100vw - 24px)); padding: 17px 19px; border-radius: 12px; background: white; box-shadow: 0 5px 26px #15213b24; }
+.case-wheel-tip strong::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--dot); }
+.case-wheel-tip p { margin-top: 6px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+	.case-chart .slice.active .lift { transform: none; filter: none; }
+	.case-chart .lift { transition: none; }
+}

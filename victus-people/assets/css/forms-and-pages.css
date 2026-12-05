@@ -1,0 +1,93 @@
+.info-hero {
+	background: var(--mist);
+	margin-top: var(--edge);
+	padding-block: clamp(44px, 6vw, 88px);
+}
+.info-hero h1 { max-width: 22ch; color: var(--navy); font-size: clamp(2rem, 4.8vw, 4.75rem); line-height: 1.04; font-weight: 600; }
+.info-hero h1 + p { max-width: 60ch; margin-block: 18px 24px; }
+.info-hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.info-content { max-width: 760px; margin-block: clamp(40px, 5vw, 72px) var(--panel-space); line-height: 1.55; }
+.info-content > p + p { margin-top: 1em; }
+.info-content > h2 { margin-block: 1.5em .5em; font-size: clamp(22px, 2.4vw, 34px); }
+.info-content a:not(.button) { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
+.info-content > .fluentform { margin-block: 32px; }
+.site-results { list-style: none; padding: 0; }
+.site-results li { padding-block: 20px; border-bottom: 1px solid var(--line); }
+.site-results h2 { margin-bottom: 8px; font-size: var(--type-card); }
+
+:is(.vp-form, .info-content) .fluentform { font: inherit; color: var(--ink); text-align: start; }
+.contact-card .fluentform { margin-top: 24px; }
+:is(.vp-form, .info-content) .fluentform .ff-el-group { margin-bottom: 20px; }
+:is(.vp-form, .info-content) .fluentform .ff-el-input--label { margin-bottom: 7px; }
+:is(.vp-form, .info-content) .fluentform label { font-family: inherit; }
+:is(.vp-form, .info-content) .fluentform .ff-el-input--label label { color: var(--navy); font-weight: 600; }
+:is(.vp-form, .info-content) .fluentform .ff-el-form-control {
+	width: 100%; min-height: 46px; padding: 11px 14px; background-color: white; border: 1px solid var(--line);
+	border-radius: 10px; color: var(--ink); font: inherit; line-height: 1.4; transition: border-color var(--quick), box-shadow var(--quick);
+}
+:is(.vp-form, .info-content) .fluentform :is(select, textarea).ff-el-form-control { height: auto; }
+:is(.vp-form, .info-content) .fluentform .ff-el-form-control:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+:is(.vp-form, .info-content) .fluentform .ff-el-form-check { margin: 0 0 8px; }
+:is(.vp-form, .info-content) .fluentform :is(input[type=radio], input[type=checkbox]) { accent-color: var(--blue); }
+:is(.vp-form, .info-content) .fluentform .ff-btn-submit.button { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: var(--pill); min-height: 46px; padding: 13px 24px; font: inherit; font-weight: 600; line-height: 1.25; }
+:is(.vp-form, .info-content) .fluentform button.ff-btn-submit.button-navy { background: var(--navy); color: #fff; }
+:is(.vp-form, .info-content) .fluentform .button:is(:hover, :focus-visible) { opacity: 1; color: var(--navy); }
+:is(.vp-form, .info-content) .fluentform .button::after { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; mask: url(../icons/arrow.svg) center / contain no-repeat; transform: rotate(90deg); transition: transform var(--hover) var(--hover-ease); }
+:is(.vp-form, .info-content) .fluentform .button:is(:hover, :focus-visible)::after { transform: translateX(3px) rotate(90deg); }
+:is(.vp-form, .info-content) .fluentform .ff-message-success { padding: 16px 20px; border: 1px solid var(--line); background: var(--mist); color: var(--navy); border-radius: 10px; box-shadow: none; }
+.contact-card .form-policy { margin-block-start:16px; font-size: .875rem; color: var(--muted); }
+.contact-card .form-policy a { text-decoration: underline; }
+.vp-download-form { container-type: inline-size; width: 100%; max-width: 532px; }
+.vp-download-form .fluentform form { padding: 2px; border-radius: 25px; background-color: #fff; }
+.vp-download-form .fluentform fieldset { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; min-width: 0; }
+.vp-download-form .fluentform .ff-el-group { margin: 0; }
+.vp-download-form .fluentform .ff-el-input--label { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden; }
+.vp-download-form .fluentform input.ff-el-form-control { border: 0; border-radius: var(--pill); padding-inline: 32px 8px; font-size: 18px; line-height: 1.25; }
+.vp-download-form .fluentform input.ff-el-form-control::placeholder { color: var(--ink); opacity: 1; }
+.vp-download-form .fluentform button.ff-btn-submit.button { white-space: nowrap; background: var(--orange); color: var(--navy); }
+.vp-download-form .fluentform .error.text-danger { display: block; padding: 5px 10px; background: white; border-radius: 6px; color: #9d2323; }
+@media (max-width: 600px) {
+	.info-content { margin-top: 32px; }
+}
+@media (max-width: 460px) {
+	.vp-download-form .fluentform fieldset { gap: 2px; }
+	.vp-download-form .fluentform input.ff-el-form-control { font-size: 16px; padding-inline: 14px 2px; }
+	.vp-download-form .fluentform button.ff-btn-submit.button { padding-inline: 13px; font-size: .875rem; }
+}
+
+.contact-card .fluentform textarea.ff-el-form-control { min-height: 180px; resize: vertical; }
+:is(.vp-form, .info-content) .fluentform button.ff-btn-submit.button:is(:hover,:focus-visible) { color: var(--navy); }
+
+.contact-card .fluentform .ff-el-group { margin-bottom: 16px; }
+.contact-card .fluentform .ff-el-input--label { margin-bottom: 10px; line-height: 20px; }
+.contact-card .fluentform .ff-el-input--label label { font-size: 16px; color: var(--ink); font-weight: 400; }
+.contact-card .fluentform .ff-el-form-control { font-size: 14px; padding-inline: 16px; border-radius:4px; }
+.contact-card .fluentform .ff-t-container { column-gap: 16px; }
+.contact-card .fluentform .ff_submit_btn_wrapper { padding-top: 24px; border-top: 1px solid var(--line); margin-bottom: 0; }
+.contact-card .fluentform button.ff-btn-submit.button { min-width: min(191px, 100%); }
+
+@media (min-width: 601px) {
+	.vp-download-form .fluentform button.ff-btn-submit.button { min-width: 182px; }
+}
+.contact-card .fluentform .ff-el-tc { margin: 0; padding: 0; }
+.contact-card .fluentform .ff-el-tc label.ff_tc_label {
+	display: grid; grid-template-columns: 20px minmax(0, 1fr); min-height: 30px; gap: 8px; align-items: start;
+	font-size: 12px; line-height: 15px; color: var(--ink); cursor: pointer;
+}
+/* Fluent Forms adds an inline alignment offset even when its table layout is replaced. */
+.contact-card .fluentform .ff-el-tc label.ff_tc_label > .ff_tc_checkbox { padding-top: 0 !important; width: 20px; height: 20px; display: block; }
+.contact-card .fluentform .ff_tc_checkbox input[type=checkbox] {
+	display: block; position: static; width: 20px; height: 20px; margin: 0; accent-color: var(--blue); cursor: pointer;
+}
+.contact-card .fluentform .ff_t_c { padding: 0; }
+.contact-card .fluentform .ff_t_c a { color: var(--blue); font-weight: 700; }
+.contact-card .fluentform .ff_t_c a:hover { text-decoration: underline; }
+.contact-card .fluentform .ff-el-group:has(.ff-el-tc) { margin-block: 0 24px; }
+
+/* The featured report and its dialog have different widths at the same viewport. */
+@container (max-width: 335px) {
+	.vp-download-form .fluentform form { padding: 0; background: transparent; }
+	.vp-download-form .fluentform fieldset { grid-template-columns: minmax(0,1fr); gap: 8px; }
+	.vp-download-form .fluentform input.ff-el-form-control { padding-inline: 16px; border: 1px solid var(--line); font-size: 16px; }
+	.vp-download-form .fluentform button.ff-btn-submit.button { width: 100%; min-width: 0; justify-content: center; }
+}

@@ -1,0 +1,384 @@
+{
+  "key": "group_vp_event_page",
+  "title": "i2i Live Event page",
+  "fields": [
+    {
+      "name": "event_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "layouts": {
+        "layout_vp_event_hero": {
+          "key": "layout_vp_event_hero",
+          "name": "event_hero",
+          "label": "Event hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "badge",
+              "label": "Badge text",
+              "type": "text",
+              "key": "field_vp_event_hero_badge"
+            },
+            {
+              "name": "edition",
+              "label": "Edition",
+              "type": "text",
+              "key": "field_vp_event_hero_edition"
+            },
+            {
+              "name": "heading",
+              "label": "Heading · one line per row",
+              "type": "textarea",
+              "rows": 2,
+              "key": "field_vp_event_hero_heading"
+            },
+            {
+              "name": "accent",
+              "label": "Highlighted text",
+              "type": "text",
+              "key": "field_vp_event_hero_accent"
+            },
+            {
+              "name": "background",
+              "label": "Background image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "key": "field_vp_event_hero_background"
+            }
+          ]
+        },
+        "layout_vp_event_details": {
+          "key": "layout_vp_event_details",
+          "name": "event_details",
+          "label": "Date and venue",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "event_date",
+              "label": "Date",
+              "type": "text",
+              "key": "field_vp_event_details_event_date"
+            },
+            {
+              "name": "event_time",
+              "label": "Time",
+              "type": "text",
+              "key": "field_vp_event_details_event_time"
+            },
+            {
+              "name": "venue",
+              "label": "Venue",
+              "type": "text",
+              "key": "field_vp_event_details_venue"
+            },
+            {
+              "name": "location",
+              "label": "Location",
+              "type": "text",
+              "key": "field_vp_event_details_location"
+            }
+          ]
+        },
+        "layout_vp_event_video": {
+          "key": "layout_vp_event_video",
+          "name": "event_video",
+          "label": "Video or keynote",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "style",
+              "label": "Appearance",
+              "type": "button_group",
+              "choices": {
+                "white": "White",
+                "navy": "Navy panel"
+              },
+              "default_value": "white",
+              "key": "field_vp_event_video_style"
+            },
+            {
+              "name": "eyebrow",
+              "label": "Introductory label",
+              "type": "text",
+              "key": "field_vp_event_video_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1,
+              "key": "field_vp_event_video_heading"
+            },
+            {
+              "name": "points",
+              "label": "Highlight checklist",
+              "type": "repeater",
+              "layout": "block",
+              "sub_fields": [
+                {
+                  "name": "text",
+                  "label": "Point",
+                  "type": "text",
+                  "key": "field_vp_event_video_points_text"
+                }
+              ],
+              "button_label": "Add highlight",
+              "key": "field_vp_event_video_points"
+            },
+            {
+              "name": "poster",
+              "label": "Cover image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "key": "field_vp_event_video_poster"
+            },
+            {
+              "name": "video_url",
+              "label": "Video or keynote link",
+              "type": "url",
+              "instructions": "YouTube videos play on this page. Other links open the hosted video or keynote.",
+              "key": "field_vp_event_video_video_url"
+            }
+          ]
+        },
+        "layout_vp_event_gallery": {
+          "key": "layout_vp_event_gallery",
+          "name": "event_gallery",
+          "label": "Success stories · gallery and score",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "eyebrow",
+              "label": "Introductory label",
+              "type": "text",
+              "key": "field_vp_event_gallery_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1,
+              "key": "field_vp_event_gallery_heading"
+            },
+            {
+              "name": "photos",
+              "label": "Workshop photos",
+              "type": "gallery",
+              "return_format": "id",
+              "preview_size": "thumbnail",
+              "key": "field_vp_event_gallery_photos"
+            },
+            {
+              "name": "score",
+              "label": "Satisfaction percentage",
+              "type": "number",
+              "min": 0,
+              "max": 100,
+              "step": 0.1,
+              "key": "field_vp_event_gallery_score"
+            },
+            {
+              "name": "note",
+              "label": "Score caption",
+              "type": "textarea",
+              "rows": 2,
+              "key": "field_vp_event_gallery_note"
+            }
+          ]
+        },
+        "layout_vp_event_reviews": {
+          "key": "layout_vp_event_reviews",
+          "name": "event_reviews",
+          "label": "Client testimonials",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1,
+              "key": "field_vp_event_reviews_heading"
+            },
+            {
+              "name": "stories",
+              "label": "Featured stories",
+              "type": "relationship",
+              "post_type": [
+                "case_study"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "return_format": "id",
+              "instructions": "Choose cases with an existing client quotation. Drag selected cases to set slide order.",
+              "key": "field_vp_event_reviews_stories"
+            }
+          ]
+        },
+        "layout_vp_event_benefits": {
+          "key": "layout_vp_event_benefits",
+          "name": "event_benefits",
+          "label": "Why attend · alternating photos",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "accent",
+              "label": "Highlighted text",
+              "type": "text",
+              "key": "field_vp_event_benefits_accent"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1,
+              "key": "field_vp_event_benefits_heading"
+            },
+            {
+              "name": "items",
+              "label": "Reasons to attend",
+              "type": "repeater",
+              "layout": "block",
+              "sub_fields": [
+                {
+                  "name": "text",
+                  "label": "Reason",
+                  "type": "textarea",
+                  "rows": 2,
+                  "key": "field_vp_event_benefits_items_text"
+                },
+                {
+                  "name": "image",
+                  "label": "Photo",
+                  "type": "image",
+                  "return_format": "id",
+                  "preview_size": "medium",
+                  "key": "field_vp_event_benefits_items_image"
+                }
+              ],
+              "button_label": "Add reason",
+              "key": "field_vp_event_benefits_items"
+            }
+          ]
+        },
+        "layout_vp_event_faq": {
+          "key": "layout_vp_event_faq",
+          "name": "event_faq",
+          "label": "Frequently asked questions",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "eyebrow",
+              "label": "Introductory label",
+              "type": "text",
+              "key": "field_vp_event_faq_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "textarea",
+              "rows": 2,
+              "key": "field_vp_event_faq_heading"
+            },
+            {
+              "name": "items",
+              "label": "Questions",
+              "type": "repeater",
+              "layout": "block",
+              "sub_fields": [
+                {
+                  "name": "question",
+                  "label": "Question",
+                  "type": "text",
+                  "key": "field_vp_event_faq_items_question"
+                },
+                {
+                  "name": "answer",
+                  "label": "Answer",
+                  "type": "textarea",
+                  "rows": 4,
+                  "key": "field_vp_event_faq_items_answer"
+                }
+              ],
+              "button_label": "Add question",
+              "key": "field_vp_event_faq_items"
+            }
+          ]
+        },
+        "layout_vp_event_closing": {
+          "key": "layout_vp_event_closing",
+          "name": "event_closing",
+          "label": "Closing invitation",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "eyebrow",
+              "label": "Introductory label",
+              "type": "text",
+              "key": "field_vp_event_closing_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "textarea",
+              "rows": 2,
+              "key": "field_vp_event_closing_heading"
+            },
+            {
+              "name": "accent",
+              "label": "Highlighted text",
+              "type": "text",
+              "key": "field_vp_event_closing_accent"
+            },
+            {
+              "name": "body",
+              "label": "Description",
+              "type": "textarea",
+              "rows": 2,
+              "key": "field_vp_event_closing_body"
+            },
+            {
+              "name": "button",
+              "label": "Button label",
+              "type": "text",
+              "key": "field_vp_event_closing_button"
+            },
+            {
+              "name": "url",
+              "label": "Button destination",
+              "type": "page_link",
+              "post_type": [
+                "page"
+              ],
+              "allow_null": 1,
+              "instructions": "Leave empty to use the Contact Us page.",
+              "key": "field_vp_event_closing_url"
+            }
+          ]
+        }
+      },
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "key": "field_vp_event_event_sections"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-i2i-live-event.php"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "menu_order": -10,
+  "modified": 1796515200,
+  "hide_on_screen": [
+    "the_content"
+  ]
+}

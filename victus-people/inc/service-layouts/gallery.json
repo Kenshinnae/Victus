@@ -1,0 +1,14 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-gallery",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group gallery-track",
+      "children": [],
+      "kind": "gallery",
+      "field": "photos",
+      "figure_class": "wp-block-image size-full sd-image sd-w-400 sd-ratio-1493"
+    }
+  ]
+}

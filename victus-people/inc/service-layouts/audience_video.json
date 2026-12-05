@@ -1,0 +1,56 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-96 sd-section sd-inset",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-w-673 sd-gap-32",
+      "children": [
+        {
+          "tag": "h2",
+          "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+          "kind": "text",
+          "field": "heading"
+        },
+        {
+          "tag": "p",
+          "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+          "kind": "text",
+          "field": "description"
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full",
+          "children": [
+            {
+              "tag": "figure",
+              "class": "wp-block-image size-full sd-image sd-w-641 sd-video-poster sd-ratio-1781 sd-media-rounded",
+              "kind": "image",
+              "field": "photo",
+              "url": "image_link"
+            }
+          ],
+          "presentation": "sd-video-frame"
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-w-531 sd-gap-24",
+      "children": [
+        {
+          "kind": "repeat",
+          "item": {
+            "tag": "details",
+            "class": "wp-block-details sd-faq sd-topic-detail",
+            "kind": "details",
+            "title": "question",
+            "body": "answer"
+          },
+          "field": "questions"
+        }
+      ]
+    }
+  ],
+  "presentation": "sd-before-audience-video"
+}

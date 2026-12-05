@@ -1,0 +1,479 @@
+{
+  "home": {
+    "hero_first": "Bringing Out",
+    "hero_second": "the Best in",
+    "hero_accent": "Your Team",
+    "hero_intro": "Build emotionally intelligent, High-performing teams.\nTurn self-awareness into stronger connections and lasting change.",
+    "hero_rating": "4.72",
+    "hero_rating_label": "Average Rating",
+    "hero_image": "@media:hero-shape",
+    "hero_cta_label": "Let’s Build Your Team",
+    "metrics": [
+      {
+        "number": "1",
+        "unit": "",
+        "label": "Thai Insights® Discovery Partner"
+      },
+      {
+        "number": "92.4%",
+        "unit": "",
+        "label": "Client Satisfaction"
+      },
+      {
+        "number": "350",
+        "unit": "+",
+        "label": "Teams Mentored"
+      },
+      {
+        "number": "500",
+        "unit": "hrs+",
+        "label": "leadership Coaching"
+      }
+    ],
+    "client_heading": "Clients who trust us",
+    "clients": [
+      "@media:client-1",
+      "@media:client-2",
+      "@media:client-3",
+      "@media:client-4",
+      "@media:client-5",
+      "@media:client-6",
+      "@media:client-7",
+      "@media:client-8",
+      "@media:client-9",
+      "@media:client-10",
+      "@media:client-11"
+    ],
+    "problem_eyebrow": "Problem",
+    "problem_title": "Are You Experiencing Any of These?",
+    "problems": [
+      {
+        "text": "People work in silos, hoarding information"
+      },
+      {
+        "text": "Meetings drain energy, without clear outcomes"
+      },
+      {
+        "text": "Decisions take too long, requiring endless follow-ups"
+      },
+      {
+        "text": "Commitment feels weak—no one owns the outcome"
+      },
+      {
+        "text": "Team members don’t support each other’s growth"
+      }
+    ],
+    "results_eyebrow": "We Help Break These Patterns.",
+    "results_accent": "In 90 Days,",
+    "results_title": "Our Clients See :",
+    "results": [
+      {
+        "text": "New behaviours adopted across the team"
+      },
+      {
+        "text": "A 20% increase in High-Performing Team (HPT) assessment scores"
+      },
+      {
+        "text": "Stronger trust and collaboration"
+      },
+      {
+        "text": "Higher engagement and retention"
+      }
+    ],
+    "results_cta_label": "Free Consultation",
+    "process_title": "Creating Emotionally Intelligent,",
+    "process_accent": "High Performing Teams",
+    "steps": [
+      {
+        "title": "Know Yourself",
+        "description": "Self-awareness that improves every decision."
+      },
+      {
+        "title": "Know Your Team",
+        "description": "Team awareness that creates empathy."
+      },
+      {
+        "title": "Shape your Team’s Culture",
+        "description": "Team norms that create high performing environment."
+      },
+      {
+        "title": "Skill Practice",
+        "description": "Skill upgrade that answer the business needs"
+      }
+    ],
+    "service_eyebrow": "What We Do",
+    "service_title": "How We Support Your People",
+    "service_intro": "Practical learning experiences that connect\nwho your people are with what your business needs.",
+    "score_eyebrow": "Testimonials",
+    "score_title": "Client Satisfaction Score",
+    "score_value": 92.4,
+    "score_note": "Data from our 2025 pilot engagement\nwith a client team in Bangkok.",
+    "activities": [
+      "@media:workshop-1",
+      "@media:workshop-2",
+      "@media:workshop-3",
+      "@media:workshop-4"
+    ],
+    "review_heading": "In our clients’ words",
+    "giving_eyebrow": "Growing together. Giving back.",
+    "giving_title": "Giving Back Through The Gift of Discovery",
+    "giving_copy": "Every year, we support charities focused on education, welfare, youth development, and well-being.\n\nThrough the Insights Foundation, we aim to create a meaningful impact by offering the ‘Gift of Discovery’—a unique opportunity for a purpose-driven organization to benefit from our expertise.\n\nIf you know an organization that could benefit, nominate them for our year-end CSR project.",
+    "giving_image": "@media:giving-back",
+    "giving_cta_label": "Nominate an organisation",
+    "foundation_cta_label": "Insights Foundation",
+    "articles_eyebrow": "Blogs",
+    "articles_title": "Articles for Leaders and HR",
+    "articles": [
+      "@post:article-1",
+      "@post:article-2",
+      "@post:article-3",
+      "@post:article-4"
+    ],
+    "articles_cta_label": "Explore All Blog",
+    "faq_eyebrow": "FAQs",
+    "faq_title": "Good Questions.\nHonest Answers.",
+    "faqs": [
+      {
+        "question": "We've done team workshops before and nothing really changed. Why would this be different?",
+        "answer": "Most workshops give people a good day out and a forgotten notebook. We work differently. We start with self-awareness; understanding how your people actually think and communicate, and we build that into how your team works every day.\n\nReal change takes time, which is why we recommend 90-day journeys over one-off sessions."
+      },
+      {
+        "question": "What does success actually look like after this?",
+        "answer": "We measure it. Throughout our engagements, we track improvements in team performance assessment scores, adoption of new behaviours, trust and collaboration levels, and overall engagement.\n\nMost teams clearly see the difference in how they show up, how they handle conflict, and how they work together under pressure.\n\nEvery team is unique; hence, we’ll collectively determine what success looks like for your team upfront, and track it together throughout."
+      },
+      {
+        "question": "How disruptive will this be to my team's day-to-day work?",
+        "answer": "Minimal. We use the hybrid approach to maximise our in-person time. Sessions are designed around your team’s schedule, not the other way around."
+      },
+      {
+        "question": "Why should I trust you with my team?",
+        "answer": "We’re Victus People, the only licensed Insights Discovery® partner in Thailand. Our self-awareness framework is trusted by Fortune 500 organisations globally.\n\nWe’ve worked with Fortune 100 pharmaceutical companies, Thailand’s top manufacturing companies, and billion dollar energy management organisations. So we understand what high-stakes team performance actually looks like in practice.\n\nHere are the results from our recent engagement:\n\n+10.4% improvement in team performance across 20 dimensions in 90 days\n\n100% of team members report stronger communication\n\n90+ NPS and a 9.2/10 team recommendation score\n\nOur facilitators are certified Insights Discovery® practitioners, hold ICF certification as well as Emotional Intelligence qualification.\n\nThe best place to start is a conversation. We’ll listen first before we recommend anything. We can offer a pilot programme to build trust."
+      },
+      {
+        "question": "What kind of investment are we talking about?",
+        "answer": "We don’t have a one-size-fits-all price because we don’t believe in one-size-fits-all programmes. What you invest depends on your team size, the length of the engagement, and what you’re trying to solve.\n\nWhat we promise is that we’ll always recommend what we genuinely believe will move the needle for your team, not what’s easiest to sell. The best way to start is a conversation. From there we’ll put together something that makes sense for your goals and your budget."
+      }
+    ],
+    "closing_eyebrow": "Your next chapter starts here",
+    "closing_title": "Bring Out The Best\nin",
+    "closing_accent": "Your People.",
+    "closing_copy": "Tell us what’s happening in your team. We’ll listen first, then explore what’s possible together.",
+    "closing_cta_label": "Book a Free Conversation"
+  },
+  "options": {
+    "header_logo": "@media:brand-header",
+    "footer_logo": "@media:brand-footer",
+    "footer_description": "Building emotionally intelligent,\nhigh-performing teams across APAC.",
+    "email": "Hello@victuspeople.com",
+    "phone": "099 426 2474",
+    "address": "Victus People Co., Ltd.\nRama9 Road Bangkok 10310",
+    "copyright": "© 2026 Victus People. All rights reserved.",
+    "socials": [
+      {
+        "platform": "instagram",
+        "url": ""
+      },
+      {
+        "platform": "tiktok",
+        "url": ""
+      },
+      {
+        "platform": "mail",
+        "url": ""
+      },
+      {
+        "platform": "phone",
+        "url": ""
+      },
+      {
+        "platform": "linkedin",
+        "url": ""
+      },
+      {
+        "platform": "youtube",
+        "url": ""
+      }
+    ],
+    "header_cta_label": "Talk to a Consultant"
+  },
+  "posts": [
+    {
+      "key": "service-1",
+      "title": "Insights Discovery®",
+      "type": "service",
+      "image": "insights-discovery",
+      "fields": {
+        "teaser": "Discover how your preferences shape daily conversations and collaboration.",
+        "service_cta_label": "Explore"
+      },
+      "order": 1
+    },
+    {
+      "key": "service-2",
+      "title": "High-Performing Teams",
+      "type": "service",
+      "image": "high-performing-teams",
+      "fields": {
+        "teaser": "Build the trust and habits your team needs to perform together.",
+        "service_cta_label": "Explore"
+      },
+      "order": 2
+    },
+    {
+      "key": "service-3",
+      "title": "Leadership Development Training Program",
+      "type": "service",
+      "image": "leadership-development",
+      "fields": {
+        "teaser": "Practise the skills to guide people through change.",
+        "service_cta_label": "Explore"
+      },
+      "order": 3
+    },
+    {
+      "key": "service-4",
+      "title": "Executive Coaching",
+      "type": "service",
+      "image": "executive-coaching",
+      "fields": {
+        "teaser": "Explore leadership decisions in one-to-one coaching conversations.",
+        "service_cta_label": "Explore"
+      },
+      "order": 4
+    },
+    {
+      "key": "service-5",
+      "title": "Cross Cultural Training Program",
+      "type": "service",
+      "image": "cross-cultural",
+      "fields": {
+        "teaser": "Work more effectively across cultures and communication styles.",
+        "service_cta_label": "Explore"
+      },
+      "order": 5
+    },
+    {
+      "key": "case-1",
+      "title": "Dr. Marc Wright",
+      "type": "case_study",
+      "image": "case-1",
+      "fields": {
+        "person": "Dr. Marc Wright",
+        "position": "Head of Operations",
+        "quote": "The Communication for High Performing Teams workshop was an outstanding experience that allowed our team to gain deeper insights into ourselves and each other. The session was thoughtfully designed, engaging, and filled with practical strategies that we began applying immediately to improve our communication and teamwork. The personalized profiles were especially enlightening, enabling us to leverage our strengths and address areas for growth effectively. I highly recommend this workshop to any team looking to elevate their collaboration and performance.",
+        "logo": "@media:case-logo-1",
+        "case_cta_label": "Read Full Story"
+      },
+      "order": 1
+    },
+    {
+      "key": "case-2",
+      "title": "Parinda Waitayaboon",
+      "type": "case_study",
+      "image": "case-2",
+      "fields": {
+        "person": "Parinda Waitayaboon",
+        "position": "HR Manager",
+        "quote": "The Executive Presence Workshop is an essential skill for leaders in today's dynamic environment. The 3Cs, which form the core of Executive Presence, were effectively translated into actionable practices. The detailed feedback provided by Victus People has been highly practical and invaluable for enhancing our team's effectiveness.",
+        "logo": "@media:case-logo-2",
+        "case_cta_label": "Read Full Story"
+      },
+      "order": 2
+    },
+    {
+      "key": "case-3",
+      "title": "Kochkorn Sakulisariyaporn",
+      "type": "case_study",
+      "image": "case-3",
+      "fields": {
+        "person": "Kochkorn Sakulisariyaporn",
+        "position": "Group Human Resources Director",
+        "quote": "The combination of Insights Discovery's clear, actionable report and Coach Jirina's leadership coaching delivers immediate impact. Highly recommended for leaders who want to deepen their self-awareness and strengthen how they lead.”",
+        "logo": "@media:case-logo-3",
+        "case_cta_label": "Read Full Story"
+      },
+      "order": 3
+    },
+    {
+      "key": "case-4",
+      "title": "Yodying Iamsudjai, MD",
+      "type": "case_study",
+      "image": "case-4",
+      "fields": {
+        "person": "Yodying Iamsudjai, MD",
+        "position": "Medical Manager / Medical Affairs, CMR",
+        "quote": "It was a great opportunity to have Victus People delve into Insights Discovery to promote not only self-awareness but also social awareness,essential for individual self-development and enhancing team relationships and performance. It was the perfect time for us to come together through fun and meaningful activities.",
+        "logo": "@media:case-logo-4",
+        "case_cta_label": "Read Full Story"
+      },
+      "order": 4
+    },
+    {
+      "key": "article-1",
+      "title": "Peak Moments — On Decision-Making, Belonging and Change Resistance",
+      "type": "post",
+      "image": "article-1",
+      "fields": {},
+      "date": "2026-10-08",
+      "category": "Newsletter",
+      "content": "Before your next team decision, ask each person what they need to feel heard. Record one point of agreement and one question to revisit after the change."
+    },
+    {
+      "key": "article-2",
+      "title": "Peak Moments – On Candor, Safety & Future of Leadership",
+      "type": "post",
+      "image": "article-2",
+      "fields": {},
+      "date": "2026-09-10",
+      "category": "Newsletter",
+      "content": "Invite a colleague to describe a time they felt safe raising a concern. Use their answer to agree how the team will respond when someone speaks up."
+    },
+    {
+      "key": "article-3",
+      "title": "How to Improve Team Performance At Work Through Personality Type Understanding",
+      "type": "post",
+      "image": "article-3",
+      "fields": {},
+      "date": "2026-09-01",
+      "category": "Team Development",
+      "content": "Compare how team members prefer to receive information. Choose one practical adjustment for your next meeting and review how it affected participation."
+    },
+    {
+      "key": "article-4",
+      "title": "How to Develop People in the Workplace with Insights Discovery",
+      "type": "post",
+      "image": "article-4",
+      "fields": {},
+      "date": "2026-09-01",
+      "category": "Personal Development",
+      "content": "Use a recent conversation to explore differences in working preferences. Ask what helped, what was missed, and what each person would try next time."
+    }
+  ],
+  "menus": {
+    "primary": [
+      [
+        "Our Service",
+        "#services"
+      ],
+      [
+        "Free Resources",
+        ""
+      ],
+      [
+        "Case Study",
+        "#client-stories"
+      ],
+      [
+        "About Us",
+        ""
+      ],
+      [
+        "i2i Live Event",
+        ""
+      ],
+      [
+        "Blog",
+        "#articles"
+      ],
+      [
+        "Contact Us",
+        "#contact"
+      ]
+    ],
+    "explore": [
+      [
+        "About Us",
+        ""
+      ],
+      [
+        "i2i Live Event",
+        ""
+      ],
+      [
+        "Free Resources",
+        ""
+      ],
+      [
+        "Blog",
+        "#articles"
+      ]
+    ],
+    "services": [
+      [
+        "Insights Discovery®",
+        ""
+      ],
+      [
+        "High-Performing Teams",
+        ""
+      ],
+      [
+        "Leadership Development Training Program",
+        ""
+      ],
+      [
+        "Executive Coaching",
+        ""
+      ],
+      [
+        "Cross Cultural Training Program",
+        ""
+      ]
+    ],
+    "legal": [
+      [
+        "Privacy Policy",
+        ""
+      ],
+      [
+        "Terms of Use",
+        ""
+      ]
+    ]
+  },
+  "media": {
+    "client-1": "AtriCure",
+    "client-2": "Frontline Recruitment Thailand",
+    "client-3": "Yanmar",
+    "client-4": "Modern Energy Management",
+    "client-5": "Bosch",
+    "client-6": "Client organisation",
+    "client-7": "Novo Nordisk",
+    "client-8": "Kimberly-Clark",
+    "client-9": "SIG",
+    "client-10": "Nielsen",
+    "client-11": "Go Beyond",
+    "case-logo-1": "Modern Energy Management",
+    "workshop-1": "Team workshop activity 1",
+    "case-logo-2": "H&R Group",
+    "workshop-2": "Team workshop activity 2",
+    "case-logo-3": "Humanica",
+    "workshop-3": "Team workshop activity 3",
+    "case-logo-4": "Novo Nordisk",
+    "workshop-4": "Team workshop activity 4",
+    "insights-discovery": "Insights Discovery® workshop",
+    "high-performing-teams": "High-Performing Teams workshop",
+    "leadership-development": "Leadership Development Training Program workshop",
+    "executive-coaching": "Executive Coaching workshop",
+    "cross-cultural": "Cross Cultural Training Program workshop",
+    "case-1": "Dr. Marc Wright",
+    "case-2": "Parinda Waitayaboon",
+    "case-3": "Kochkorn Sakulisariyaporn",
+    "case-4": "Yodying Iamsudjai, MD",
+    "article-1": "Peak Moments — On Decision-Making, Belonging and Change Resistance",
+    "article-2": "Peak Moments – On Candor, Safety & Future of Leadership",
+    "article-3": "How to Improve Team Performance At Work Through Personality Type Understanding",
+    "article-4": "How to Develop People in the Workplace with Insights Discovery",
+    "hero-shape": "",
+    "brand-footer": "Victus People and Insights Partner",
+    "brand-header": "Victus People and Insights Partner",
+    "giving-back": "Participants in the Gift of Discovery programme"
+  },
+  "service_menu": {
+    "service-1": "The model powering high-performing teams",
+    "service-2": "For leaders and organizations building high-performing teams.",
+    "service-3": "For managers navigating international work cultures in Thailand.",
+    "service-4": "Unlock leadership impact through insight discovery®",
+    "service-5": "Lead your Thai team\nwith confidence"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "1300px",
+      "wideSize": "1408px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "navy",
+          "name": "Navy",
+          "color": "#001C56"
+        },
+        {
+          "slug": "orange",
+          "name": "Orange",
+          "color": "#FF9A15"
+        },
+        {
+          "slug": "ink",
+          "name": "Text",
+          "color": "#232323"
+        },
+        {
+          "slug": "blue",
+          "name": "Blue",
+          "color": "#073AA0"
+        },
+        {
+          "slug": "muted",
+          "name": "Secondary text",
+          "color": "#657087"
+        },
+        {
+          "slug": "mist",
+          "name": "Soft background",
+          "color": "#F4F6F9"
+        },
+        {
+          "slug": "line",
+          "name": "Divider",
+          "color": "#DCE1E9"
+        },
+        {
+          "slug": "white",
+          "name": "White",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "article-ink",
+          "name": "Article heading",
+          "color": "#0B1429"
+        },
+        {
+          "slug": "pale-blue",
+          "name": "Pale blue",
+          "color": "#AFBFE0"
+        },
+        {
+          "slug": "menu-hover",
+          "name": "Navigation highlight",
+          "color": "#E8EEF7"
+        }
+      ],
+      "defaultPalette": false
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "acumin",
+          "name": "Acumin Pro",
+          "fontFamily": "\"Acumin Pro\", Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-300.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-400.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "500",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-500.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "600",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-600.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-700.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-900.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "400",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-400-italic.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "500",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-500-italic.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Acumin Pro",
+              "fontWeight": "600",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/acumin-pro-600-italic.woff2"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "body",
+          "name": "body",
+          "size": "16px"
+        },
+        {
+          "slug": "lead",
+          "name": "lead",
+          "size": "18px"
+        },
+        {
+          "slug": "card",
+          "name": "card",
+          "size": "24px"
+        },
+        {
+          "slug": "section",
+          "name": "section",
+          "size": "48px"
+        },
+        {
+          "slug": "stat",
+          "name": "stat",
+          "size": "64px"
+        },
+        {
+          "slug": "hero",
+          "name": "hero",
+          "size": "96px"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "slug": "16",
+          "name": "16 px",
+          "size": "16px"
+        },
+        {
+          "slug": "20",
+          "name": "20 px",
+          "size": "20px"
+        },
+        {
+          "slug": "32",
+          "name": "32 px",
+          "size": "32px"
+        },
+        {
+          "slug": "48",
+          "name": "48 px",
+          "size": "48px"
+        },
+        {
+          "slug": "64",
+          "name": "64 px",
+          "size": "64px"
+        },
+        {
+          "slug": "70",
+          "name": "70 px",
+          "size": "70px"
+        },
+        {
+          "slug": "96",
+          "name": "96 px",
+          "size": "96px"
+        },
+        {
+          "slug": "128",
+          "name": "128 px",
+          "size": "128px"
+        }
+      ]
+    },
+    "custom": {
+      "radius": {
+        "panel": "20px",
+        "small": "10px",
+        "button": "999px"
+      },
+      "button": {
+        "hover": "#FFE0AC",
+        "focus": "#073AA0"
+      },
+      "weight": {
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700,
+        "black": 900
+      },
+      "glass": {
+        "blur": "68px",
+        "tint": "rgb(255 255 255 / 3%)",
+        "gain": "1.15",
+        "rim": "linear-gradient(to bottom right, rgb(255 255 255 / 45%) 8.6%, transparent 38%, transparent 50%, rgb(255 255 255 / 15%) 80%)"
+      },
+      "motion": {
+        "entrance": "550ms",
+        "hover": "520ms",
+        "surface": "360ms",
+        "ease": "cubic-bezier(.35, 0, .18, 1)"
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "text": "var:preset|color|ink",
+      "background": "var:preset|color|white"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|acumin",
+      "fontSize": "var:preset|font-size|body",
+      "lineHeight": "1.25"
+    }
+  }
+}

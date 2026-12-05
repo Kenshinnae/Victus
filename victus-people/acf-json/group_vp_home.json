@@ -1,0 +1,624 @@
+{
+  "key": "group_vp_home",
+  "title": "Homepage",
+  "fields": [
+    {
+      "key": "field_vp_home_sections",
+      "name": "home_sections",
+      "type": "flexible_content",
+      "label": "Page sections",
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "layouts": {
+        "layout_vp_home_hero": {
+          "key": "layout_vp_home_hero",
+          "name": "home_hero",
+          "label": "Hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_hero_first",
+              "label": "First line",
+              "name": "hero_first",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_hero_second",
+              "label": "Second line",
+              "name": "hero_second",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_hero_accent",
+              "label": "Highlighted words",
+              "name": "hero_accent",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_hero_intro",
+              "label": "Introduction",
+              "name": "hero_intro",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_hero_rating",
+              "label": "Rating",
+              "name": "hero_rating",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_hero_rating_label",
+              "label": "Rating label",
+              "name": "hero_rating_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_hero_image",
+              "label": "Background image",
+              "name": "hero_image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "library": "all"
+            },
+            {
+              "key": "field_vp_home_hero_cta_label",
+              "label": "Button label",
+              "name": "hero_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_hero_cta_url",
+              "label": "Button URL",
+              "name": "hero_cta_url",
+              "type": "text",
+              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_highlights": {
+          "key": "layout_vp_home_highlights",
+          "name": "home_highlights",
+          "label": "Numbers & clients",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_metrics",
+              "label": "Summary numbers",
+              "name": "metrics",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_home_metrics_number",
+                  "label": "Number",
+                  "name": "number",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_home_metrics_unit",
+                  "label": "Unit (superscript)",
+                  "name": "unit",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_home_metrics_label",
+                  "label": "Label",
+                  "name": "label",
+                  "type": "text"
+                }
+              ],
+              "max": 4
+            },
+            {
+              "key": "field_vp_home_client_heading",
+              "label": "Client strip label",
+              "name": "client_heading",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_clients",
+              "label": "Client logos (drag to reorder)",
+              "name": "clients",
+              "type": "gallery",
+              "return_format": "id"
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_problems": {
+          "key": "layout_vp_home_problems",
+          "name": "home_problems",
+          "label": "Team challenges",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_problem_eyebrow",
+              "label": "Section label",
+              "name": "problem_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_problem_title",
+              "label": "Heading",
+              "name": "problem_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_problems",
+              "label": "Challenges",
+              "name": "problems",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_home_problems_text",
+                  "label": "Text",
+                  "name": "text",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_outcomes": {
+          "key": "layout_vp_home_outcomes",
+          "name": "home_outcomes",
+          "label": "90-day outcomes",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_results_eyebrow",
+              "label": "Section label",
+              "name": "results_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_results_accent",
+              "label": "Highlighted first line",
+              "name": "results_accent",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_results_title",
+              "label": "Second line",
+              "name": "results_title",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_results",
+              "label": "Outcomes",
+              "name": "results",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_home_results_text",
+                  "label": "Text",
+                  "name": "text",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "key": "field_vp_home_results_cta_label",
+              "label": "Button label",
+              "name": "results_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_results_cta_url",
+              "label": "Button URL",
+              "name": "results_cta_url",
+              "type": "text",
+              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_process": {
+          "key": "layout_vp_home_process",
+          "name": "home_process",
+          "label": "Process",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_process_title",
+              "label": "First line",
+              "name": "process_title",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_process_accent",
+              "label": "Highlighted line",
+              "name": "process_accent",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_steps",
+              "label": "Process steps",
+              "name": "steps",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_home_steps_title",
+                  "label": "Step name",
+                  "name": "title",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_home_steps_description",
+                  "label": "Selected step description",
+                  "name": "description",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": ""
+                }
+              ],
+              "max": 4
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_services": {
+          "key": "layout_vp_home_services",
+          "name": "home_services",
+          "label": "Services",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_service_eyebrow",
+              "label": "Section label",
+              "name": "service_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_service_title",
+              "label": "Heading",
+              "name": "service_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_service_intro",
+              "label": "Introduction",
+              "name": "service_intro",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_score": {
+          "key": "layout_vp_home_score",
+          "name": "home_score",
+          "label": "Satisfaction",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_score_eyebrow",
+              "label": "Section label",
+              "name": "score_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_score_title",
+              "label": "Heading",
+              "name": "score_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_score_value",
+              "label": "Final score (%)",
+              "name": "score_value",
+              "type": "number",
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            },
+            {
+              "key": "field_vp_home_score_note",
+              "label": "Source",
+              "name": "score_note",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_activities",
+              "label": "Activity photos",
+              "name": "activities",
+              "type": "gallery",
+              "return_format": "id"
+            },
+            {
+              "key": "field_vp_home_gallery_video_url",
+              "name": "gallery_video_url",
+              "type": "url",
+              "label": "Workshop video URL",
+              "instructions": "Add the YouTube video shown with the workshop photos."
+            },
+            {
+              "key": "field_vp_home_gallery_video_poster",
+              "name": "gallery_video_poster",
+              "type": "image",
+              "label": "Workshop video cover",
+              "return_format": "id",
+              "preview_size": "medium"
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_reviews": {
+          "key": "layout_vp_home_reviews",
+          "name": "home_reviews",
+          "label": "Client stories",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_review_heading",
+              "label": "Review label",
+              "name": "review_heading",
+              "type": "text"
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_giving": {
+          "key": "layout_vp_home_giving",
+          "name": "home_giving",
+          "label": "Giving back",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_giving_eyebrow",
+              "label": "Section label",
+              "name": "giving_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_giving_title",
+              "label": "Heading",
+              "name": "giving_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_giving_copy",
+              "label": "Body paragraphs",
+              "name": "giving_copy",
+              "type": "textarea",
+              "rows": 6,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_giving_image",
+              "label": "Photo",
+              "name": "giving_image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "library": "all"
+            },
+            {
+              "key": "field_vp_home_giving_cta_label",
+              "label": "Button label",
+              "name": "giving_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_giving_cta_url",
+              "label": "Button URL",
+              "name": "giving_cta_url",
+              "type": "text",
+              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            },
+            {
+              "key": "field_vp_home_foundation_cta_label",
+              "label": "Button label",
+              "name": "foundation_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_foundation_cta_url",
+              "label": "Button URL",
+              "name": "foundation_cta_url",
+              "type": "text",
+              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_articles": {
+          "key": "layout_vp_home_articles",
+          "name": "home_articles",
+          "label": "Articles",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_articles_eyebrow",
+              "label": "Section label",
+              "name": "articles_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_articles_title",
+              "label": "Heading",
+              "name": "articles_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_articles",
+              "label": "Posts (drag selected posts to reorder)",
+              "name": "articles",
+              "type": "relationship",
+              "return_format": "id",
+              "post_type": [
+                "post"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "filters": [
+                "search",
+                "taxonomy"
+              ],
+              "instructions": "An empty selection hides the article cards."
+            },
+            {
+              "key": "field_vp_home_articles_cta_label",
+              "label": "Button label",
+              "name": "articles_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_articles_cta_url",
+              "label": "Button URL",
+              "name": "articles_cta_url",
+              "type": "text",
+              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_faq": {
+          "key": "layout_vp_home_faq",
+          "name": "home_faq",
+          "label": "FAQ",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_faq_eyebrow",
+              "label": "Section label",
+              "name": "faq_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_faq_title",
+              "label": "Heading",
+              "name": "faq_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_faqs",
+              "label": "Questions and answers",
+              "name": "faqs",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_home_faqs_question",
+                  "label": "Question",
+                  "name": "question",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_home_faqs_answer",
+                  "label": "Answer",
+                  "name": "answer",
+                  "type": "textarea",
+                  "rows": 5,
+                  "new_lines": ""
+                }
+              ]
+            }
+          ]
+        },
+        "layout_vp_home_end": {
+          "key": "layout_vp_home_end",
+          "name": "home_end",
+          "label": "Closing CTA",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_closing_eyebrow",
+              "label": "Section label",
+              "name": "closing_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_closing_title",
+              "label": "Heading",
+              "name": "closing_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_closing_accent",
+              "label": "Highlighted words",
+              "name": "closing_accent",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_closing_copy",
+              "label": "Introduction",
+              "name": "closing_copy",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_home_closing_cta_label",
+              "label": "Button label",
+              "name": "closing_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_home_closing_cta_url",
+              "label": "Button URL",
+              "name": "closing_cta_url",
+              "type": "text",
+              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ],
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "front-page.php"
+      }
+    ]
+  ],
+  "position": "normal",
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1796342401
+}

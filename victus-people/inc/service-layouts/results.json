@@ -1,0 +1,138 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-align-center sd-pad-96-70-96-70 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-justify-center sd-gap-48",
+      "children": [
+        {
+          "tag": "h2",
+          "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+          "kind": "text",
+          "field": "heading"
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full sd-reflow sd-align-center sd-gap-96 sd-metrics-row",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-w-300 sd-align-center sd-gap-32",
+              "component": "vp_service_score",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-24-600-110 sd-ink-073aa0 sd-center",
+                  "kind": "text",
+                  "field": "title"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-w-808 sd-justify-center sd-gap-24",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-row sd-full sd-reflow sd-justify-center sd-gap-24 sd-metrics-row",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-237 sd-align-center",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-row sd-w-173 sd-justify-center",
+                          "children": [
+                            {
+                              "tag": "p",
+                              "class": "sd-text sd-w-161 sd-type-64-400-100 sd-ink-001c56 sd-center",
+                              "kind": "text",
+                              "field": "number"
+                            },
+                            {
+                              "tag": "p",
+                              "class": "sd-text sd-type-16-700-100 sd-ink-ff9a15 sd-center",
+                              "kind": "text",
+                              "field": "description"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-16-400-100 sd-ink-232323 sd-center",
+                          "kind": "text",
+                          "field": "description_2"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-237 sd-align-center",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-row sd-w-156 sd-justify-center",
+                          "children": [
+                            {
+                              "tag": "p",
+                              "class": "sd-text sd-w-144 sd-type-64-400-100 sd-ink-001c56 sd-center",
+                              "kind": "text",
+                              "field": "description_3"
+                            },
+                            {
+                              "tag": "p",
+                              "class": "sd-text sd-type-16-700-100 sd-ink-ff9a15 sd-center",
+                              "kind": "text",
+                              "field": "description_4"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-16-400-100 sd-ink-232323 sd-center",
+                          "kind": "text",
+                          "field": "description_5"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-237 sd-align-center",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-64-400-100 sd-ink-001c56 sd-center",
+                          "kind": "text",
+                          "field": "number_2"
+                        },
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-16-400-100 sd-ink-232323 sd-center",
+                          "kind": "text",
+                          "field": "description_6"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "hr",
+                  "class": "wp-block-separator has-alpha-channel-opacity sd-rule"
+                },
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-528 sd-type-16-400-125 sd-ink-657087",
+                  "kind": "text",
+                  "field": "description_7",
+                  "presentation": "sd-italic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

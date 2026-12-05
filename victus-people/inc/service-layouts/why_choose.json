@@ -1,0 +1,119 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-pad-16-16-16-16 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-pad-96-54-96-54 sd-round-20 sd-bg-f9f9f9",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-justify-center sd-gap-48",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full sd-gap-16",
+                  "children": [
+                    {
+                      "tag": "h2",
+                      "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+                      "kind": "text",
+                      "field": "heading"
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-full",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-16-500-125 sd-ink-657087",
+                          "kind": "text",
+                          "field": "description"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-48",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-652 sd-pad-24-24-24-24 sd-round-20 sd-bg-001c56 sd-border-073aa0",
+                      "style_field": "appearance",
+                      "styles": {
+                        "1": "wp-block-group sd-column sd-w-652 sd-pad-24-24-24-24 sd-round-20 sd-bg-001c56 sd-border-073aa0",
+                        "2": "wp-block-group sd-column sd-w-652 sd-justify-center sd-pad-24-24-24-24 sd-round-20 sd-bg-001c56 sd-border-073aa0",
+                        "3": "wp-block-group sd-column sd-w-652 sd-pad-24-24-24-24 sd-round-20 sd-bg-001c56",
+                        "4": "wp-block-group sd-column sd-w-652 sd-justify-center sd-pad-24-24-24-24 sd-round-20 sd-bg-001c56"
+                      },
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-column sd-w-600 sd-justify-center sd-gap-16",
+                          "style_field": "appearance_2",
+                          "styles": {
+                            "1": "wp-block-group sd-column sd-w-600 sd-justify-center sd-gap-16",
+                            "2": "wp-block-group sd-column sd-w-600 sd-gap-16"
+                          },
+                          "children": [
+                            {
+                              "kind": "repeat",
+                              "item": {
+                                "tag": "div",
+                                "class": "wp-block-group sd-row sd-full sd-gap-8",
+                                "children": [
+                                  {
+                                    "tag": "figure",
+                                    "class": "wp-block-image size-full sd-icon sd-icon-20",
+                                    "kind": "icon",
+                                    "asset": "akar-icons-circle-check-fill-05a35d.svg"
+                                  },
+                                  {
+                                    "tag": "p",
+                                    "class": "sd-text sd-w-572 sd-type-16-400-125 sd-ink-ffffff",
+                                    "kind": "rich",
+                                    "field": "description"
+                                  }
+                                ]
+                              },
+                              "field": "points"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-600",
+                      "children": [
+                        {
+                          "tag": "figure",
+                          "class": "wp-block-image size-full sd-image sd-full sd-ratio-1333 sd-media-rounded",
+                          "style_field": "appearance_3",
+                          "styles": {
+                            "1": "wp-block-image size-full sd-image sd-full sd-ratio-1333 sd-media-rounded",
+                            "2": "wp-block-image size-full sd-image sd-full sd-ratio-1271 sd-media-rounded"
+                          },
+                          "kind": "image",
+                          "field": "photo",
+                          "url": "image_link"
+                        }
+                      ]
+                    }
+                  ],
+                  "presentation": "sd-benefit-columns"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

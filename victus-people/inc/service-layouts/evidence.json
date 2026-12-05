@@ -1,0 +1,175 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-gap-96 sd-pad-96-70-96-70 sd-round-20 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-spread sd-align-center",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-673 sd-gap-32",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-full sd-spread sd-align-center",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-full sd-gap-16",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-uppercase sd-full sd-type-18-600-100 sd-ink-073aa0 sd-kicker",
+                          "kind": "text",
+                          "field": "eyebrow",
+                          "presentation": "sd-tracked"
+                        },
+                        {
+                          "tag": "h2",
+                          "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+                          "kind": "text",
+                          "field": "heading"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-gap-24",
+              "children": [
+                {
+                  "kind": "repeat",
+                  "item": {
+                    "tag": "details",
+                    "class": "wp-block-details sd-faq sd-topic-detail",
+                    "kind": "details",
+                    "title": "question",
+                    "body": "answer"
+                  },
+                  "field": "questions"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-buttons",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-button sd-action-navy",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "class": "wp-block-button__link wp-element-button",
+                      "kind": "text",
+                      "field": "label",
+                      "url": "destination"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "figure",
+          "class": "wp-block-image size-full sd-image sd-w-531 sd-ratio-1334 sd-media-rounded",
+          "kind": "image",
+          "field": "photo",
+          "url": "image_link"
+        }
+      ]
+    },
+    {
+      "tag": "hr",
+      "class": "wp-block-separator has-alpha-channel-opacity sd-rule"
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-gap-32",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-pad-64-64-64-64 sd-round-20 sd-bg-001c56 sd-navy-panel",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-row sd-full sd-reflow sd-spread",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-686",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "wp-block-group sd-column sd-w-356 sd-gap-16",
+                          "children": [
+                            {
+                              "tag": "p",
+                              "class": "sd-text sd-uppercase sd-full sd-type-14-600-125 sd-ink-657087",
+                              "kind": "text",
+                              "field": "description"
+                            },
+                            {
+                              "tag": "h2",
+                              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-ff9a15",
+                              "kind": "rich",
+                              "field": "heading_2"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "class": "wp-block-group sd-column sd-w-486",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "class": "sd-text sd-full sd-type-16-400-125 sd-ink-ffffff",
+                          "kind": "text",
+                          "field": "description_2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "presentation": "sd-evidence-panel"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full sd-gap-24 sd-pad-32-32-32-32 sd-round-20 sd-bg-f4f6f9 sd-border-glass sd-bezel",
+          "children": [
+            {
+              "tag": "p",
+              "class": "sd-text sd-w-144 sd-type-24-600-110 sd-ink-232323",
+              "kind": "text",
+              "field": "label_2"
+            },
+            {
+              "tag": "p",
+              "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+              "kind": "text",
+              "field": "practical_tip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

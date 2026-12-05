@@ -1,0 +1,353 @@
+{
+  "posts": [
+    {
+      "key": "study-1",
+      "slug": "hybrid-team-bangkok",
+      "type": "case_study",
+      "title": "A hybrid team that barely knew each other. 90 days later, every respondent said they felt they belonged.",
+      "order": 10,
+      "fields": {
+        "context": "Hybrid multinational team · Media and data company · Bangkok",
+        "summary": "An 11-person hybrid team used Insights Discovery® to improve communication, follow-through and decision-making.",
+        "metric_prefix": "2.8 to",
+        "metric_value": "4.1",
+        "metric_caption": "Sense of belonging in the team (out of 5)",
+        "case_introduction": {
+          "visible": 1,
+          "heading": ""
+        },
+        "case_metrics": {
+          "visible": 1,
+          "lead": "",
+          "metrics": [
+            {
+              "value": "2.8 to 4.1",
+              "label": "Sense of belonging \nin the team (out of 5)"
+            },
+            {
+              "value": "3.8 to 4.3",
+              "label": "Clarity of team \ncommunication (out of 5)"
+            },
+            {
+              "value": "8 of 8",
+              "label": "Fully kept their \nteam agreement on video meetings"
+            },
+            {
+              "value": "5 of 8",
+              "label": "Said team decisions \nare now made faster"
+            }
+          ],
+          "note_prefix": "What it took:",
+          "note": "one 4-hour in-person workshop and one 30-day check-in."
+        },
+        "case_quotation": {
+          "visible": 1,
+          "quote": "\"I get to know more about who I am communicating with, not just their communication styles but also as a person rather than a contact, which makes conversations flow smoother and more effective.\"",
+          "author": "Team member, 90-day survey"
+        },
+        "case_starting_point": {
+          "visible": 1,
+          "eyebrow": "The starting point",
+          "heading": "A task-focused team with weak connection",
+          "body": "In June 2026, only 2 in 10 said they felt connected to the team beyond work tasks.\n\nDay to day, conversations were quick and transactional. Most people only really knew one or two colleagues. Cameras were often off, and feedback happened in written comments rather than real conversations.\n\nBefore the workshop, we asked everyone to name one communication challenge. One answer summed it up.\n\nSo the goal was to help this hybrid multinational team get to know each other as people, and build the psychological safety to speak up, share openly and make decisions together faster.",
+          "quote": "…I barely know members in my team because we work remotely and rarely go to the office.",
+          "author": "Team member, before the workshop"
+        },
+        "case_timeline": {
+          "visible": 1,
+          "eyebrow": "What we did",
+          "heading": "Four steps over 90 days",
+          "steps": [
+            {
+              "title": "Listen first",
+              "body": "Before we met, everyone took a short anonymous survey. We built the workshop around what they told us."
+            },
+            {
+              "title": "Discover the colours",
+              "body": "In a 4-hour in-person workshop, each person explored their Insights Discovery® colour energies and their teammates'. Then the team agreed how they'd work together."
+            },
+            {
+              "title": "Check in at 30 days",
+              "body": "The team came back together to talk about which agreements were sticking, which weren't, and what to adjust."
+            },
+            {
+              "title": "Measure at 90 days",
+              "body": "Everyone retook the same survey. We shared a before-and-after report with recommendations for what's next."
+            }
+          ]
+        },
+        "case_findings": {
+          "visible": 1,
+          "eyebrow": "Inside step 2",
+          "heading": "What the team's colours revealed",
+          "body": "Most of this team leads with Earth Green: caring, loyal and keen to keep the peace. That helped explain why conversations stayed polite and reserved.\n\nNo one led with Sunshine Yellow, the sociable \"let's all get together\" energy. For 6 of 11, it was their least used colour. Seeing this gave the team a shared language, and showed why connecting socially wouldn't happen on its own.",
+          "quote": "\"The session broke the ice and gave everyone a chance to bond on a deeper level.\"",
+          "author": "Team member, on the day",
+          "red": 2,
+          "blue": 1,
+          "yellow": 0,
+          "green": 8
+        },
+        "case_agreements": {
+          "visible": 1,
+          "heading": "The five agreements the team made",
+          "items": [
+            {
+              "label": "Cameras on in online meetings"
+            },
+            {
+              "label": "Real feedback conversations, not written comments"
+            },
+            {
+              "label": "Ask for help without hesitating"
+            },
+            {
+              "label": "Connect beyond work topics"
+            },
+            {
+              "label": "Spend time together outside work"
+            }
+          ]
+        },
+        "case_results": {
+          "visible": 1,
+          "eyebrow": "What changed",
+          "heading": "Four scores went up. One went down.",
+          "measure": "Measure",
+          "before": "June",
+          "after": "September",
+          "change": "Change",
+          "note_heading": "Why one score dropped",
+          "note": "Once teams start talking openly, people often rate themselves more honestly, so early scores can run high. Either way, it's this team's next area to grow.",
+          "source": "Scores out of 5. June survey: 10 of 11 team members. September survey: 8 of 11.",
+          "measures": [
+            {
+              "label": "Sense of belonging",
+              "before": "2.8",
+              "after": "4.1",
+              "delta": "+1.3",
+              "trend": "up"
+            },
+            {
+              "label": "Clear team communication",
+              "before": "3.8",
+              "after": "4.8",
+              "delta": "+1.0",
+              "trend": "up"
+            },
+            {
+              "label": "Sharing honest opinions",
+              "before": "4.1",
+              "after": "4.5",
+              "delta": "+0.4",
+              "trend": "up"
+            },
+            {
+              "label": "Clear team communication",
+              "before": "3.7",
+              "after": "3.9",
+              "delta": "+0.2",
+              "trend": "up"
+            },
+            {
+              "label": "Speaking up to senior colleagues",
+              "before": "4.4",
+              "after": "3.8",
+              "delta": "-0.6",
+              "trend": "down"
+            }
+          ]
+        },
+        "case_responses": {
+          "visible": 1,
+          "heading": "In day-to-day work, of the 8 who answered",
+          "gauges": [
+            {
+              "count": 5,
+              "total": 8,
+              "label": "said projects ran more smoothly"
+            },
+            {
+              "count": 5,
+              "total": 8,
+              "label": "asked a colleague for help, and it made a real difference"
+            },
+            {
+              "count": 4,
+              "total": 8,
+              "label": "saw a problem solved before it became a bigger issue"
+            },
+            {
+              "count": 3,
+              "total": 8,
+              "label": "had a difficult conversation that wouldn't have happened before"
+            }
+          ],
+          "quotes": [
+            {
+              "quote": "\"Keeping camera on during check-ins makes a big difference because I feel more open and comfortable communicating with my members when I can see their faces.\"",
+              "author": "Team member"
+            },
+            {
+              "quote": "\"Team members reveal more of their playful side.\"",
+              "author": "Team member"
+            }
+          ]
+        },
+        "case_next_steps": {
+          "visible": 1,
+          "eyebrow": "What's next",
+          "heading": "Some habits stuck. Some are still growing.",
+          "body": "At 90 days, we asked the team how each agreement was going. Here's the honest picture.",
+          "worked": "What worked",
+          "wins": [
+            {
+              "value": "8 of 8",
+              "label": "Fully kept cameras on in online meetings"
+            },
+            {
+              "value": "7 of 8",
+              "label": "Made good or full progress on asking for help"
+            },
+            {
+              "value": "5 of 8",
+              "label": "Made good progress on real feedback conversations"
+            }
+          ],
+          "growing": "Still growing",
+          "goals": [
+            {
+              "value": "1 of 8",
+              "label": "Made good progress on spending time together outside work"
+            },
+            {
+              "value": "4.4 to 3.8",
+              "label": "comfort speaking up to senior colleagues"
+            }
+          ],
+          "recaps": [
+            {
+              "title": "What the team asked for",
+              "body": "More time together in person: regular meetups, office events, and staying on the same page about expectations.",
+              "quote": "\"Keep on this momentum we're having.\""
+            },
+            {
+              "title": "What happened next",
+              "body": "The team's sponsor referred us to the company's Thailand leadership team, and we went on to work with them too."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "study-2",
+      "slug": "workshop-agreements",
+      "type": "case_study",
+      "title": "Lorem ipsum dolor sit amet consectetur. Ac adipiscing amet quis morbi porta.",
+      "order": 11,
+      "fields": {
+        "context": "Lorem ipsum dolor sit amet consectetur.",
+        "summary": "Lorem ipsum dolor sit amet consectetur. Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.",
+        "metric_prefix": "8 of",
+        "metric_value": "8",
+        "metric_caption": "Fully kept their team agreement on video meetings",
+        "case_introduction": {
+          "visible": 1
+        },
+        "case_metrics": {
+          "visible": 1,
+          "metrics": [
+            {
+              "value": "8 of 8",
+              "label": "Fully kept their team agreement on video meetings"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "study-3",
+      "slug": "team-decisions",
+      "type": "case_study",
+      "title": "Lorem ipsum dolor sit amet consectetur. Ac adipiscing amet quis morbi porta.",
+      "order": 12,
+      "fields": {
+        "context": "Lorem ipsum dolor sit amet consectetur.",
+        "summary": "Lorem ipsum dolor sit amet consectetur. Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.",
+        "metric_prefix": "5 of",
+        "metric_value": "8",
+        "metric_caption": "Said team decisions are now made faster",
+        "case_introduction": {
+          "visible": 1
+        },
+        "case_metrics": {
+          "visible": 1,
+          "metrics": [
+            {
+              "value": "5 of 8",
+              "label": "Said team decisions are now made faster"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "study-4",
+      "slug": "team-communication",
+      "type": "case_study",
+      "title": "Lorem ipsum dolor sit amet consectetur. Ac adipiscing amet quis morbi porta. Elementum egestas commodo consequat nisi mauris augue amet. Urna penatibus ac mauris et fames vel id faucibus.",
+      "order": 13,
+      "fields": {
+        "context": "Lorem ipsum dolor sit amet consectetur.",
+        "summary": "Lorem ipsum dolor sit amet consectetur. Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.",
+        "metric_prefix": "3.8 to",
+        "metric_value": "4.3",
+        "metric_caption": "Clarity of team communication \n(out of 5)",
+        "case_introduction": {
+          "visible": 1
+        },
+        "case_metrics": {
+          "visible": 1,
+          "metrics": [
+            {
+              "value": "3.8 to 4.3",
+              "label": "Clarity of team communication \n(out of 5)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "directory": [
+    {
+      "acf_fc_layout": "banner",
+      "rating": "4.72",
+      "rating_label": "Average Rating",
+      "heading": "Our clients",
+      "accent": "share\na commitment",
+      "body": "Lorem ipsum dolor sit amet consectetur. Quisque id integer urna sit nunc. \nElementum nec turpis aliquet varius commodo."
+    },
+    {
+      "acf_fc_layout": "directory",
+      "eyebrow": "Success Stories",
+      "heading": "Our Case Study",
+      "pinned": [
+        "@post:study-1",
+        "@post:study-2",
+        "@post:study-3",
+        "@post:study-4"
+      ],
+      "batch": 4,
+      "more": "Load more articles"
+    },
+    {
+      "acf_fc_layout": "closing",
+      "eyebrow": "Your next chapter starts here",
+      "heading": "Bring Out The Best\nin",
+      "accent": "Your People.",
+      "body": "Tell us what’s happening in your team. We’ll listen first, then explore what’s possible together.",
+      "button": "Book a Free Conversation",
+      "url": "https://tidycal.com/victus-people/askusanything"
+    }
+  ]
+}

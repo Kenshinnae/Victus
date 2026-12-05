@@ -1,0 +1,60 @@
+{
+  "service-1": [
+    "colour_model",
+    "profile",
+    "audience_workshop",
+    "training_options",
+    "comparison",
+    "evidence",
+    "why_choose",
+    "faq",
+    "resources"
+  ],
+  "service-2": [
+    "results",
+    "team_practices",
+    "team_modules",
+    "gallery",
+    "programme_steps",
+    "trusted",
+    "how_we_work",
+    "why_choose",
+    "faq",
+    "resources"
+  ],
+  "service-3": [
+    "intro_columns",
+    "leadership_training",
+    "audience_cards",
+    "leadership_modules",
+    "gallery",
+    "programme_overview",
+    "journey",
+    "coaching_method",
+    "why_choose",
+    "faq",
+    "resources"
+  ],
+  "service-4": [
+    "coaching_overview",
+    "coaching_benefits",
+    "breakthrough",
+    "online_support",
+    "why_choose",
+    "faq",
+    "resources"
+  ],
+  "service-5": [
+    "intro_video",
+    "research_stats",
+    "report",
+    "culture_videos",
+    "mistakes",
+    "audience_video",
+    "course_topics",
+    "consultation",
+    "why_choose",
+    "faq",
+    "resources"
+  ]
+}

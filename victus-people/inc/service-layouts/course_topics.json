@@ -1,0 +1,81 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-64 sd-pad-96-70-96-70 sd-section",
+  "children": [
+    {
+      "tag": "hr",
+      "class": "wp-block-separator has-alpha-channel-opacity sd-rule"
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-200",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-569 sd-gap-24",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+              "kind": "text",
+              "field": "heading"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full",
+                  "children": [
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+                      "kind": "text",
+                      "field": "description"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-531 sd-gap-24",
+          "children": [
+            {
+              "kind": "repeat",
+              "item": {
+                "tag": "details",
+                "class": "wp-block-details sd-faq sd-topic-detail",
+                "kind": "details",
+                "title": "question",
+                "body": "answer"
+              },
+              "field": "questions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-gap-24 sd-pad-32-32-32-32 sd-round-20 sd-bg-f4f6f9 sd-bezel",
+      "children": [
+        {
+          "tag": "p",
+          "class": "sd-text sd-w-86 sd-type-24-600-110 sd-ink-232323",
+          "kind": "text",
+          "field": "label"
+        },
+        {
+          "tag": "p",
+          "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+          "kind": "text",
+          "field": "format"
+        }
+      ]
+    }
+  ]
+}

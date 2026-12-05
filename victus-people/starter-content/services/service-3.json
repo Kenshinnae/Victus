@@ -1,0 +1,290 @@
+[
+    {
+        "acf_fc_layout": "intro_columns",
+        "heading": "4 Masterclasses",
+        "title": "Grounded in Emotional Intelligence, Feedback, Coaching, and Executive presence for leaders.",
+        "description": "Available as standalone workshops, or bundled into our 6-month Leadership Journey",
+        "title_2": "Designed for managers navigating international work cultures in Thailand.",
+        "description_2": "Our leadership training combines workshops, coaching and practical tools that can be applied directly in the workplace. Designed for organisations across Thailand and APAC, the program helps leaders strengthen communication, decision-making, accountability and team performance while building the skills needed to lead effectively in complex and multicultural environments."
+    },
+    {
+        "acf_fc_layout": "leadership_training",
+        "heading": "Leadership Training for Managers",
+        "description": "Your managers avoid difficult conversations to preserve harmony. They say yes to everything instead of prioritising. They work late instead of delegating.",
+        "copy": "<p>And your ambitious plans stall because middle management can’t scale.<br>It isn’t lack of ability. They’re talented, loyal, and hardworking.<br>The gap is between Thai workplace norms and international leadership expectations and nobody has equipped them to bridge it.</p>\n<p>Our leadership development training is designed for managers navigating multinational environments in Thailand.</p>",
+        "photo": "@media:leadership-training-for-managers",
+        "image_link": "",
+        "photo_2": "@media:managers-practising-leadership-skills",
+        "image_link_2": "",
+        "heading_2": "Leadership Development That Bridges the Gap",
+        "subtitle": "Leadership Training That Closes The Cultural Gap",
+        "copy_2": "<p>Our masterclasses and 6-month leadership development journey give your managers the <em>self-awareness</em>, emotional intelligence, and practical skill to lead confidently in a multinational environment.<br>This structured <span style=\"font-weight:700\">leadership training</span> combines <a href=\"@service:service-1\"><span style=\"font-weight:700\">Insights Discovery® profiling</span></a> (in our 6-month journey), <span style=\"font-weight:700\">personalised coaching</span>, and <span style=\"font-weight:700\">practical leadership workshops</span> to build skills that work in both Thai and international contexts.</p>\n<div class=\"sd-prose-group\"><p>What shifts Through Leadership Training:</p><ul><li>Your managers communicate clearly instead of avoiding difficult conversations</li><li>They delegate instead of working nights</li><li>They handle conflict with confidence instead of letting small issues grow</li><li>Your organisation builds the leadership capacity to execute ambitious plans</li></ul></div>"
+    },
+    {
+        "acf_fc_layout": "audience_cards",
+        "heading": "<span style=\"color:#ff9a15\">Who</span> This Leadership Development Program Is For",
+        "items": [
+            {
+                "number": "01",
+                "title": "Managers and Emerging Leaders",
+                "description": "building the practical skills to lead confidently for the first time, or to step up to the next level."
+            },
+            {
+                "number": "02",
+                "title": "HR directors and L&D Leads",
+                "description": "rolling out leadership development across a cohort of managers in your organisation."
+            },
+            {
+                "number": "03",
+                "title": "Leaders and Executives",
+                "description": "seeking focused 1:1 coaching to sharpen how you lead at a critical moment (see 1:1 Leadership Coaching below)."
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "leadership_modules",
+        "eyebrow": "Our Modules",
+        "heading": "Our Leadership Development Masterclasses",
+        "description": "Each masterclass is a standalone workshop (half-day or full-day) grounded in proven leadership frameworks.\n\nBook one, or build a custom bundle for your team.",
+        "modules": [
+            {
+                "icon": "charm-person-1fb744.svg",
+                "title": "Leading with Emotional Intelligence",
+                "audience": "For: Leaders promoted for what they know, now learning how to lead who they manage.",
+                "label": "Framework:",
+                "framework": "Goleman’s 4 EQ Domains",
+                "label_2": "Outcome:",
+                "outcome": "Leaders develop the self awareness to read the room, the self management to show up with clarity under pressure, and the relationship skills to influence and inspire the people around them.",
+                "copy": "<p>Format:</p>\n<p>Half-day or full-day · In-person or virtual</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            },
+            {
+                "icon": "grommet-icons-group-29e01b.svg",
+                "title": "Feedback that Builds Growth",
+                "audience": "For: Leaders who avoid hard conversations to keep the peace",
+                "label": "Framework:",
+                "framework": "SBI (Situation–Behaviour–Impact) + Radical Candor",
+                "label_2": "Outcome:",
+                "outcome": "Leaders build ability to have honest conversations that help people grow so performance improves, ideas flow, and the team feels safe enough to bring their best.",
+                "copy": "<p>Format:</p>\n<p>Half-day or full-day · In-person or virtual</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            },
+            {
+                "icon": "grommet-icons-group-29e01b.svg",
+                "title": "Leader as a Coach",
+                "audience": "For: Leaders who solve every problem for their team instead of growing them",
+                "label": "Framework:",
+                "framework": "GROW model",
+                "label_2": "Outcome:",
+                "outcome": "The ability to grow the people around them so the team takes ownership, leadership builds from within, and the leader stops being the bottleneck for every decision.",
+                "copy": "<p>Format:</p>\n<p>Half-day or full-day · In-person or virtual</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            },
+            {
+                "icon": "grommet-icons-group-29e01b.svg",
+                "title": "Executive Presence",
+                "audience": "For: Leaders stepping into new leadership position and navigating high-stakes communication",
+                "label": "Framework:",
+                "framework": "The 3Cs — Credibilty, Confidence, Connection",
+                "label_2": "Outcome:",
+                "outcome": "Leaders build executive presence that command attention, win stakeholder buy-in, and inspire the confidence that makes people want to follow them.",
+                "copy": "<p>Format:</p>\n<p>Half-day or full-day · In-person or virtual</p>",
+                "label_3": "Book A Call",
+                "destination": "#contact"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "gallery",
+        "photos": [
+            "@media:leadership-development-program-training-courses-workshop",
+            "@media:leadership-development-program-training-courses-workshop-78de18",
+            "@media:leadership-development-program-training-courses-workshop-3c02ec",
+            "@media:leadership-development-program-training-courses-workshop-31cbc4",
+            "@media:leadership-development-program-training-courses-workshop-f56fd0"
+        ]
+    },
+    {
+        "acf_fc_layout": "programme_overview",
+        "heading": "Ready to Go Deeper? The 6-Month Leadership Journey",
+        "description": "Some teams want more than a workshop. They want a structured journey.\nA journey that takes managers from self-awareness to team impact to building a culture that performs without them having to be in the room.\nOur 6-month Leadership Journey is for organisations investing in a cohort of managers who are ready for real, measurable change.\nIt combines Insights Discovery® profiles, leadership workshops, team coaching, skill sessions, and progress measurement, sequenced over 6 months so new behaviours actually sticks.",
+        "label": "This is for you if:",
+        "points": [
+            {
+                "description": "You’re investing in a cohort of managers, not just one"
+            },
+            {
+                "description": "You want measurable behaviour change, not just a good training day"
+            },
+            {
+                "description": "You’re ready to commit to 6 months of structured, supported work"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "journey",
+        "eyebrow": "Journey",
+        "heading": "Self-Awareness to Leadership Confidence",
+        "phases": [
+            {
+                "question": "Phase 1 · Discovery",
+                "answer": "<p><strong>Insights Discovery® Profile</strong> We start by helping each manager understand their natural communication style, strengths, and blind spots through their personalised colour profile.</p><p><strong>360° Assessment</strong> Honest feedback from their reports, peers, and boss reveals how others experience their leadership; highlighting the gaps they can’t see themselves.</p><p><strong>Triad Goals </strong>We co-create three focused development goals that align personal growth with organisational needs.</p>"
+            },
+            {
+                "question": "Phase 2 · Build",
+                "answer": "<p><strong>Leadership Masterclasses<br></strong>Practical frameworks on emotional intelligence, executive presence, time management, and conflict resolution.</p><p><strong>Interactive Workshops<br></strong>Practice sessions where managers apply new skills in a safe environment before using them with their teams.</p><p><strong>Leadership Coaching Sessions<br></strong>Personalised coaching to work through real challenges they’re facing right now; difficult conversations, delegation struggles, cultural navigation.</p>"
+            },
+            {
+                "question": "Phase 3 · Integrate",
+                "answer": "<p><strong>Mid-Stage Pulse Check<br></strong>We pause to assess progress, recalibrate goals, and address what’s working (and what’s not).</p>"
+            },
+            {
+                "question": "Phase 4 · Impact",
+                "answer": "<p><strong>Post-Program Impact Report<br></strong>Measurable results showing the shift in leadership behaviours, team dynamics, and business outcomes, so you can see the ROI.</p>"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "coaching_method",
+        "heading": "Leadership Coaching",
+        "description": "Strong leadership starts with clarity. Coaching creates space for leaders to step back, reflect, and understand the patterns driving their decisions, communication, and impact.\nWithout self-awareness, even experienced leaders repeat the same challenges. With it, they lead with greater intention, confidence, and effectiveness.\nOur coaching creates the conditions for that clarity. Working with an ICF-certified coach and grounded in Insights Discovery®, leaders develop a deeper understanding of their own patterns, build the confidence to lead through complexity, and make sustainable behavioural shifts.",
+        "label": "What Coaching makes possible:",
+        "points": [
+            {
+                "description": "Greater self awareness of the behaviours limiting leadership impact."
+            },
+            {
+                "description": "The ability to lead with intention, even under pressure."
+            },
+            {
+                "description": "Stronger relationships built on trust, clarity, and consistent communication."
+            },
+            {
+                "description": "Real accountability for the changes that matter most to leaders’ growth as well as their teams."
+            },
+            {
+                "description": "Sustainable progress, built through reflection, practice, and honest feedback."
+            }
+        ],
+        "description_2": "Start with a 90-minute breakthrough session. Deep dive into your Insights Discovery® profile that surfaces the patterns shaping your leadership and sets the foundation for meaningful change.",
+        "photo": "@media:leadership-coaching-presentation",
+        "image_link": "",
+        "heading_2": "How We Work",
+        "description_3": "Every engagement, single module or full Journey, runs through the same five stages:",
+        "points_2": [
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Understand: </span>We start with a team performance assessment, a short focus group, and Insights profiles to identify where your team is strong and where it’s stuck."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Customise: </span>We tailor the content, examples, and language to your team’s industry, challenges, and communication norms."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Build: </span>Your team gains practical tools for collaboration, communication, and trust in sessions designed for application."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Embed: </span>Post-session, your team receives a 30-day behaviour tracker, manager toolkit, and best-practice guides to reinforce new behaviours."
+            },
+            {
+                "description": "<span style=\"color:#073aa0;font-weight:600\">Measure: </span>A follow-up team performance assessment and written impact report show exactly how your team has shifted."
+            }
+        ],
+        "photo_2": "@media:facilitated-team-workshop",
+        "image_link_2": ""
+    },
+    {
+        "acf_fc_layout": "why_choose",
+        "heading": "Why Choose Victus People for Leadership Development Programs & Training Courses in Thailand",
+        "description": "Victus People helps organisations build and develop high-performing teams through practical, evidence-based programs designed for real workplace challenges. Based in Bangkok and working with organisations across Thailand and APAC, we combine global frameworks with an understanding of how multicultural teams work in the region.",
+        "appearance": "2",
+        "appearance_2": "2",
+        "points": [
+            {
+                "description": "Thailand’s only licensed Insights Discovery® partner. Our 6-month Leadership Journey is built on Insights Discovery® profiling, a framework few other providers in Thailand are licensed to deliver."
+            },
+            {
+                "description": "Designed for different leadership levels. Programs can be tailored for emerging leaders, new managers, experienced managers and senior leaders based on their responsibilities, challenges and development goals."
+            },
+            {
+                "description": "More than a one-off leadership course. We combine workshops, assessments, coaching and practical application to help participants turn new leadership skills into lasting behaviours at work."
+            },
+            {
+                "description": "Built for Thailand and APAC. Leadership workshops can be delivered in English, Thai or bilingually, making them suitable for Thai, international and multicultural teams."
+            },
+            {
+                "description": "Based in Bangkok, working nationwide. In-person or virtual delivery anywhere in Thailand or APAC  with a team that can scale a rollout across offices, provinces, or regions."
+            }
+        ],
+        "appearance_3": "1",
+        "photo": "@media:victus-people-workshop-in-thailand",
+        "image_link": ""
+    },
+    {
+        "acf_fc_layout": "faq",
+        "eyebrow": "FAQs",
+        "heading": "Good Questions. \nHonest Answers.",
+        "questions": [
+            {
+                "question": "Can we buy individual masterclasses without the full journey?",
+                "answer": "<p class=\"sd-body\">Yes. Each masterclass is a standalone half-day or full-day workshop. Many clients start with one masterclass and expand from there.</p>"
+            },
+            {
+                "question": "Is Insights Discovery® required for masterclasses?",
+                "answer": "<p class=\"sd-body\">No. Our masterclasses use established frameworks Goleman’s EQ Domains, GROW, SBI feedback, the 3Cs of Executive Presence. Insights Discovery® is integral to our 6-month Leadership Journey, but not required for masterclasses.</p>"
+            },
+            {
+                "question": "How do we measure if the leadership development program is working?",
+                "answer": "<p class=\"sd-body\">You’ll see measurable progress at three points during the 6-month leadership development journey:</p><p class=\"sd-body\">Month 1: Clear development goals tied to business needs<br>Month 3: Mid-point report showing behaviour shifts<br>Month 6: Impact report with data on leadership improvements and team performance changes</p><p class=\"sd-body\">You’re tracking measurable leadership training outcomes throughout.</p>"
+            },
+            {
+                "question": "What makes this different from other leadership training programs in Thailand?",
+                "answer": "<p class=\"sd-body\">We’re Thailand’s only licensed Insights Discovery® partner<br>Our pool of coaches are Thai, fluent in English and is ICF-certified.<br>It’s coaching-intensive (12 one-on-one sessions), not just masterclasses and workshops.</p>"
+            },
+            {
+                "question": "Will this work with Thai managers who are uncomfortable with direct feedback?",
+                "answer": "<p class=\"sd-body\">Yes, because we don’t ask them to abandon Thai cultural values. We help them develop skills that work in both Thai and international contexts. The Insights Discovery® framework gives managers a non-threatening language to discuss their development without feeling criticized.</p>"
+            },
+            {
+                "question": "Is this available in Thai?",
+                "answer": "<p class=\"sd-body\">Yes. Our trainers and coaches are bilingual and can speak Thai, English, or switch between both depending on your preferences.</p>"
+            },
+            {
+                "question": "Can we do this program in 3 months instead of 6?",
+                "answer": "<p class=\"sd-body\">We don’t recommend it. Behavior change takes time and practice. Managers need to apply new skills in real situations, face challenges, get coaching support, and build confidence.</p><p class=\"sd-body\">Having said that, you will get a mid-point report at the end of month 3 to review the impact of the program.</p>"
+            },
+            {
+                "question": "What happens after the 6-month program ends?",
+                "answer": "<p class=\"sd-body\">You will get a quantitative and qualitative impact report.Your managers will have the tools and self-awareness to continue developing independently.</p><p class=\"sd-body\">Many organisations choose to offer follow-up coaching sessions (quarterly or bi-annual) to maintain momentum, but it’s not required.</p>"
+            },
+            {
+                "question": "How many managers should we include in the program?",
+                "answer": "<p class=\"sd-body\">You can have as many managers. We keep a healthy balance of 6-8 coachees per coach.</p>"
+            },
+            {
+                "question": "What if a manager leaves the company mid-program?",
+                "answer": "<p class=\"sd-body\">Payment is structured in 3 phases, so you only pay for the phases completed. If a manager leaves after Phase 1, you’ve only invested phase 1 fees.</p><p class=\"sd-body\">That said, the program often increases retention because managers feel personally invested in their growth.</p>"
+            },
+            {
+                "question": "Is this suitable for first-time managers or only experienced leaders?",
+                "answer": "<p class=\"sd-body\">Both. The program works for new managers building foundational skills and mid-level managers who need to scale their leadership.</p><p class=\"sd-body\">We adjust coaching focus based on experience level during the goal-setting phase.</p>"
+            },
+            {
+                "question": "Can we run this program virtually or does it have to be on-site?",
+                "answer": "<p class=\"sd-body\">Coaching sessions can be either on-site at your office, or virtually or hybrid  if needed. The initial workshop and 360° feedback process work best in person.</p>"
+            }
+        ]
+    },
+    {
+        "acf_fc_layout": "resources",
+        "appearance": "2",
+        "heading": "RESOURCES",
+        "label_assessment": "FREE INSIGHTS® TEAM PERFORMANCE ASSESMENT",
+        "label_profile": "Sample Full Profile",
+        "label_digital": "INSIGHTS® EXPLORE DIGITAL PROFILE",
+        "label_email": "E-mail Us",
+        "label_podcast": "Podcast",
+        "label_chat": "Chat with Us"
+    }
+]

@@ -1,0 +1,188 @@
+{
+  "media": {
+    "event-highlights": "Bringing Out the Best in Your Team",
+    "event-keynote": "The 4 Color Types on Every Team",
+    "event-global": "Insights Discovery global client testimonials",
+    "event-benefit-1": "Participants at the Insights Discovery event",
+    "event-benefit-2": "Learning together at the live event",
+    "event-benefit-3": "Leaders networking at the live event"
+  },
+  "event": [
+    {
+      "acf_fc_layout": "event_hero",
+      "badge": "Live Event",
+      "edition": "#2",
+      "heading": "Insights to Impact\nRelationship-Intelligent",
+      "accent": "Leadership",
+      "background": "@media:hero-shape"
+    },
+    {
+      "acf_fc_layout": "event_details",
+      "event_date": "8 August 2026",
+      "event_time": "8.30am - 12pm",
+      "venue": "Carlton",
+      "location": "Sukhumvit, Bangkok"
+    },
+    {
+      "acf_fc_layout": "event_video",
+      "style": "white",
+      "eyebrow": "EVENT HIGHLIGHTS",
+      "heading": "Discover how organisations across more than 60 countries are using Insights Discovery",
+      "points": [
+        {
+          "text": "To build high-performing teams,"
+        },
+        {
+          "text": "To strengthen cross-functional collaboration"
+        },
+        {
+          "text": "To deliver measurable ROI on their people investment."
+        }
+      ],
+      "poster": "@media:event-highlights",
+      "video_url": "https://www.youtube.com/watch?v=cps-v6HpjCI"
+    },
+    {
+      "acf_fc_layout": "event_gallery",
+      "eyebrow": "SUCCESS STORIES",
+      "heading": "Insights Discovery in Action",
+      "photos": [
+        "@media:workshop-1",
+        "@media:workshop-2",
+        "@media:workshop-3",
+        "@media:workshop-4"
+      ],
+      "score": 92.4,
+      "note": "Data from our 2025 pilot engagement \nwith a client team in Bangkok."
+    },
+    {
+      "acf_fc_layout": "event_reviews",
+      "heading": "In our clients’ words",
+      "stories": [
+        "@post:case-1",
+        "@post:case-2",
+        "@post:case-3",
+        "@post:case-4"
+      ]
+    },
+    {
+      "acf_fc_layout": "event_video",
+      "style": "navy",
+      "heading": "LIVE Keynote",
+      "poster": "@media:event-keynote",
+      "video_url": "https://victus-learning-space.teachable.com/p/self-awareness-is-the-new-superpower-848031"
+    },
+    {
+      "acf_fc_layout": "event_benefits",
+      "accent": "Why",
+      "heading": "This Event is Worth Your Time",
+      "items": [
+        {
+          "image": "@media:event-benefit-1",
+          "text": "Hands-on Experience with the Same Tool Used by Fortune 500 Companies"
+        },
+        {
+          "image": "@media:event-benefit-2",
+          "text": "Understand the tangible impact of Insights Discovery Model on Collaboration, Innovation and Employee Engagement"
+        },
+        {
+          "image": "@media:event-benefit-3",
+          "text": "Connect with Forward-Thinking Leaders Implementing Data-Driven People Strategies"
+        }
+      ]
+    },
+    {
+      "acf_fc_layout": "event_video",
+      "style": "white",
+      "heading": "Insights Global Client Testimonial Video",
+      "poster": "@media:event-global",
+      "video_url": "https://www.youtube.com/watch?v=OromlCR68ec"
+    },
+    {
+      "acf_fc_layout": "event_faq",
+      "eyebrow": "FAQs",
+      "heading": "Good Questions. \nHonest Answers.",
+      "items": [
+        {
+          "question": "Who's going to attend this event?",
+          "answer": "You’ll be joining fellow HR and L&D leaders from top multinational companies across Thailand."
+        },
+        {
+          "question": "Is this going to be a practical experience?",
+          "answer": "Absolutely. It’s a workshop filled with meaningful, fun and interactive activities."
+        },
+        {
+          "question": "Are there any discounts for multiple attendees from the same organization?",
+          "answer": "Our Early Bird offer provides the best value, but we’re happy to discuss team packages if you’re bringing multiple colleagues."
+        },
+        {
+          "question": "What is Insights Discovery and how does it work?",
+          "answer": "The workshop will give you a comprehensive understanding of this powerful model. If you’re curious to learn more before the event, check out"
+        },
+        {
+          "question": "How can I implement what I learn after the event?",
+          "answer": "We’ll be sharing practical implementation strategies that have helped organisations across 60 countries achieve measurable business benefits."
+        },
+        {
+          "question": "What if I need to cancel my registration?",
+          "answer": "We understand plans change! Please let us know at least 15 days before the event for a full refund. Within 15 days, you can transfer your spot to a colleague or receive credit toward a future event."
+        },
+        {
+          "question": "Will there be networking opportunities?",
+          "answer": "Absolutely! We’ve built in plenty of time for connecting with peers, including networking breaks with snacks and lunch. Some of our participants say these connections are just as valuable as the workshop content!"
+        },
+        {
+          "question": "Is the event conducted in Thai or English?",
+          "answer": "The workshop is primarily in English, but our facilitators are fluent in both Thai and English. Feel free to participate in whichever language you’re most comfortable with!"
+        },
+        {
+          "question": "How is this different from other personality assessments?",
+          "answer": "Unlike complex assessments that get filed away and forgotten, Insights Discovery is refreshingly simple to understand, easy to remember (thanks to the color-based system), and delivers impressive ROI. Insights Discovery users consistently tell us it’s the most practical and applicable tool they’ve used!"
+        },
+        {
+          "question": "Will refreshments/lunch be provided?",
+          "answer": "Yes, absolutely! We’ll keep you energized with coffee, snacks, and a delicious lunch. Just let us know if you have any dietary requirements when you register."
+        }
+      ]
+    },
+    {
+      "acf_fc_layout": "event_closing",
+      "eyebrow": "Your next chapter starts here",
+      "heading": "Bring Out The Best\nin",
+      "accent": "Your People.",
+      "body": "Tell us what’s happening in your team. We’ll listen first, then explore what’s possible together.",
+      "button": "Book a Free Conversation"
+    }
+  ],
+  "contact": [
+    {
+      "acf_fc_layout": "contact_hero",
+      "eyebrow": "Contact Us",
+      "heading": "Let’s Build Your Team",
+      "body": "Tell us about your team and what you’d like to work on."
+    },
+    {
+      "acf_fc_layout": "contact_form",
+      "heading": "For more information",
+      "contact_heading": "Get in touch",
+      "button": "Submit Request",
+      "consent": "I agree that Victus People may use the information I provide to respond to this enquiry.",
+      "notice_label": "Read our Privacy Notice",
+      "success": "Thank you for getting in touch. Our team will follow up by email.",
+      "form_copy": {
+        "full_name_label": "Full Name",
+        "company_label": "Company / Brand",
+        "service_label": "Service of Interest",
+        "email_label": "Email",
+        "phone_label": "Phone Number",
+        "message_label": "Message",
+        "full_name_placeholder": "e.g. John Smith",
+        "company_placeholder": "e.g. johncompany",
+        "service_placeholder": "Select",
+        "email_placeholder": "e.g. john@email.com",
+        "phone_placeholder": "",
+        "message_placeholder": "Type here...."
+      }
+    }
+  ]
+}

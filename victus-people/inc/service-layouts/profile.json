@@ -1,0 +1,134 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-pad-16-16-16-16 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-pad-96-54-96-54 sd-round-20 sd-bg-f4f6f9",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-96",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-w-673 sd-gap-32",
+              "children": [
+                {
+                  "tag": "h2",
+                  "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+                  "kind": "text",
+                  "field": "heading"
+                },
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full sd-gap-16",
+                  "children": [
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-16-500-125 sd-ink-232323",
+                      "kind": "text",
+                      "field": "description"
+                    },
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+                      "kind": "text",
+                      "field": "description_2"
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full sd-gap-16",
+                  "children": [
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-24-600-110 sd-ink-001c56",
+                      "kind": "text",
+                      "field": "label"
+                    },
+                    {
+                      "kind": "repeat",
+                      "item": {
+                        "tag": "div",
+                        "class": "wp-block-group sd-row sd-full sd-gap-8",
+                        "children": [
+                          {
+                            "tag": "figure",
+                            "class": "wp-block-image size-full sd-icon sd-icon-20",
+                            "kind": "icon",
+                            "asset": "akar-icons-circle-check-fill-05a35d.svg"
+                          },
+                          {
+                            "tag": "p",
+                            "class": "sd-text sd-w-645 sd-type-16-400-125 sd-ink-657087",
+                            "kind": "rich",
+                            "field": "description"
+                          }
+                        ]
+                      },
+                      "field": "points"
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "wp-block-buttons",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "wp-block-button sd-action-navy",
+                      "children": [
+                        {
+                          "tag": "a",
+                          "class": "wp-block-button__link wp-element-button",
+                          "kind": "text",
+                          "field": "label_2",
+                          "url": "destination"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-w-531 sd-gap-32",
+              "children": [
+                {
+                  "tag": "figure",
+                  "class": "wp-block-image size-full sd-image sd-full sd-ratio-1334 sd-media-rounded",
+                  "kind": "image",
+                  "field": "photo",
+                  "url": "image_link"
+                },
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full sd-gap-7",
+                  "children": [
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+                      "kind": "text",
+                      "field": "label_3",
+                      "presentation": "sd-italic sd-weight-600"
+                    },
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+                      "kind": "text",
+                      "field": "example_use",
+                      "presentation": "sd-italic"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

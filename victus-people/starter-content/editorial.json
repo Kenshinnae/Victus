@@ -1,0 +1,422 @@
+{
+  "about": [
+    {
+      "acf_fc_layout": "about_hero",
+      "eyebrow": "About",
+      "heading": "Victus People",
+      "image": "@media:about-founders"
+    },
+    {
+      "acf_fc_layout": "founders",
+      "heading": "Where Work Meets Life.",
+      "intro": "They say don’t build a business with your life partner. They say you need a clear line between work and life.",
+      "subheading": "Here’s Our Reality:",
+      "body": "We don’t balance work and life. We weave purpose, partnership, and values into one life we’re proud of.\n\nSome days we’re founders building Thailand’s first Insights Discovery® partnership. Some days we’re husband and wife navigating cultural differences (he’s Indian, she’s Thai). Some days we’re simply two humans learning, adjusting, and figuring it out together.\n\nWe’ve lived the reality of cross-cultural relationships, navigated the friction that comes from different working styles, and learned that the best teams aren’t built on similarity. They’re the ones where people truly understand each other’s differences and turn them into strengths.\n\nWe help organisations build clarity, alignment, and trust through proven psychological profiling and practical frameworks that lead to real conversations and lasting behavioral change.",
+      "byline": "We’re Jirina and Girish.",
+      "bio": "Co-founders of Victus People. Licensed Insights Discovery® practitioners. Former aviation leaders who’ve managed multicultural teams across 40+ countries."
+    },
+    {
+      "acf_fc_layout": "values",
+      "eyebrow": "Questions We Ask Ourselves Every Time",
+      "heading": "We Communicate with You:",
+      "cards": [
+        {
+          "icon": "empathy",
+          "title": "EMPATHY",
+          "question": "Are we really listening?",
+          "body": "We believe empathy is a skill."
+        },
+        {
+          "icon": "respect",
+          "title": "RESPECT",
+          "question": "Would our mentor approve?",
+          "body": "We treat respect as a daily practice."
+        },
+        {
+          "icon": "integrity",
+          "title": "INTEGRITY",
+          "question": "Does this increase trust?",
+          "body": "Trust is the outcome we protect above all else."
+        },
+        {
+          "icon": "excellence",
+          "title": "EXCELLENCE",
+          "question": "Is this our best?",
+          "body": "We believe excellence is consistency."
+        }
+      ]
+    },
+    {
+      "acf_fc_layout": "advantages",
+      "heading": "OUR ADVANTAGES",
+      "stats": [
+        {
+          "number": "1",
+          "unit": "",
+          "label": "Thai Insights® Discovery Partner"
+        },
+        {
+          "number": "92.4%",
+          "unit": "",
+          "label": "Client Satisfaction"
+        },
+        {
+          "number": "350",
+          "unit": "+",
+          "label": "Teams Mentored"
+        },
+        {
+          "number": "500",
+          "unit": "hrs+",
+          "label": "leadership Coaching"
+        }
+      ],
+      "items": [
+        {
+          "title": "EXCLUSIVITY",
+          "body": "We’re Thailand’s premier and exclusive Insights® Discovery Partner with multilingual capabilities."
+        },
+        {
+          "title": "GLOBALLY CERITIFIED",
+          "body": "International certifications from Insights® Discovery (Scotland), International Coaching Federation, American Board of NLP, and Daniel Goleman EQ."
+        },
+        {
+          "title": "90-DAY BEHAVIORAL CHANGE",
+          "body": "We guarantee measurable behavioral change within 90 days through our comprehensive approach: needs analysis, focus group discussions, Insights® profiling, facilitated workshops, group and individual coaching, accountability structures, 30-90 day follow-up, and program impact reporting."
+        },
+        {
+          "title": "Cross-Cultural By Design",
+          "body": "As Thai-Indian co-founders who’ve led teams across 40+ nationalities, we’re drawing from genuine experience, not just theoretical frameworks."
+        }
+      ],
+      "image": "@media:about-advantages"
+    },
+    {
+      "acf_fc_layout": "quote",
+      "quote": "Helping people develop self-awareness to live and work meaningfully, because individuals and teams that truly understand each other don’t just perform better, they bring out the best in everyone.",
+      "button": "Schedule a call",
+      "url": "https://tidycal.com/victus-people/askusanything"
+    },
+    {
+      "acf_fc_layout": "certifications",
+      "heading": "Professional Certifications & Qualifications",
+      "logos": [
+        "@media:qualification-1",
+        "@media:qualification-2",
+        "@media:qualification-3",
+        "@media:qualification-4",
+        "@media:qualification-5",
+        "@media:qualification-6"
+      ]
+    }
+  ],
+  "blog": [
+    {
+      "acf_fc_layout": "blog_hero",
+      "heading": "Articles for",
+      "accent": "Leaders and HR",
+      "body": "Newsletters and practical articles on team development, communication and leadership in Thailand."
+    },
+    {
+      "acf_fc_layout": "articles",
+      "heading": "Our Articles",
+      "button": "Load more articles",
+      "per_page": 6,
+      "pinned": [
+        "@post:article-1",
+        "@post:article-2",
+        "@post:article-3",
+        "@post:article-5",
+        "@post:article-4",
+        "@post:article-6"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "key": "article-5",
+      "type": "post",
+      "title": "How to Build a Culture of Accountability for Outcomes in Teams",
+      "date": "2026-09-28",
+      "category": "Team Development",
+      "image": "article-5",
+      "fields": {},
+      "content": "<!-- wp:paragraph -->\n<p>Ask each team member to describe the outcome they own, how they will measure it and when they will share progress. Revisit those commitments together at the next team meeting.</p>\n<!-- /wp:paragraph -->"
+    },
+    {
+      "key": "article-6",
+      "type": "post",
+      "title": "How Insights Discovery Colours Explain Different Leadership Styles",
+      "date": "2026-07-07",
+      "category": "Personal Development",
+      "image": "article-6",
+      "fields": {},
+      "content": "<!-- wp:paragraph -->\n<p>Invite each colleague to describe how they prefer to make decisions and receive feedback. Use the four colour energies as a starting point for the conversation.</p>\n<!-- /wp:paragraph -->"
+    }
+  ],
+  "media": {
+    "about-founders": "Jirina and Girish, co-founders of Victus People",
+    "about-advantages": "Victus People founders at an Insights event",
+    "qualification-1": "British Council",
+    "qualification-2": "Daniel Goleman Emotional Intelligence training",
+    "qualification-3": "Cambridge University Press & Assessment",
+    "qualification-4": "Insights Discovery Licensed Practitioner",
+    "qualification-5": "American Board of Neuro-Linguistic Programming",
+    "qualification-6": "International Coaching Federation",
+    "article-5": "How to Build a Culture of Accountability for Outcomes in Teams",
+    "article-6": "How Insights Discovery Colours Explain Different Leadership Styles",
+    "newsletter-cover": "Peak Moments — On Decision-Making, Belonging and Change Resistance",
+    "author-girish": "Girish, co-founder of Victus People",
+    "newsletter-7693": "Feedback after the APAC leadership conference",
+    "newsletter-7698": "Women Leadership Day",
+    "newsletter-7704": "Team feedback after the 90-day program",
+    "newsletter-7709": "Sales managers at an Insights Discovery workshop"
+  },
+  "article": [
+    [
+      "paragraph",
+      "Yesterday, while driving towards our aunt’s home in one of the sois in Lad Phrao, we saw a shirtless man, probably in his late 70s, wearing shorts and gumboots, clearing belongings from his home that had turned to trash because of the flood water."
+    ],
+    [
+      "paragraph",
+      "What kept our attention on him was his upright posture and the resolve on his face. He seemed to have made a decision to not look back and just keep going. It was inspiring."
+    ],
+    [
+      "paragraph",
+      "Here are 5 other moments from last month that inspire us to keep going."
+    ],
+    [
+      "heading",
+      "APAC Logistics Leadership Conference"
+    ],
+    [
+      "paragraph",
+      "27 APAC leaders came together for a week-long conference in Bangkok."
+    ],
+    [
+      "paragraph",
+      "Before we kicked off, we asked the Director one question: what would tell him the conference was successful?"
+    ],
+    [
+      "paragraph",
+      "He gave us 3 indicators:"
+    ],
+    [
+      "list",
+      [
+        "Starting next week, team members feel comfortable sending direct messages to each other, instead of formal emails with multiple people CC’d.",
+        "The quiet ones start speaking up and sharing their mind",
+        "Leaders start making decisions like business owners."
+      ]
+    ],
+    [
+      "paragraph",
+      "Here’s the email we received after the program."
+    ],
+    [
+      "image",
+      "newsletter-7693"
+    ],
+    [
+      "paragraph",
+      "One of the most gratifying feedback came from one of the key stakeholders:"
+    ],
+    [
+      "paragraph",
+      "“We’ve never seen ******* & ******* so vocal and lively”"
+    ],
+    [
+      "paragraph",
+      "The best thing a leader can do for their team is create the environment that brings out the best in their people."
+    ],
+    [
+      "separator",
+      ""
+    ],
+    [
+      "heading",
+      "Women Leadership Day"
+    ],
+    [
+      "image",
+      "newsletter-7698"
+    ],
+    [
+      "paragraph",
+      "When the client asked us to run a ‘Women Leadership Day’ program for all the female leaders at their Thai plant, we wanted to understand:"
+    ],
+    [
+      "paragraph",
+      "Why is a manufacturing company so willing to invest in female leadership? 🧐"
+    ],
+    [
+      "paragraph",
+      "The client’s own numbers, tracked over the past 5 years, hints that as female representation in their management team has grown, so has their revenue."
+    ],
+    [
+      "paragraph",
+      "There could be other variables at play, of course. But the client is absolutely confident about the connection. And a McKinsey report backs it up."
+    ],
+    [
+      "paragraph",
+      "A McKinsey report published in 2023 found that companies with the most gender-diverse executive teams are 39% more likely to financially outperform those with the least diverse ones."
+    ],
+    [
+      "paragraph",
+      "A moment: For the first time, we saw a participant break into tears. Apparently, something Jirina said had touched a fear she’d never shared with anyone."
+    ],
+    [
+      "paragraph",
+      "It was a deeply gratifying moment to see someone get in touch with their own voice and make a decision to move forward ."
+    ],
+    [
+      "separator",
+      ""
+    ],
+    [
+      "heading",
+      "90-Day Program Impact report –  Communication for Team Building & Collaboration Program"
+    ],
+    [
+      "paragraph",
+      "Three months ago, a completely remote team came to us with a clear objective – they wanted the team to collaborate closely and communicate more openly."
+    ],
+    [
+      "paragraph",
+      "In other words, involve team members when making important decisions and share information with each other before it leads to project delays, errors and client complaints."
+    ],
+    [
+      "paragraph",
+      "The most effective way we have learnt to improve team communication is to build a sense of belonging and connection among the team members."
+    ],
+    [
+      "paragraph",
+      "Here’s how we ran the program:"
+    ],
+    [
+      "list",
+      [
+        "A pre-survey to surface what the team actually needed,",
+        "A 4-hour in-person workshop to build new norms together,",
+        "A 30-day check-in to see what was working and what needs to adjust, and",
+        "A final survey at 90 days against the same baseline"
+      ]
+    ],
+    [
+      "paragraph",
+      "When members get to know each other beyond their job role and scope, like each other’s talents and skills, past experiences and background, and fears and motivations, it increases psychological safety and a sense of connection among them."
+    ],
+    [
+      "paragraph",
+      "Here are the comments from the post-program survey."
+    ],
+    [
+      "image",
+      "newsletter-7704"
+    ],
+    [
+      "separator",
+      ""
+    ],
+    [
+      "heading",
+      "Sales Managers start their 6-month Leadership Journey with Insights Discovery® workshop"
+    ],
+    [
+      "paragraph",
+      "Every leadership journey with us begins with looking withIN. You can think of a leadership pain point and it can be tracked back to a gap in the leader’s lack of self-awareness. Here are some common pain points that are connected to low leadership self-awareness:"
+    ],
+    [
+      "list",
+      [
+        "Leader lacks empathy and doesn’t realise the impact of their leadership style on their team members",
+        "Leader lacks confidence to make decisions, to delegate or hold members accountable especially when under pressure",
+        "Leader is unable to build a high-performing team culture and the team waits for direction from the leader"
+      ]
+    ],
+    [
+      "paragraph",
+      "We can go on."
+    ],
+    [
+      "paragraph",
+      "These group of District Sales Managers can now easily articulate their leadership style, their communication patterns, decision making preferences, their fears, needs and possible blind spots."
+    ],
+    [
+      "paragraph",
+      "We can’t think a better way to start a development journey. Would love to know if you’ve any better suggestions."
+    ],
+    [
+      "image",
+      "newsletter-7709"
+    ],
+    [
+      "separator",
+      ""
+    ],
+    [
+      "heading",
+      "A Business Unit Joins a Bigger Group and Pushes Back"
+    ],
+    [
+      "paragraph",
+      "We’re currently supporting the leadership team of a business unit that’s just been folded into a much bigger group. Our job is to help them assimilate smoothly."
+    ],
+    [
+      "paragraph",
+      "The challenge is to get the leaders to integrate a new strategy into something they’ve already built over years, and that’s working really well."
+    ],
+    [
+      "paragraph",
+      "Resistance is natural when you’re asked to connect to a story you don’t see yourself in."
+    ],
+    [
+      "paragraph",
+      "So the question now is what would make this leadership team feel part of the bigger group, without losing their core identity?"
+    ],
+    [
+      "paragraph",
+      "We’ve landed on four things people need, in this order."
+    ],
+    [
+      "list",
+      [
+        "First, they need to know why. What’s actually in it for them.",
+        "Then, they need to see the bigger picture – a vision worth joining",
+        "Somewhere along the way, they need space to say what scares them, and someone who actually listens.",
+        "Only then are they ready to talk about a plan."
+      ]
+    ],
+    [
+      "paragraph",
+      "We’ve started by listening. A short session with the leader closest to this team, before designing anything."
+    ],
+    [
+      "paragraph",
+      "We’ll share what we learn as this unfolds. If you’ve navigated something similar, we’d love to hear how you approached it."
+    ],
+    [
+      "separator",
+      ""
+    ],
+    [
+      "paragraph",
+      "The flood in Bangkok is getting better today, the 2nd of October, but there’s still a warning of heavy rainfall in the week ahead."
+    ],
+    [
+      "paragraph",
+      "We’re in an era of constant change, adapting to geopolitical and business challenges. But the one thing that stays certain: people will cherish the connection between each other. And you’ll only have a high-performing team when you build that meaningful connection with your team."
+    ]
+  ],
+  "author_bio": "Girish co-founded Victus People with Jirina. A licensed Insights Discovery® practitioner and former aviation leader, he works with multicultural teams.",
+  "tags": [
+    "company culture",
+    "emotional intelligence",
+    "High-performing team",
+    "insights discovery",
+    "newsletter",
+    "selfawareness",
+    "team building",
+    "victus people"
+  ]
+}

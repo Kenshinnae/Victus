@@ -1,0 +1,1 @@
+<section class="blog-banner panel"><div class="inner vp-enter"><?php vp_editorial_title( $args ); if ( ! empty( $args['body'] ) ) : ?><p><?php echo vp_case_lines( $args['body'] ); ?></p><?php endif; ?></div></section>

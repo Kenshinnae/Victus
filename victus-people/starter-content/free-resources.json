@@ -1,0 +1,296 @@
+{
+  "categories": [
+    "Insight Discovery",
+    "High-Performing Teams",
+    "Leadership Development"
+  ],
+  "media": {
+    "free-resource-1": "Cross-Cultural Leadership Survey, Thailand 2026",
+    "free-resource-2": "Team Performance Assessment",
+    "free-resource-3": "Four Faces of Accountability",
+    "free-resource-4": "Building Trust & Psychological Safety",
+    "free-resource-5": "Building Connection & Trust in Growing Teams",
+    "free-resource-6": "Team Feedback & Reflection Questions",
+    "free-resource-7": "Leadership Meeting Best Practices",
+    "free-resource-8": "Year-End Reflection Tool: Drawing Timelines",
+    "free-resource-9": "How to Use Coaching Skills in Everyday Leadership Conversations",
+    "free-resource-10": "From Functional to Enterprise Thinking",
+    "free-resource-11": "Team Communication Survey",
+    "free-resource-12": "15-min Check-in Ritual for Leaders of High Performing Teams",
+    "free-resource-13": "From Silos to Alignment",
+    "free-resource-14": "How to Avoid these 4 Unhealthy Online Team Meeting Habits",
+    "free-resource-15": "Self-Awareness Assessment for Leaders",
+    "free-resource-16": "Wheel of Life Assessment",
+    "free-resource-17": "Unlocking Your Executive Presence"
+  },
+  "resources": [
+    {
+      "type": "vp_resource",
+      "key": "free-resource-1",
+      "title": "Cross-Cultural Leadership Survey, Thailand 2026",
+      "order": 1,
+      "image": "free-resource-1",
+      "term": "Leadership Development",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/04/Cross-Cultural-Leadership-Survey-Thailand-2026-1.pdf",
+        "resource_summary": "<p>We spent 4 months asking expat leaders leading Thai teams what their biggest challenge is, what they’ve tried and what actually works.</p>",
+        "resource_button": "Get the Report",
+        "feature_only": 1,
+        "resource_inline_form": 1
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-2",
+      "title": "Team Performance Assessment",
+      "order": 2,
+      "image": "free-resource-2",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/team-performance-assessment-victus-people.pdf",
+        "resource_summary": "<p>Discover your team’s strengths and development priorities in 15 minutes. Based on the Insights® Discovery Team Effectiveness Model.</p>",
+        "resource_button": "Download",
+        "feature_only": 1
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-3",
+      "title": "Four Faces of Accountability",
+      "order": 3,
+      "image": "free-resource-3",
+      "term": "Insight Discovery",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/four-faces-accountability-insights-discovery.pdf",
+        "resource_summary": "<p>Learn how each color energy approaches accountability differently. Based on Amy Edmondson’s research on high-performing teams.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-4",
+      "title": "Building Trust & Psychological Safety",
+      "order": 4,
+      "image": "free-resource-4",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/building-trust-psychological-safety-teams.pdf",
+        "resource_summary": "<p>Create meeting rituals using the PERMA wellbeing model to build psychological safety.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-5",
+      "title": "Building Connection & Trust in Growing Teams",
+      "order": 5,
+      "image": "free-resource-5",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/building-connection-trust-teams.pdf",
+        "resource_summary": "<p>Help new and existing team members build trust through shared stories.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-6",
+      "title": "Team Feedback & Reflection Questions",
+      "order": 6,
+      "image": "free-resource-6",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/team-feedback-reflection-questions-guide.pdf",
+        "resource_summary": "<p>26 powerful questions to deepen team awareness and improve collaboration.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-7",
+      "title": "Leadership Meeting Best Practices",
+      "order": 7,
+      "image": "free-resource-7",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/leadership-meeting-best-practices-distributed-teams.pdf",
+        "resource_summary": "<p>3 research-backed practices to transform your leadership meetings.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-8",
+      "title": "Year-End Reflection Tool: Drawing Timelines",
+      "order": 8,
+      "image": "free-resource-8",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/reflection-tool-year-end.pdf",
+        "resource_summary": "<p>Help team members reflect on their year and build deeper understanding through visual timeline mapping.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-9",
+      "title": "How to Use Coaching Skills in Everyday Leadership Conversations",
+      "order": 9,
+      "image": "free-resource-9",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/03/How-to-use-coaching-skills-in-everyday-leadership-conversations_Victus-People_March-2026.pdf",
+        "resource_summary": "<p>A simple coaching guide for your 1:1s. Learn the GROW Model framework and powerful questions that help your team think for themselves instead of waiting for answers.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-10",
+      "title": "From Functional to Enterprise Thinking",
+      "order": 10,
+      "image": "free-resource-10",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/08/Leadership-resource_From-Functional-to-Enterprise-Thinking_Victus-People-.pdf",
+        "resource_summary": "<p>A short guide for HR and team leads on developing leaders who think beyond their own function. Learn The Four Shifts from functional to enterprise thinking, with reflection questions your leaders can use.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-11",
+      "title": "Team Communication Survey",
+      "order": 11,
+      "image": "free-resource-11",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/10/01.10.26-October-resource_Team-Communication-Survey_Victus-People-.pdf",
+        "resource_summary": "<p>A  short anonymous team survey to find out:</p><ul><li>the current communication quality in the team</li><li>what’s working well</li><li>what could be better</li></ul><p>The answers give the leader what they need for a genuine conversation with the team about what’s getting in the way.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-12",
+      "title": "15-min Check-in Ritual for Leaders of High Performing Teams",
+      "order": 12,
+      "image": "free-resource-12",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/11/1.11.2026_Nov-Resource-_15-Minute-Check-In_Victus-People.pdf",
+        "resource_summary": "<p>Leaders often make 1:1 check-ins about tasks and deadlines, rarely about the person doing it.</p><p>Over time, reports feel they’re being managed rather than empowered.</p><p>This 15-min check-in process supports leaders bring out the best in their team members. It comes with a ready-to-use weekly log.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-13",
+      "title": "From Silos to Alignment",
+      "order": 13,
+      "image": "free-resource-13",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/08/From-Silos-to-Alignment.pdf",
+        "resource_summary": "<p>A short guide for HR and team leads on the One Critical Number approach,one shared number that rallies every department. Includes 4 filters to test your number and a Team Agreement to make it stick.</p><p>Based on research: Verne Harnish’s Rockefeller Habits methodology shows fast-growing companies consistently rally around one critical number each quarter.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-14",
+      "title": "How to Avoid these 4 Unhealthy Online Team Meeting Habits",
+      "order": 14,
+      "image": "free-resource-14",
+      "term": "High-Performing Teams",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/09/01.09.2026-4-Unhealthy-Online-Team-Meetings.pdf",
+        "resource_summary": "<p>Four habits are quietly killing your online meetings. We’ve seen them in many client teams we’ve worked with.</p><p>This short guide helps you know how to avoid those and make your meetings more engaging and memorable.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-15",
+      "title": "Self-Awareness Assessment for Leaders",
+      "order": 15,
+      "image": "free-resource-15",
+      "term": "Leadership Development",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/self-awareness-assessment-leaders-victus-people.pdf",
+        "resource_summary": "<p>Explore your level of self-awareness across 4 research-backed dimensions. Takes only 5-8 minutes.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-16",
+      "title": "Wheel of Life Assessment",
+      "order": 16,
+      "image": "free-resource-16",
+      "term": "Leadership Development",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/01/wheel-of-life-assessment-work-balance.pdf",
+        "resource_summary": "<p>Visual assessment tool to explore your satisfaction across 8 important life areas. Takes just 10 minutes.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    },
+    {
+      "type": "vp_resource",
+      "key": "free-resource-17",
+      "title": "Unlocking Your Executive Presence",
+      "order": 17,
+      "image": "free-resource-17",
+      "term": "Leadership Development",
+      "fields": {
+        "resource_url": "https://victuspeople.com/wp-content/uploads/2026/02/Unlocking-your-Executive-Presence.pdf",
+        "resource_summary": "<p>Master the 3 Cs of executive presence: Confidence, Credibility, and Connection. Complete self-assessment and practical framework to build your leadership presence.</p>",
+        "resource_button": "Download",
+        "feature_only": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "acf_fc_layout": "resources_hero",
+      "eyebrow": "Practical tools",
+      "heading": "Free",
+      "accent": "Resources"
+    },
+    {
+      "acf_fc_layout": "resource_intro",
+      "heading": "For Building High-Performing Teams",
+      "body": "Practical tools based on Insights® Discovery methodology."
+    },
+    {
+      "acf_fc_layout": "resource_feature",
+      "resource": "@post:free-resource-1",
+      "accent": "Cross-Cultural",
+      "image_side": "left"
+    },
+    {
+      "acf_fc_layout": "resource_feature",
+      "resource": "@post:free-resource-2",
+      "accent": "Team Performance",
+      "image_side": "right"
+    },
+    {
+      "acf_fc_layout": "resource_directory",
+      "heading": "Our Resources"
+    }
+  ]
+}

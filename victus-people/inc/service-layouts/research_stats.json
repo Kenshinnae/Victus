@@ -1,0 +1,89 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-pad-16-16-16-16 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-gap-48 sd-pad-96-54-96-54 sd-round-20 sd-bg-001c56 sd-navy-panel",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full",
+              "children": [
+                {
+                  "tag": "h2",
+                  "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-ffffff sd-center",
+                  "kind": "rich",
+                  "field": "heading"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full sd-reflow sd-align-center sd-gap-20",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-w-420 sd-align-center",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-group sd-column sd-full sd-justify-center sd-align-center sd-gap-24 sd-pad-24-24-24-24 sd-round-20 sd-bg-80808026 sd-border-glass liquid-glass",
+                  "children": [
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-64-400-100 sd-ink-ffffff sd-center",
+                      "kind": "text",
+                      "field": "number"
+                    },
+                    {
+                      "tag": "p",
+                      "class": "sd-text sd-full sd-type-16-600-125 sd-ink-ffffff sd-center",
+                      "kind": "text",
+                      "field": "subtitle"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "repeat",
+              "item": {
+                "tag": "div",
+                "class": "wp-block-group sd-column sd-w-420 sd-justify-center sd-align-center sd-gap-24 sd-pad-24-24-24-24 sd-round-20 sd-bg-80808026 sd-border-glass liquid-glass",
+                "children": [
+                  {
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-64-400-100 sd-ink-ffffff sd-center",
+                    "kind": "text",
+                    "field": "number"
+                  },
+                  {
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-16-600-125 sd-ink-ffffff sd-center",
+                    "kind": "text",
+                    "field": "subtitle"
+                  }
+                ]
+              },
+              "field": "items"
+            }
+          ],
+          "presentation": "sd-research-cards"
+        },
+        {
+          "tag": "p",
+          "class": "sd-text sd-full sd-type-16-400-125 sd-ink-ffffff sd-center",
+          "kind": "text",
+          "field": "description"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-row sd-full sd-reflow sd-spread sd-pad-0-70-0-70 sd-section sd-courses",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-w-530 sd-gap-24 sd-pad-128-0-0-0",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-gap-16",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-uppercase sd-full sd-type-18-600-100 sd-ink-073aa0 sd-kicker",
+                  "kind": "text",
+                  "field": "eyebrow",
+                  "presentation": "sd-tracked"
+                },
+                {
+                  "tag": "h2",
+                  "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+                  "kind": "text",
+                  "field": "heading"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+          "kind": "text",
+          "field": "description"
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-w-570 sd-gap-24 sd-pad-128-0-128-0 sd-modules",
+      "children": [
+        {
+          "kind": "repeat",
+          "item": {
+            "tag": "div",
+            "class": "wp-block-group sd-column sd-full sd-gap-24 sd-pad-32-32-32-32 sd-round-20 sd-bg-ffffff sd-border-efefef sd-module sd-card",
+            "children": [
+              {
+                "tag": "div",
+                "class": "wp-block-group sd-row sd-full sd-gap-24",
+                "children": [
+                  {
+                    "tag": "div",
+                    "class": "wp-block-group sd-layer-icon sd-small-icon sd-symbol-48",
+                    "children": [
+                      {
+                        "tag": "figure",
+                        "class": "wp-block-image size-full sd-icon sd-icon-48",
+                        "kind": "icon",
+                        "asset": "group-1-302bd3.svg"
+                      },
+                      {
+                        "tag": "figure",
+                        "class": "wp-block-image size-full sd-icon sd-icon-20",
+                        "kind": "icon",
+                        "asset": "grommet-icons-group-29e01b.svg",
+                        "field": "icon"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "class": "wp-block-group sd-column sd-w-428 sd-gap-8",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "class": "wp-block-group sd-column sd-full",
+                        "children": [
+                          {
+                            "tag": "p",
+                            "class": "sd-text sd-uppercase sd-full sd-type-24-600-110 sd-ink-232323",
+                            "kind": "text",
+                            "field": "title"
+                          },
+                          {
+                            "tag": "p",
+                            "class": "sd-text sd-full sd-type-18-400-125 sd-ink-232323",
+                            "kind": "text",
+                            "field": "sequence"
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "p",
+                        "class": "sd-text sd-full sd-type-18-400-125 sd-ink-657087",
+                        "kind": "text",
+                        "field": "audience"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "hr",
+                "class": "wp-block-separator has-alpha-channel-opacity sd-rule"
+              },
+              {
+                "tag": "div",
+                "class": "wp-block-group sd-column sd-full sd-gap-8",
+                "children": [
+                  {
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-16-600-125 sd-ink-232323",
+                    "kind": "text",
+                    "field": "label"
+                  },
+                  {
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+                    "kind": "text",
+                    "field": "framework"
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "class": "wp-block-group sd-column sd-full sd-gap-8 sd-pad-12-16-12-16 sd-round-10 sd-bg-f4f6f9 sd-border-efefef",
+                "children": [
+                  {
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-16-600-125 sd-ink-073aa0",
+                    "kind": "text",
+                    "field": "label_2"
+                  },
+                  {
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+                    "kind": "text",
+                    "field": "outcome"
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "class": "wp-block-group sd-column sd-full sd-gap-8",
+                "children": [
+                  {
+                    "kind": "paragraphs",
+                    "tag": "p",
+                    "class": "sd-text sd-full sd-type-16-600-125 sd-ink-232323",
+                    "field": "copy"
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "class": "wp-block-buttons",
+                "children": [
+                  {
+                    "tag": "div",
+                    "class": "wp-block-button sd-action-navy",
+                    "children": [
+                      {
+                        "tag": "a",
+                        "class": "wp-block-button__link wp-element-button",
+                        "kind": "text",
+                        "field": "label_3",
+                        "url": "destination"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "field": "modules"
+        }
+      ]
+    }
+  ]
+}

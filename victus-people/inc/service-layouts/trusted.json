@@ -1,0 +1,82 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-64 sd-pad-96-70-96-70 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-spread",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-673 sd-gap-24",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+              "kind": "text",
+              "field": "heading"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-full",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-657 sd-type-24-600-110 sd-ink-232323",
+                  "kind": "text",
+                  "field": "title"
+                }
+              ],
+              "presentation": "sd-accent-rule"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-gap-24",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+                  "kind": "text",
+                  "field": "description"
+                },
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
+                  "kind": "text",
+                  "field": "description_2",
+                  "format": "flow"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-531",
+          "children": [
+            {
+              "tag": "figure",
+              "class": "wp-block-image size-full sd-image sd-full sd-ratio-1334 sd-media-rounded",
+              "kind": "image",
+              "field": "photo",
+              "url": "image_link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full",
+      "children": [
+        {
+          "tag": "figure",
+          "class": "wp-block-image size-full sd-image sd-full sd-video-poster sd-ratio-1781 sd-media-rounded",
+          "kind": "image",
+          "field": "photo_2",
+          "url": "image_link_2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "key": "group_vp_about_page",
+  "title": "About page",
+  "fields": [
+    {
+      "name": "about_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "layouts": {
+        "layout_vp_about_about_hero": {
+          "key": "layout_vp_about_about_hero",
+          "name": "about_hero",
+          "label": "About hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "text",
+              "key": "field_vp_about_about_hero_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_about_about_hero_heading"
+            },
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "key": "field_vp_about_about_hero_image"
+            }
+          ]
+        },
+        "layout_vp_about_founders": {
+          "key": "layout_vp_about_founders",
+          "name": "founders",
+          "label": "Founders’ story",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_about_founders_heading"
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_about_founders_intro"
+            },
+            {
+              "name": "subheading",
+              "label": "Story heading",
+              "type": "text",
+              "key": "field_vp_about_founders_subheading"
+            },
+            {
+              "name": "body",
+              "label": "Description",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_about_founders_body"
+            },
+            {
+              "name": "byline",
+              "label": "Sign-off",
+              "type": "text",
+              "key": "field_vp_about_founders_byline"
+            },
+            {
+              "name": "bio",
+              "label": "Credentials",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_about_founders_bio"
+            }
+          ]
+        },
+        "layout_vp_about_values": {
+          "key": "layout_vp_about_values",
+          "name": "values",
+          "label": "Communication values",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "eyebrow",
+              "label": "Small label above the heading",
+              "type": "text",
+              "key": "field_vp_about_values_eyebrow"
+            },
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_about_values_heading"
+            },
+            {
+              "name": "cards",
+              "label": "Values",
+              "type": "repeater",
+              "sub_fields": [
+                {
+                  "name": "icon",
+                  "label": "Icon",
+                  "type": "select",
+                  "choices": {
+                    "empathy": "Empathy",
+                    "respect": "Respect",
+                    "integrity": "Integrity",
+                    "excellence": "Excellence"
+                  },
+                  "key": "field_vp_about_values_cards_icon"
+                },
+                {
+                  "name": "title",
+                  "label": "Value",
+                  "type": "text",
+                  "key": "field_vp_about_values_cards_title"
+                },
+                {
+                  "name": "question",
+                  "label": "Question",
+                  "type": "text",
+                  "key": "field_vp_about_values_cards_question"
+                },
+                {
+                  "name": "body",
+                  "label": "Description",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "key": "field_vp_about_values_cards_body"
+                }
+              ],
+              "layout": "block",
+              "button_label": "Add item",
+              "key": "field_vp_about_values_cards"
+            }
+          ]
+        },
+        "layout_vp_about_advantages": {
+          "key": "layout_vp_about_advantages",
+          "name": "advantages",
+          "label": "Our advantages",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_about_advantages_heading"
+            },
+            {
+              "name": "stats",
+              "label": "Statistics",
+              "type": "repeater",
+              "sub_fields": [
+                {
+                  "name": "number",
+                  "label": "Number (including % when applicable)",
+                  "type": "text",
+                  "key": "field_vp_about_advantages_stats_number"
+                },
+                {
+                  "name": "unit",
+                  "label": "Superscript suffix",
+                  "type": "text",
+                  "key": "field_vp_about_advantages_stats_unit"
+                },
+                {
+                  "name": "label",
+                  "label": "Caption",
+                  "type": "text",
+                  "key": "field_vp_about_advantages_stats_label"
+                }
+              ],
+              "layout": "block",
+              "button_label": "Add item",
+              "key": "field_vp_about_advantages_stats"
+            },
+            {
+              "name": "items",
+              "label": "Advantages",
+              "type": "repeater",
+              "sub_fields": [
+                {
+                  "name": "title",
+                  "label": "Title",
+                  "type": "text",
+                  "key": "field_vp_about_advantages_items_title"
+                },
+                {
+                  "name": "body",
+                  "label": "Description",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "key": "field_vp_about_advantages_items_body"
+                }
+              ],
+              "layout": "block",
+              "button_label": "Add item",
+              "key": "field_vp_about_advantages_items"
+            },
+            {
+              "name": "image",
+              "label": "Image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "key": "field_vp_about_advantages_image"
+            }
+          ]
+        },
+        "layout_vp_about_quote": {
+          "key": "layout_vp_about_quote",
+          "name": "quote",
+          "label": "Quotation and call to action",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "quote",
+              "label": "Quotation",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_about_quote_quote"
+            },
+            {
+              "name": "button",
+              "label": "Button label",
+              "type": "text",
+              "key": "field_vp_about_quote_button"
+            },
+            {
+              "name": "url",
+              "label": "Button destination",
+              "type": "text",
+              "instructions": "Enter a full URL or #contact to use the footer contact details.",
+              "key": "field_vp_about_quote_url"
+            }
+          ]
+        },
+        "layout_vp_about_certifications": {
+          "key": "layout_vp_about_certifications",
+          "name": "certifications",
+          "label": "Certifications and qualifications",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_about_certifications_heading"
+            },
+            {
+              "name": "logos",
+              "label": "Accreditation logos",
+              "type": "gallery",
+              "return_format": "id",
+              "key": "field_vp_about_certifications_logos"
+            }
+          ]
+        }
+      },
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "key": "field_vp_about_about_sections"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-about.php"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "menu_order": -10,
+  "modified": 1796515200,
+  "hide_on_screen": [
+    "the_content"
+  ]
+}

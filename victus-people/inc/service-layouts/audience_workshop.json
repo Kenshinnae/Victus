@@ -1,0 +1,105 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-gap-96 sd-pad-96-70-96-70 sd-round-20 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-96",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-673",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+              "kind": "text",
+              "field": "heading"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-531 sd-gap-24",
+          "children": [
+            {
+              "kind": "repeat",
+              "item": {
+                "tag": "details",
+                "class": "wp-block-details sd-faq sd-topic-detail",
+                "kind": "details",
+                "title": "question",
+                "body": "answer"
+              },
+              "field": "questions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-gap-22",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-32 sd-pad-96-200-96-200 sd-round-20 sd-border-glass sd-gradient sd-gradient",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-ffffff sd-center",
+              "kind": "rich",
+              "field": "heading_2"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-18-400-125 sd-ink-ffffff sd-center",
+                  "kind": "text",
+                  "field": "description"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-buttons",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "wp-block-button sd-action-orange",
+                  "children": [
+                    {
+                      "tag": "a",
+                      "class": "wp-block-button__link wp-element-button",
+                      "kind": "text",
+                      "field": "label",
+                      "url": "destination"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "presentation": "sd-glass-callout"
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-gallery",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group gallery-track",
+              "children": [],
+              "kind": "gallery",
+              "field": "photos",
+              "figure_class": "wp-block-image size-full sd-image sd-w-400 sd-ratio-1493"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

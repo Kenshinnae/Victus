@@ -1,0 +1,54 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-pad-128-70-128-70 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-gap-180",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-378",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full sd-gap-16",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-uppercase sd-full sd-type-18-600-100 sd-ink-073aa0 sd-kicker",
+                  "kind": "text",
+                  "field": "eyebrow",
+                  "presentation": "sd-tracked"
+                },
+                {
+                  "tag": "h2",
+                  "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+                  "kind": "text",
+                  "field": "heading"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-faq-list sd-w-742",
+          "children": [
+            {
+              "kind": "repeat",
+              "item": {
+                "tag": "details",
+                "class": "wp-block-details sd-faq",
+                "kind": "details",
+                "title": "question",
+                "body": "answer"
+              },
+              "field": "questions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

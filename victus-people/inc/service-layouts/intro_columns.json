@@ -1,0 +1,68 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-align-center sd-pad-96-70-96-70 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-row sd-full sd-reflow sd-spread",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-530 sd-gap-16",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-full sd-type-48-600-110 sd-ink-001c56",
+              "kind": "text",
+              "field": "heading"
+            },
+            {
+              "tag": "p",
+              "class": "sd-text sd-full sd-type-24-600-110 sd-ink-073aa0",
+              "kind": "text",
+              "field": "title"
+            },
+            {
+              "tag": "p",
+              "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+              "kind": "text",
+              "field": "description"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-column sd-w-531 sd-gap-24",
+          "children": [
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-row sd-full",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-515 sd-type-24-600-110 sd-ink-232323",
+                  "kind": "text",
+                  "field": "title_2"
+                }
+              ],
+              "presentation": "sd-accent-rule"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-full",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-16-400-125 sd-ink-657087",
+                  "kind": "text",
+                  "field": "description_2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presentation": "sd-before-intro-columns"
+}

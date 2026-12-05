@@ -1,0 +1,55 @@
+{
+  "key": "group_vp_case",
+  "title": "Homepage testimonial (optional)",
+  "fields": [
+    {
+      "key": "field_vp_case_quote",
+      "label": "Testimonial",
+      "name": "quote",
+      "type": "textarea",
+      "rows": 6,
+      "new_lines": "",
+      "instructions": "Add an approved quotation to include this case in the homepage testimonial slider."
+    },
+    {
+      "key": "field_vp_case_person",
+      "label": "Interviewee",
+      "name": "person",
+      "type": "text"
+    },
+    {
+      "key": "field_vp_case_position",
+      "label": "Role",
+      "name": "position",
+      "type": "text"
+    },
+    {
+      "key": "field_vp_case_logo",
+      "label": "Client logo",
+      "name": "logo",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all"
+    },
+    {
+      "key": "field_vp_case_case_cta_label",
+      "label": "Button label",
+      "name": "case_cta_label",
+      "type": "text"
+    },
+    {
+      "key": "field_vp_case_case_cta_url",
+      "label": "Button URL",
+      "name": "case_cta_url",
+      "type": "text",
+      "instructions": "Leave empty to link to this case study. Enter a URL to override the destination."
+    }
+  ],
+  "location": [],
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1796420000
+}

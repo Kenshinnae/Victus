@@ -1,0 +1,84 @@
+{
+  "key": "group_vp_resource",
+  "title": "Resource details",
+  "fields": [
+    {
+      "key": "field_vp_resource_file",
+      "name": "resource_file",
+      "label": "Download file",
+      "type": "file",
+      "return_format": "id",
+      "library": "all",
+      "instructions": "Choose the document from the Media Library. The form records the request before opening this file."
+    },
+    {
+      "key": "field_vp_resource_resource_url",
+      "name": "resource_url",
+      "label": "External tool URL",
+      "type": "url",
+      "required": 0,
+      "instructions": "For a web-based tool, enter its full URL. An uploaded file takes priority."
+    },
+    {
+      "key": "field_vp_resource_resource_categories",
+      "name": "resource_categories",
+      "label": "Categories",
+      "type": "taxonomy",
+      "taxonomy": "vp_resource_category",
+      "field_type": "multi_select",
+      "return_format": "id",
+      "ui": 1,
+      "required": 1,
+      "add_term": 1,
+      "save_terms": 1,
+      "load_terms": 1,
+      "instructions": "Choose at least one category. Use the + button to create one. Published resources appear in every category selected here."
+    },
+    {
+      "key": "field_vp_resource_resource_summary",
+      "name": "resource_summary",
+      "label": "Short description",
+      "type": "wysiwyg",
+      "tabs": "visual",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "instructions": "Describe what the reader will get. Use a short paragraph or a list."
+    },
+    {
+      "key": "field_vp_resource_resource_button",
+      "name": "resource_button",
+      "label": "Button label",
+      "type": "text",
+      "default_value": "Download",
+      "required": 1
+    },
+    {
+      "key": "field_vp_resource_feature_only",
+      "name": "feature_only",
+      "label": "Featured placement only",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "Enable to keep this resource out of the category library. Choose it in a Featured resource section on the Free Resources page."
+    },
+    {
+      "key": "field_vp_resource_resource_inline_form",
+      "name": "resource_inline_form",
+      "label": "Show email field in featured banner",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "Display the email field directly in a featured banner. Otherwise its button opens the email form. Library cards always open the form."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "vp_resource"
+      }
+    ]
+  ],
+  "active": true
+}

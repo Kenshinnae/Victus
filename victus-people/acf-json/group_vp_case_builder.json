@@ -1,0 +1,892 @@
+{
+  "key": "group_vp_case_builder",
+  "title": "Case study content",
+  "fields": [
+    {
+      "name": "directory_tab",
+      "label": "Directory card",
+      "type": "accordion",
+      "key": "field_vp_case_directory_tab",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "name": "context",
+      "label": "Team, industry and location",
+      "type": "text",
+      "key": "field_vp_case_context"
+    },
+    {
+      "name": "summary",
+      "label": "Story summary",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "key": "field_vp_case_summary"
+    },
+    {
+      "name": "metric_prefix",
+      "label": "Metric prefix",
+      "type": "text",
+      "instructions": "For example, “2.8 to”.",
+      "key": "field_vp_case_metric_prefix"
+    },
+    {
+      "name": "metric_value",
+      "label": "Featured metric",
+      "type": "text",
+      "instructions": "For example, “4.1”. Leave empty for a text-only card.",
+      "key": "field_vp_case_metric_value"
+    },
+    {
+      "name": "metric_caption",
+      "label": "Metric caption",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "key": "field_vp_case_metric_caption"
+    },
+    {
+      "key": "field_vp_case_case_introduction_tab",
+      "name": "",
+      "label": "Story introduction",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_introduction",
+      "name": "case_introduction",
+      "label": "Story introduction",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_introduction_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "heading",
+          "label": "Headline override",
+          "type": "text",
+          "instructions": "Leave empty to use the case title. The eyebrow uses the card context.",
+          "key": "field_vp_case_introduction_heading"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_metrics_tab",
+      "name": "",
+      "label": "Headline results",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_metrics",
+      "name": "case_metrics",
+      "label": "Headline results",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_metrics_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "lead",
+          "label": "Introduction override",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "instructions": "Leave empty to use the card summary.",
+          "key": "field_vp_case_metrics_lead"
+        },
+        {
+          "name": "metrics",
+          "label": "Results",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add result",
+          "sub_fields": [
+            {
+              "name": "value",
+              "label": "Value",
+              "type": "text",
+              "key": "field_vp_case_metrics_metrics_value"
+            },
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_case_metrics_metrics_label"
+            }
+          ],
+          "key": "field_vp_case_metrics_metrics",
+          "collapsed": "field_vp_case_metrics_metrics_value"
+        },
+        {
+          "name": "note_prefix",
+          "label": "Note lead-in",
+          "type": "text",
+          "key": "field_vp_case_metrics_note_prefix"
+        },
+        {
+          "name": "note",
+          "label": "Note",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_metrics_note"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_quotation_tab",
+      "name": "",
+      "label": "Full-width quotation",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_quotation",
+      "name": "case_quotation",
+      "label": "Full-width quotation",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_quotation_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "quote",
+          "label": "Quotation",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_quotation_quote"
+        },
+        {
+          "name": "author",
+          "label": "Attribution",
+          "type": "text",
+          "key": "field_vp_case_quotation_author"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_starting_point_tab",
+      "name": "",
+      "label": "Starting point and quotation",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_starting_point",
+      "name": "case_starting_point",
+      "label": "Starting point and quotation",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_starting_point_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "eyebrow",
+          "label": "Small label above the heading",
+          "type": "text",
+          "key": "field_vp_case_starting_point_eyebrow"
+        },
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_starting_point_heading"
+        },
+        {
+          "name": "body",
+          "label": "Story",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_starting_point_body"
+        },
+        {
+          "name": "quote",
+          "label": "Quotation",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_starting_point_quote"
+        },
+        {
+          "name": "author",
+          "label": "Attribution",
+          "type": "text",
+          "key": "field_vp_case_starting_point_author"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_timeline_tab",
+      "name": "",
+      "label": "Steps on a timeline",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_timeline",
+      "name": "case_timeline",
+      "label": "Steps on a timeline",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_timeline_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "eyebrow",
+          "label": "Small label above the heading",
+          "type": "text",
+          "key": "field_vp_case_timeline_eyebrow"
+        },
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_timeline_heading"
+        },
+        {
+          "name": "steps",
+          "label": "Steps",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add step",
+          "sub_fields": [
+            {
+              "name": "title",
+              "label": "Step title",
+              "type": "text",
+              "key": "field_vp_case_timeline_steps_title"
+            },
+            {
+              "name": "body",
+              "label": "Description",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_case_timeline_steps_body"
+            }
+          ],
+          "key": "field_vp_case_timeline_steps",
+          "collapsed": "field_vp_case_timeline_steps_title"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_findings_tab",
+      "name": "",
+      "label": "Findings and colour wheel",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_findings",
+      "name": "case_findings",
+      "label": "Findings and colour wheel",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_findings_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "eyebrow",
+          "label": "Small label above the heading",
+          "type": "text",
+          "key": "field_vp_case_findings_eyebrow"
+        },
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_findings_heading"
+        },
+        {
+          "name": "body",
+          "label": "Findings",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_findings_body"
+        },
+        {
+          "name": "quote",
+          "label": "Quotation",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_findings_quote"
+        },
+        {
+          "name": "author",
+          "label": "Attribution",
+          "type": "text",
+          "key": "field_vp_case_findings_author"
+        },
+        {
+          "key": "field_vp_case_findings_counts_help",
+          "label": "Colour wheel",
+          "name": "",
+          "type": "message",
+          "message": "Enter counts only. Percentages and the team total are calculated. Edit the shared wording in Theme Settings → Case study colours.",
+          "new_lines": "wpautop",
+          "esc_html": 1
+        },
+        {
+          "key": "field_vp_case_case_findings_red",
+          "name": "red",
+          "label": "Fiery Red · people",
+          "type": "number",
+          "min": 0,
+          "step": 1,
+          "wrapper": {
+            "width": "25"
+          }
+        },
+        {
+          "key": "field_vp_case_case_findings_blue",
+          "name": "blue",
+          "label": "Cool Blue · people",
+          "type": "number",
+          "min": 0,
+          "step": 1,
+          "wrapper": {
+            "width": "25"
+          }
+        },
+        {
+          "key": "field_vp_case_case_findings_yellow",
+          "name": "yellow",
+          "label": "Sunshine Yellow · people",
+          "type": "number",
+          "min": 0,
+          "step": 1,
+          "wrapper": {
+            "width": "25"
+          }
+        },
+        {
+          "key": "field_vp_case_case_findings_green",
+          "name": "green",
+          "label": "Earth Green · people",
+          "type": "number",
+          "min": 0,
+          "step": 1,
+          "wrapper": {
+            "width": "25"
+          }
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_agreements_tab",
+      "name": "",
+      "label": "Team agreements",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_agreements",
+      "name": "case_agreements",
+      "label": "Team agreements",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_agreements_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "text",
+          "key": "field_vp_case_agreements_heading"
+        },
+        {
+          "name": "items",
+          "label": "Agreements",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add agreement",
+          "sub_fields": [
+            {
+              "name": "label",
+              "label": "Agreement",
+              "type": "text",
+              "key": "field_vp_case_agreements_items_label"
+            }
+          ],
+          "key": "field_vp_case_agreements_items",
+          "collapsed": "field_vp_case_agreements_items_label"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_results_tab",
+      "name": "",
+      "label": "Survey comparison",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_results",
+      "name": "case_results",
+      "label": "Survey comparison",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_results_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "eyebrow",
+          "label": "Small label above the heading",
+          "type": "text",
+          "key": "field_vp_case_results_eyebrow"
+        },
+        {
+          "name": "heading",
+          "label": "Heading",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_results_heading"
+        },
+        {
+          "name": "measure",
+          "label": "Measure column",
+          "type": "text",
+          "default_value": "Measure",
+          "key": "field_vp_case_results_measure"
+        },
+        {
+          "name": "before",
+          "label": "First period",
+          "type": "text",
+          "default_value": "Before",
+          "key": "field_vp_case_results_before"
+        },
+        {
+          "name": "after",
+          "label": "Second period",
+          "type": "text",
+          "default_value": "After",
+          "key": "field_vp_case_results_after"
+        },
+        {
+          "name": "change",
+          "label": "Change column",
+          "type": "text",
+          "default_value": "Change",
+          "key": "field_vp_case_results_change"
+        },
+        {
+          "name": "measures",
+          "label": "Survey rows",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add measure",
+          "sub_fields": [
+            {
+              "name": "label",
+              "label": "Measure",
+              "type": "text",
+              "key": "field_vp_case_results_measures_label"
+            },
+            {
+              "name": "before",
+              "label": "Before",
+              "type": "text",
+              "key": "field_vp_case_results_measures_before"
+            },
+            {
+              "name": "after",
+              "label": "After",
+              "type": "text",
+              "key": "field_vp_case_results_measures_after"
+            },
+            {
+              "name": "delta",
+              "label": "Change",
+              "type": "text",
+              "key": "field_vp_case_results_measures_delta"
+            },
+            {
+              "name": "trend",
+              "label": "Trend",
+              "type": "select",
+              "choices": {
+                "up": "Increase",
+                "down": "Decrease",
+                "flat": "Unchanged"
+              },
+              "key": "field_vp_case_results_measures_trend"
+            }
+          ],
+          "key": "field_vp_case_results_measures",
+          "collapsed": "field_vp_case_results_measures_label"
+        },
+        {
+          "name": "note_heading",
+          "label": "Explanation heading",
+          "type": "text",
+          "key": "field_vp_case_results_note_heading"
+        },
+        {
+          "name": "note",
+          "label": "Explanation",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_results_note"
+        },
+        {
+          "name": "source",
+          "label": "Source note",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_results_source"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_responses_tab",
+      "name": "",
+      "label": "Survey gauges and participant quotes",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_responses",
+      "name": "case_responses",
+      "label": "Survey gauges and participant quotes",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_responses_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "heading",
+          "label": "Gauge heading",
+          "type": "text",
+          "key": "field_vp_case_responses_heading"
+        },
+        {
+          "name": "gauges",
+          "label": "Response gauges",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add gauge",
+          "sub_fields": [
+            {
+              "name": "label",
+              "label": "Response",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_case_responses_gauges_label"
+            },
+            {
+              "name": "count",
+              "label": "Responses",
+              "type": "number",
+              "min": 0,
+              "key": "field_vp_case_responses_gauges_count"
+            },
+            {
+              "name": "total",
+              "label": "Total respondents",
+              "type": "number",
+              "min": 1,
+              "key": "field_vp_case_responses_gauges_total"
+            }
+          ],
+          "key": "field_vp_case_responses_gauges",
+          "collapsed": "field_vp_case_responses_gauges_label"
+        },
+        {
+          "name": "quotes",
+          "label": "Participant quotations",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add quote",
+          "sub_fields": [
+            {
+              "name": "quote",
+              "label": "Quotation",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_case_responses_quotes_quote"
+            },
+            {
+              "name": "author",
+              "label": "Attribution",
+              "type": "text",
+              "key": "field_vp_case_responses_quotes_author"
+            }
+          ],
+          "key": "field_vp_case_responses_quotes",
+          "collapsed": "field_vp_case_responses_quotes_quote"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_case_next_steps_tab",
+      "name": "",
+      "label": "Progress and next steps",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_next_steps",
+      "name": "case_next_steps",
+      "label": "Progress and next steps",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_case_next_steps_visible",
+          "name": "visible",
+          "label": "Show section",
+          "type": "true_false",
+          "ui": 1,
+          "default_value": 1,
+          "ui_on_text": "Shown",
+          "ui_off_text": "Hidden"
+        },
+        {
+          "name": "eyebrow",
+          "label": "Text above the headline",
+          "type": "text",
+          "key": "field_vp_case_next_steps_eyebrow",
+          "placeholder": "e.g. What’s next"
+        },
+        {
+          "name": "heading",
+          "label": "Section headline",
+          "type": "textarea",
+          "rows": 2,
+          "new_lines": "",
+          "key": "field_vp_case_next_steps_heading"
+        },
+        {
+          "name": "body",
+          "label": "Opening paragraph",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "key": "field_vp_case_next_steps_body"
+        },
+        {
+          "name": "worked",
+          "label": "Left column heading",
+          "type": "text",
+          "key": "field_vp_case_next_steps_worked"
+        },
+        {
+          "name": "wins",
+          "label": "Results in the left column",
+          "type": "repeater",
+          "layout": "table",
+          "button_label": "Add a result",
+          "sub_fields": [
+            {
+              "name": "value",
+              "label": "Result",
+              "type": "text",
+              "key": "field_vp_case_next_steps_wins_value",
+              "placeholder": "e.g. 5 of 8",
+              "wrapper": {
+                "width": "24"
+              }
+            },
+            {
+              "name": "label",
+              "label": "What changed",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": "",
+              "key": "field_vp_case_next_steps_wins_label",
+              "placeholder": "Describe what this result measures."
+            }
+          ],
+          "key": "field_vp_case_next_steps_wins",
+          "collapsed": ""
+        },
+        {
+          "name": "growing",
+          "label": "Right column heading",
+          "type": "text",
+          "key": "field_vp_case_next_steps_growing"
+        },
+        {
+          "name": "goals",
+          "label": "Results in the right column",
+          "type": "repeater",
+          "layout": "table",
+          "button_label": "Add a result",
+          "sub_fields": [
+            {
+              "name": "value",
+              "label": "Result",
+              "type": "text",
+              "key": "field_vp_case_next_steps_goals_value",
+              "placeholder": "e.g. 5 of 8",
+              "wrapper": {
+                "width": "24"
+              }
+            },
+            {
+              "name": "label",
+              "label": "What changed",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": "",
+              "key": "field_vp_case_next_steps_goals_label",
+              "placeholder": "Describe what this result measures."
+            }
+          ],
+          "key": "field_vp_case_next_steps_goals",
+          "collapsed": ""
+        },
+        {
+          "name": "recaps",
+          "label": "Follow-up cards",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add card",
+          "sub_fields": [
+            {
+              "name": "title",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_case_next_steps_recaps_title"
+            },
+            {
+              "name": "body",
+              "label": "Text",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_case_next_steps_recaps_body"
+            },
+            {
+              "name": "quote",
+              "label": "Approved quote (optional)",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_case_next_steps_recaps_quote"
+            }
+          ],
+          "key": "field_vp_case_next_steps_recaps",
+          "collapsed": "field_vp_case_next_steps_recaps_title"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "case_study"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "menu_order": -10,
+  "modified": 1796484214
+}

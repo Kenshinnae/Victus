@@ -1,0 +1,121 @@
+{
+  "key": "group_vp_blog_page",
+  "title": "Blog directory",
+  "fields": [
+    {
+      "name": "blog_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "layouts": {
+        "layout_vp_blog_blog_hero": {
+          "key": "layout_vp_blog_blog_hero",
+          "name": "blog_hero",
+          "label": "Blog hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_blog_blog_hero_heading"
+            },
+            {
+              "name": "accent",
+              "label": "Accent line",
+              "type": "text",
+              "key": "field_vp_blog_blog_hero_accent"
+            },
+            {
+              "name": "body",
+              "label": "Description",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "key": "field_vp_blog_blog_hero_body"
+            }
+          ]
+        },
+        "layout_vp_blog_articles": {
+          "key": "layout_vp_blog_articles",
+          "name": "articles",
+          "label": "Article directory",
+          "display": "block",
+          "sub_fields": [
+            {
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "key": "field_vp_blog_articles_heading"
+            },
+            {
+              "name": "pinned",
+              "label": "Featured articles (optional)",
+              "type": "relationship",
+              "post_type": [
+                "post"
+              ],
+              "instructions": "Selected posts appear first in this order. Other published articles follow by date.",
+              "return_format": "id",
+              "key": "field_vp_blog_articles_pinned"
+            },
+            {
+              "name": "categories",
+              "label": "Filter categories",
+              "type": "taxonomy",
+              "taxonomy": "category",
+              "field_type": "multi_select",
+              "return_format": "id",
+              "allow_null": 1,
+              "add_term": 0,
+              "instructions": "Leave empty to show all categories with articles.",
+              "key": "field_vp_blog_articles_categories"
+            },
+            {
+              "name": "per_page",
+              "label": "Articles per page",
+              "type": "number",
+              "default_value": 6,
+              "min": 1,
+              "max": 24,
+              "key": "field_vp_blog_articles_per_page"
+            },
+            {
+              "name": "button",
+              "label": "Load more button label",
+              "type": "text",
+              "default_value": "Load more articles",
+              "key": "field_vp_blog_articles_button"
+            }
+          ]
+        }
+      },
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "key": "field_vp_blog_blog_sections"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-blog.php"
+      }
+    ],
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "posts_page"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "menu_order": -10,
+  "modified": 1796515200,
+  "hide_on_screen": [
+    "the_content"
+  ]
+}

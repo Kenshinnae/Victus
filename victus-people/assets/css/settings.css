@@ -1,0 +1,19 @@
+.vp-settings-help { padding: 2px 12px 8px; }
+.vp-settings-help h3 { margin: 18px 0 6px; font-size: 14px; }
+.vp-settings-help ul { margin-top: 0; }
+.vp-logo-dark .acf-image-uploader .image-wrap { background: #001c56; border-radius: 4px; }
+.acf-field[data-key="field_vp_options_footer_logo"] .image-wrap,
+.acf-field[data-key="field_vp_options_header_scrolled_logo"] .image-wrap { background: white; outline: 1px solid #dce1e9; }
+.acf-field[data-key="field_vp_options_socials_platform"] .acf-input { display: flex; align-items: center; gap: 8px; }
+.acf-field[data-key="field_vp_options_socials_platform"] .acf-input select { flex: 1; min-width: 0; }
+.acf-field[data-key="field_vp_options_socials_platform"] .acf-input::before {
+	content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%;
+	background: var(--icon-bg, transparent) var(--icon-image) center / var(--icon-size, contain) no-repeat;
+}
+.acf-input:has(> select option[value="instagram"]:checked) { --icon-image: url(../icons/instagram.svg); --icon-bg: #001c56; --icon-size: 60%; }
+.acf-input:has(> select option[value="tiktok"]:checked) { --icon-image: url(../icons/tiktok.svg); --icon-bg: #001c56; --icon-size: 60%; }
+.acf-input:has(> select option[value="linkedin"]:checked) { --icon-image: url(../icons/linkedin.svg); }
+.acf-input:has(> select option[value="youtube"]:checked) { --icon-image: url(../icons/youtube.svg); }
+.acf-input:has(> select option[value="mail"]:checked) { --icon-image: url(../icons/mail.svg); }
+.acf-input:has(> select option[value="phone"]:checked) { --icon-image: url(../icons/phone.svg); }
+.acf-field[data-key="field_vp_options_socials_platform"] .acf-input:has(option[value="custom"]:checked)::before { display: none; }

@@ -1,0 +1,163 @@
+{
+  "key": "group_vp_resources_page",
+  "title": "Free Resources page",
+  "fields": [
+    {
+      "name": "resources_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "layouts": {
+        "layout_vp_resources_resources_hero": {
+          "key": "layout_vp_resources_resources_hero",
+          "name": "resources_hero",
+          "label": "Page hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_resources_resources_hero_eyebrow",
+              "name": "eyebrow",
+              "label": "Introductory label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_resources_resources_hero_heading",
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1
+            },
+            {
+              "key": "field_vp_resources_resources_hero_accent",
+              "name": "accent",
+              "label": "Highlighted text",
+              "type": "text"
+            }
+          ]
+        },
+        "layout_vp_resources_resource_intro": {
+          "key": "layout_vp_resources_resource_intro",
+          "name": "resource_intro",
+          "label": "Section introduction",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_resources_resource_intro_heading",
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "required": 1
+            },
+            {
+              "key": "field_vp_resources_resource_intro_body",
+              "name": "body",
+              "label": "Description",
+              "type": "textarea",
+              "rows": 2
+            }
+          ]
+        },
+        "layout_vp_resources_resource_feature": {
+          "key": "layout_vp_resources_resource_feature",
+          "name": "resource_feature",
+          "label": "Featured resource",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_resources_resource_feature_resource",
+              "name": "resource",
+              "label": "Resource",
+              "type": "post_object",
+              "post_type": [
+                "vp_resource"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "required": 1,
+              "return_format": "id",
+              "ui": 1,
+              "instructions": "Choose a published resource. Its cover, title, summary and button are taken from the resource itself."
+            },
+            {
+              "key": "field_vp_resources_resource_feature_accent",
+              "name": "accent",
+              "label": "Opening words to highlight",
+              "type": "text",
+              "instructions": "Optional. Copy the first words of the resource title to display them in orange on a separate line."
+            },
+            {
+              "key": "field_vp_resources_resource_feature_image_side",
+              "name": "image_side",
+              "label": "Cover position on desktop",
+              "type": "button_group",
+              "choices": {
+                "left": "Left",
+                "right": "Right"
+              },
+              "default_value": "left"
+            }
+          ]
+        },
+        "layout_vp_resources_resource_directory": {
+          "key": "layout_vp_resources_resource_directory",
+          "name": "resource_directory",
+          "label": "Resource library",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_resources_resource_directory_heading",
+              "name": "heading",
+              "label": "Heading",
+              "type": "text",
+              "default_value": "Our Resources"
+            },
+            {
+              "key": "field_vp_resources_resource_directory_category_order",
+              "name": "category_order",
+              "label": "First categories",
+              "type": "taxonomy",
+              "taxonomy": "vp_resource_category",
+              "field_type": "multi_select",
+              "return_format": "id",
+              "allow_null": 1,
+              "add_term": 0,
+              "instructions": "Optional. These categories appear first. Other categories with published resources follow alphabetically."
+            },
+            {
+              "key": "field_vp_resources_resource_directory_initial_category",
+              "name": "initial_category",
+              "label": "Initially selected category",
+              "type": "taxonomy",
+              "taxonomy": "vp_resource_category",
+              "field_type": "select",
+              "return_format": "id",
+              "allow_null": 1,
+              "add_term": 0,
+              "instructions": "Leave empty to open the first category."
+            }
+          ]
+        }
+      },
+      "button_label": "Add section",
+      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "key": "field_vp_resources_resources_sections"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "page-free-resources.php"
+      }
+    ]
+  ],
+  "active": true,
+  "position": "normal",
+  "style": "default",
+  "menu_order": -10,
+  "modified": 1796515200,
+  "hide_on_screen": [
+    "the_content"
+  ]
+}

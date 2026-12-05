@@ -1,0 +1,91 @@
+{
+  "tag": "div",
+  "class": "wp-block-group sd-column sd-full sd-pad-16-16-16-16 sd-section",
+  "children": [
+    {
+      "tag": "div",
+      "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-64 sd-pad-128-54-128-54 sd-round-20 sd-gradient sd-gradient",
+      "children": [
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full sd-reflow sd-spread",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "wp-block-heading sd-text sd-w-640 sd-type-48-300-100 sd-ink-ffffff",
+              "kind": "rich",
+              "field": "heading"
+            },
+            {
+              "tag": "div",
+              "class": "wp-block-group sd-column sd-w-531 sd-gap-16",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-w-266 sd-type-24-400-110 sd-ink-ffffff",
+                  "kind": "text",
+                  "field": "title"
+                },
+                {
+                  "tag": "p",
+                  "class": "sd-text sd-full sd-type-16-400-125 sd-ink-ffffff",
+                  "kind": "text",
+                  "field": "description"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "wp-block-group sd-row sd-full sd-reflow sd-spread sd-align-center",
+          "children": [
+            {
+              "kind": "repeat",
+              "item": {
+                "tag": "div",
+                "class": "wp-block-group sd-column sd-w-420 sd-align-center",
+                "children": [
+                  {
+                    "tag": "div",
+                    "class": "wp-block-group sd-column sd-full sd-gap-24 sd-pad-24-24-24-24 sd-round-20 sd-bg-80808026 sd-border-glass liquid-glass",
+                    "children": [
+                      {
+                        "tag": "p",
+                        "class": "sd-text sd-type-48-500-110 sd-ink-ffffff sd-center",
+                        "kind": "text",
+                        "field": "number"
+                      },
+                      {
+                        "tag": "div",
+                        "class": "wp-block-group sd-column sd-full sd-align-center sd-gap-16",
+                        "children": [
+                          {
+                            "tag": "p",
+                            "class": "sd-text sd-full sd-type-24-600-100 sd-ink-ffffff",
+                            "kind": "text",
+                            "field": "title"
+                          },
+                          {
+                            "tag": "p",
+                            "class": "sd-text sd-full sd-type-16-400-125 sd-ink-ffffff",
+                            "kind": "text",
+                            "field": "description",
+                            "format": "flow"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "field": "items"
+            }
+          ],
+          "presentation": "sd-timeline-cards"
+        }
+      ]
+    }
+  ],
+  "presentation": "sd-before-programme-steps"
+}
