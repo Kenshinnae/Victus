@@ -638,7 +638,8 @@ html:has(.photo-viewer[open]) { overflow:hidden; }
 .carousel-dots button:last-child::before { right:-18px; }
 .carousel-dots button[aria-current=true] { background:var(--orange); }
 @media (max-width:900px) {
-	.home-card-navigation > .slider-controls { display:none; }
+	.home-card-navigation > .slider-controls,
+	.home-case-carousel .slider-controls { display:none; }
 }
 @media (min-width:901px) {
 	.home-card-navigation { display:grid; grid-template-columns:minmax(0,1fr); }
