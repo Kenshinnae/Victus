@@ -15,6 +15,20 @@
 			if (heading) entrances.observe(heading);
 		});
 	}
+	document.querySelectorAll('.category-strip').forEach(strip => {
+		const revealSelection = () => {
+			const selected = strip.querySelector('[aria-current]');
+			if (!selected || strip.scrollWidth <= strip.clientWidth) return;
+			const track = strip.getBoundingClientRect();
+			const chip = selected.getBoundingClientRect();
+			const offset = chip.left < track.left || chip.width > track.width ? chip.left - track.left : Math.max(0, chip.right - track.right);
+			if (Math.abs(offset) > 1) strip.scrollLeft += offset;
+		};
+		new MutationObserver(revealSelection).observe(strip, {subtree: true, attributes: true, attributeFilter: ['aria-current']});
+		if ('ResizeObserver' in window) new ResizeObserver(revealSelection).observe(strip);
+		document.fonts?.ready.then(revealSelection);
+		revealSelection();
+	});
 	const header = document.querySelector('.site-header');
 	if (header) {
 		if (document.querySelector('.sd-courses, .case-directory, .post-toc') && 'ResizeObserver' in window) {

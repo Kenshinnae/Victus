@@ -87,7 +87,7 @@
                               "children": [
                                 {
                                   "tag": "p",
-                                  "class": "sd-text sd-w-213 sd-type-24-600-110 sd-ink-001c56 sd-center",
+                                  "class": "sd-text sd-full sd-type-24-600-110 sd-ink-001c56",
                                   "kind": "text",
                                   "field": "title"
                                 },
@@ -119,7 +119,7 @@
                                 "children": [
                                   {
                                     "tag": "p",
-                                    "class": "sd-text sd-type-24-600-110 sd-ink-001c56 sd-center",
+                                    "class": "sd-text sd-full sd-type-24-600-110 sd-ink-001c56",
                                     "kind": "text",
                                     "field": "title"
                                   },

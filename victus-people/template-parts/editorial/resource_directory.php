@@ -12,7 +12,7 @@ $current = isset( $groups[ $chosen ] ) ? $chosen : $initial;
 <section class="resource-directory panel soft" id="<?php echo esc_attr( $anchor ); ?>" data-category-key="<?php echo esc_attr( $key ); ?>" data-initial="<?php echo absint( $initial ); ?>"><div class="inner">
 	<h2><?php echo esc_html( $args['heading'] ?: 'Our Resources' ); ?></h2>
 	<?php if ( $groups ) : ?>
-	<nav class="resource-filters" aria-label="Filter resources by category">
+	<nav class="resource-filters category-strip" aria-label="Filter resources by category">
 		<?php foreach ( $groups as $id => $group ) : ?>
 		<a href="<?php echo esc_url( add_query_arg( $key, $id ) . '#' . $anchor ); ?>" data-category="<?php echo absint( $id ); ?>"<?php echo $id === $current ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $group['name'] ); ?></a>
 		<?php endforeach; ?>

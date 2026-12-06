@@ -23,7 +23,7 @@ $query = new WP_Query( array(
 ?>
 <section class="blog-directory panel soft" id="<?php echo esc_attr( $anchor ); ?>" data-article-directory><div class="inner">
 	<?php vp_case_heading( $args ); ?>
-	<nav class="blog-filters" aria-label="Filter articles by category">
+	<nav class="blog-filters category-strip" aria-label="Filter articles by category">
 		<?php foreach ( array( 0 => 'All Articles' ) + wp_list_pluck( $terms, 'name', 'term_id' ) as $term => $name ) : ?>
 		<a href="<?php echo esc_url( $url( $term ) ); ?>" data-filter="<?php echo absint( $term ); ?>"<?php echo (int) $term === $current ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $name ); ?></a>
 		<?php endforeach; ?>

@@ -59,6 +59,47 @@
 		});
 	}
 
+	// Imported comparison tables can start with a one-cell note followed by a row of column labels.
+	document.querySelectorAll('.post-copy .wp-block-table table').forEach(table => {
+		if (table.tBodies.length !== 1 || table.tFoot || table.querySelector('table, [rowspan], [colspan]')) return;
+		const body = table.tBodies[0];
+		const rows = Array.from(body.rows);
+		let heading = table.tHead?.rows[0];
+		let note;
+		if (!heading) {
+			if (rows[0]?.cells.length !== 1 || !rows[1] || rows[1].cells[0]?.textContent.trim() !== '') return;
+			note = rows.shift();
+			heading = rows.shift();
+		}
+		const labels = Array.from(heading.cells, cell => cell.textContent.trim());
+		if (labels.length < 2 || labels.length > 4 || labels.slice(1).some(label => !label) ||
+			table.tHead?.rows.length > 1 || !rows.length || rows.some(row => row.cells.length !== labels.length) ||
+			heading.querySelector('a, button, input, select, textarea')) return;
+
+		if (note) {
+			note.cells[0].colSpan = labels.length;
+			note.classList.add('comparison-note');
+		}
+		heading.classList.add('comparison-head');
+		table.classList.add('post-comparison');
+		table.setAttribute('role', 'table');
+		body.setAttribute('role', 'rowgroup');
+		table.tHead?.setAttribute('role', 'rowgroup');
+		for (const row of table.rows) row.setAttribute('role', 'row');
+		for (const cell of heading.cells) cell.setAttribute('role', 'columnheader');
+		for (const row of rows) {
+			Array.from(row.cells).forEach((cell, index) => {
+				cell.setAttribute('role', index ? 'cell' : 'rowheader');
+				if (!index) return;
+				const label = document.createElement('span');
+				label.className = 'comparison-label';
+				label.setAttribute('aria-hidden', 'true');
+				label.textContent = labels[index];
+				cell.prepend(label);
+			});
+		}
+	});
+
 	const toc = document.querySelector('.post-toc');
 	if (toc) {
 		const headings = Array.from(document.querySelectorAll('.post-copy h2')).filter(h => h.textContent.trim());

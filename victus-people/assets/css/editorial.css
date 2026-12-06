@@ -91,6 +91,18 @@
 .post-copy > hr:nth-child(1 of :not(p)):has(+ :is(h2,h3)) { margin-block: calc((var(--stack) - 1px) / 2); }
 .post-copy :is(table,iframe,video) { max-width: 100%; }
 .post-copy .wp-block-table :is(th,td) { padding: 12px 16px; }
+.comparison-label { display: none; }
+@media (max-width: 699px) {
+	.post-copy .wp-block-table :is(th,td) { padding: 10px 8px; overflow-wrap: anywhere; }
+	.post-copy .post-comparison { display: block; width: 100%; }
+	.post-comparison .comparison-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.post-comparison tbody { display: grid; gap: 12px; }
+	.post-comparison tbody tr:not(.comparison-head) { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+	.post-copy .post-comparison :is(th,td) { display: block; padding: 0; border: 0; line-height: 1.45; }
+	.post-comparison [role=rowheader] { font-weight: 700; color: var(--navy); }
+	.post-comparison .comparison-label { display: block; margin-bottom: 3px; font-size: 14px; font-weight: 600; color: var(--muted); }
+	.post-comparison tbody tr.comparison-note { border: 0; background: var(--mist); }
+}
 .post-copy blockquote { padding-left: 20px; border-left: 2px solid var(--orange); }
 .post-credits { margin-top: var(--stack); padding-top: var(--stack); border-top: 1px solid var(--line); text-align: center; }
 .post-credits > * { margin-inline: auto; max-width: 895px; }
@@ -133,8 +145,6 @@
 	.advantage-grid img { max-height: 560px; }
 	.about-certifications li { width: 33.333%; height: 80px; }
 	.about-certifications img { max-height: 72px; }
-	.blog-filters { gap: 2px; background: transparent; }
-	.blog-filters a { min-height: 40px; padding: 8px 14px; background: #e8eef7; }
 	.blog-results { gap: 32px 16px; }
 	.author-card { gap: 20px; padding: 20px; }
 }

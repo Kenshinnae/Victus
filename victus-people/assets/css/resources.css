@@ -63,8 +63,6 @@
 }
 @media (max-width:650px) {
 	.resource-grid { grid-template-columns: minmax(0,1fr); }
-	.resource-filters { width: 100%; gap: 0; border-radius: 22px; }
-	.resource-filters a { flex: 1 1 28%; min-width: 0; padding: 9px 4px; font-size: clamp(13px,3.5vw,15px); line-height: 1.15; }
 	.resource-card { padding-bottom: 0; }
 }
 
