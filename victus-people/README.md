@@ -30,8 +30,8 @@
 | ปัญหา ผลลัพธ์ และเนื้อหาแต่ละขั้น | **Pages → Home → Page sections → Team challenges / 90-day outcomes / Process** |
 | หัวข้อและคำแนะนำก่อนรายการบริการ | **Pages → Home → Page sections → Services** |
 | การ์ดบริการ | **Services** ใช้ Title, Featured image, Short description และปุ่มของแต่ละรายการ |
-| กราฟคะแนน ภาพกิจกรรม และคำอธิบายที่มา | **Pages → Home → Page sections → Satisfaction** ใส่คะแนน 0–100 และเรียงภาพในแกลเลอรี |
-| หัวข้อรีวิวหน้าแรก | **Pages → Home → Page sections → Client stories** สไลเดอร์ใช้คำรับรองเดิมที่บันทึกไว้ |
+| กราฟคะแนน ภาพกิจกรรม และคำอธิบายที่มา | **Pages → Home → Page sections → Satisfaction and case studies** ใส่คะแนน 0–100 และเรียงภาพในแกลเลอรี |
+| คำรับรองลูกค้า | เพิ่มและแก้คำพูด รูป และโลโก้ใน **Testimonials** เลือกและลากเรียงที่ **Pages → Home → Testimonials → Featured testimonials** |
 | Giving Back, FAQ และปุ่มท้ายหน้า | **Pages → Home → Page sections → Giving back / FAQ / Closing CTA** |
 | เนื้อหาบทความ หมวดหมู่ วันที่ และรูปปก | **Posts** เลือกและลากเรียงบทความที่จะแสดงใน **Pages → Home → Page sections → Articles** |
 
@@ -78,12 +78,14 @@ On a site running version 2.0, run **Appearance → Starter content → Import s
 
 ## Managing case studies
 
+- Manage client quotations under **Testimonials**. Each testimonial has its own portrait, role and company logo. Publish it to include it in the homepage carousel, or select specific entries under **Home → Testimonials → Featured testimonials** and drag them into order.
+- Under **Home → Satisfaction and case studies**, choose the cases to feature below the score or turn the case carousel off.
 - Open **Case Studies → Add Case Study**. Enter the case title and fill out **Directory card**. The featured metric is optional. Published cases appear in the directory automatically.
 - Each detail page uses the same sequence. Open the numbered section you want to edit, such as **Headline results**, **Findings and colour wheel** or **Progress and next steps**. Click **Shown** or **Hidden** on its header to change its visibility. Add individual steps, survey measures or quotes inside the relevant section.
 - Under **Findings and colour wheel**, enter the number of people for each colour. A zero is valid. Leaving all four counts blank omits the wheel. The chart calculates percentages and the total. Change the shared names and tooltip text in **Theme Settings → Case study colours**.
 - In **Survey gauges and participant quotes**, each response has a count, a total and its survey statement. The semicircle fills to the response ratio when it enters the viewport. The closing **Talk to Us** invitation and its two recommendation scores appear automatically on every case detail.
 - Open **Pages → Case Study → Case study directory** to edit or reorder the hero, case directory and closing invitation. In **Show these cases first**, drag selected cases into their preferred order. Remaining published cases follow their **Order** setting.
-- The Bangkok case is the complete Figma example. The other three directory examples contain placeholder copy from the design. Replace them or switch them to Draft before publishing the site.
+- The Bangkok case includes the full case narrative. Three shorter entries describe the existing workshop agreement, decision-making and communication measures.
 
 
 ## About and Blog
@@ -119,7 +121,7 @@ On a site running version 2.0, run **Appearance → Starter content → Import s
 
 ## Search and migration
 
-With the free **Yoast SEO** plugin active, the starter import seeds English titles and descriptions in each existing page, article, service and case study. Editors can change them under **Yoast SEO → Search appearance** in the editor. Category and tag archives use templates in Yoast's settings. The three placeholder case studies are excluded from indexing. Review their content and change their Yoast indexing setting when ready.
+With the free **Yoast SEO** plugin active, the starter import seeds English titles and descriptions in each existing page, article, service and case study. Editors can change them under **Yoast SEO → Search appearance** in the editor. Category and tag archives use templates in Yoast's settings. The three short workshop follow-up entries are excluded from indexing by default. Review their content and change their Yoast indexing setting when ready.
 
 Move the WordPress database, uploads, theme and plugins together. Use a WordPress-aware domain replacement, refresh permalinks and rebuild Yoast's SEO data on the destination. The theme preserves the former English author and blog routes and the original service overview at `/training/`. Older resource PDF addresses resolve to their matching email request forms. If an old PDF still exists at its public path, configure that redirect at the web server or CDN before static files are served.
 

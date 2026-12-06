@@ -61,7 +61,7 @@ function vp_content_shortcuts() {
 		if ( $id && current_user_can( 'edit_post', $id ) ) { $page_links[ $label ] = get_edit_post_link( $id, 'raw' ); }
 	}
 	$items = array();
-	foreach ( array( 'service' => 'Services', 'case_study' => 'Case studies', 'vp_resource' => 'Downloadable resources', 'post' => 'Blog articles' ) as $type => $label ) {
+	foreach ( array( 'service' => 'Services', 'case_study' => 'Case studies', 'testimonial' => 'Testimonials', 'vp_resource' => 'Downloadable resources', 'post' => 'Blog articles' ) as $type => $label ) {
 		$object = get_post_type_object( $type );
 		if ( $object && current_user_can( $object->cap->edit_posts ) ) {
 			$items[ $label ] = 'post' === $type ? admin_url( 'edit.php' ) : add_query_arg( 'post_type', $type, admin_url( 'edit.php' ) );

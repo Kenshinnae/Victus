@@ -2,7 +2,9 @@
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 	const panels = new Map();
 	const groups = new Map();
-	const canFoldClosed = CSS.supports('selector(details::details-content)');
+	const nativeGrid = CSS.supports('selector(details::details-content)');
+	const mobile = matchMedia('(max-width:900px)');
+	const mast = document.querySelector('.mast');
 
 	function prepare(details, summary) {
 		let answer = details.querySelector(':scope > .disclosure-answer, :scope > .faq-answer');
@@ -12,37 +14,41 @@
 			while (summary.nextSibling) answer.append(summary.nextSibling);
 			details.append(answer);
 		}
-		const state = {animation: null};
-		function finish() {
-			details.classList.remove('is-folding');
-			answer.inert = false;
-			state.animation = null;
-		}
+		details.classList.add('vp-disclosure');
+		answer.inert = !details.open;
+		details.addEventListener('toggle', () => { answer.inert = !details.open; });
+		let entrance;
 		function show(expanded, motion = true) {
-			const height = details.open || state.animation ? answer.getBoundingClientRect().height : 0;
-			state.animation?.cancel();
-			const animate = motion && !reduced.matches && answer.animate && (expanded || canFoldClosed);
-			details.classList.toggle('is-folding', !expanded && Boolean(animate));
-			answer.inert = !expanded && Boolean(animate);
+			entrance?.cancel();
+			answer.inert = !expanded;
+			details.classList.toggle('disclosure-instant', !motion);
 			details.open = expanded;
-			if (!animate) { finish(); return; }
-			const target = expanded ? answer.scrollHeight : 0;
-			const style = getComputedStyle(details);
-			const time = style.getPropertyValue('--reveal').trim();
-			const duration = parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
-			const animation = answer.animate([{height: height + 'px'}, {height: target + 'px'}], {
-				duration: Number.isFinite(duration) ? duration : 360,
-				easing: style.getPropertyValue('--hover-ease').trim() || 'ease'
-			});
-			state.animation = animation;
-			animation.onfinish = () => {
-				if (state.animation !== animation) return;
-				finish();
-			};
+			// Older engines keep closed details out of layout. Animate the incoming answer there.
+			if (!nativeGrid && expanded && motion && !reduced.matches && answer.animate) {
+				entrance = answer.animate([{height:'0px'}, {height:answer.scrollHeight + 'px'}], {
+					duration:240, easing:'cubic-bezier(.32,0,.24,1)'
+				});
+			}
 		}
-		const panel = {show, state, summary};
-		panels.set(details, panel);
-		return panel;
+		panels.set(details, {show, summary, answer});
+	}
+
+	function closeOthers(group, next, tappedSummary, motion = true) {
+		const active = group.find(item => item !== next && item.open);
+		if (!active) return;
+		const previous = panels.get(active);
+		if (tappedSummary && mobile.matches && (active.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+			const top = tappedSummary.getBoundingClientRect().top;
+			const headerBottom = mast?.getBoundingClientRect().bottom ?? 0;
+			if (top >= headerBottom && top - previous.answer.getBoundingClientRect().height < headerBottom + 8) {
+				// The outgoing content is above the tap. Keep the new heading at the touch point.
+				previous.show(false, false);
+				const shift = tappedSummary.getBoundingClientRect().top - top;
+				if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+				return;
+			}
+		}
+		previous.show(false, motion);
 	}
 
 	// Honour named groups from ACF or WordPress. Consecutive unnamed Details blocks
@@ -62,24 +68,17 @@
 			automatic.set(details, name);
 			details.setAttribute('name', name);
 		}
-		const panel = prepare(details, summary);
+		prepare(details, summary);
 		if (!groups.has(name)) groups.set(name, []);
 		const group = groups.get(name);
 		group.push(details);
-		panel.summary.addEventListener('click', event => {
+		summary.addEventListener('click', event => {
 			if (event.defaultPrevented || event.target.closest('a')) return;
 			event.preventDefault();
 			const expand = !details.open;
-			if (expand) {
-				group.forEach(other => {
-					if (other !== details && other.open) panels.get(other).show(false);
-				});
-			}
-			panel.show(expand);
+			if (expand) closeOthers(group, details, summary);
+			panels.get(details).show(expand);
 		});
-	});
-	reduced.addEventListener('change', () => {
-		if (reduced.matches) panels.forEach(({state, show}, details) => { if (state.animation) show(details.open, false); });
 	});
 
 	document.querySelectorAll('.sd-journey').forEach((journey, number) => {
@@ -89,16 +88,16 @@
 		const desktop = matchMedia('(min-width:901px)');
 		let selected = -1;
 		let entrance;
-		function select(index, animate, expanded = true) {
+		function select(index, animate, expanded = true, tappedSummary = null) {
 			const changed = selected !== index;
 			selected = index;
-			phases.forEach((phase, i) => {
-				if (phase.open && (i !== index || !expanded)) panels.get(phase).show(false, animate && !desktop.matches);
-			});
+			const fold = animate && !desktop.matches;
+			if (expanded) closeOthers(phases, phases[index], tappedSummary, fold);
+			else panels.get(phases[index]).show(false, fold);
 			phases.forEach((phase, i) => {
 				const active = i === index;
 				const panel = panels.get(phase);
-				if (active && expanded && (!phase.open || !animate)) panel.show(true, animate && !desktop.matches);
+				if (active && expanded && (!phase.open || !animate)) panel.show(true, fold);
 				phase.classList.toggle('is-selected', active);
 				sectors[i].setAttribute('aria-pressed', String(active && expanded));
 				panel.summary.tabIndex = desktop.matches ? -1 : 0;
@@ -141,7 +140,7 @@
 			});
 			panels.get(phase).summary.addEventListener('click', event => {
 				event.preventDefault();
-				select(i, true, desktop.matches || !phase.open);
+				select(i, true, desktop.matches || !phase.open, summary);
 			}, {capture:true});
 		});
 		journey.classList.add('is-interactive');

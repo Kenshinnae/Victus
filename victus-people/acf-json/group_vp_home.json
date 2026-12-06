@@ -305,7 +305,7 @@
         "layout_vp_home_score": {
           "key": "layout_vp_home_score",
           "name": "home_score",
-          "label": "Satisfaction",
+          "label": "Satisfaction and case studies",
           "display": "block",
           "sub_fields": [
             {
@@ -360,21 +360,29 @@
               "label": "Workshop video cover",
               "return_format": "id",
               "preview_size": "medium"
-            }
-          ],
-          "max": 1
-        },
-        "layout_vp_home_reviews": {
-          "key": "layout_vp_home_reviews",
-          "name": "home_reviews",
-          "label": "Client stories",
-          "display": "block",
-          "sub_fields": [
+            },
             {
-              "key": "field_vp_home_review_heading",
-              "label": "Review label",
-              "name": "review_heading",
-              "type": "text"
+              "key": "field_vp_home_show_cases",
+              "name": "show_cases",
+              "label": "Show the case study carousel",
+              "type": "true_false",
+              "default_value": 1,
+              "ui": 1
+            },
+            {
+              "key": "field_vp_home_featured_cases",
+              "name": "featured_cases",
+              "label": "Featured case studies",
+              "type": "relationship",
+              "conditional_logic": [[{"field":"field_vp_home_show_cases","operator":"==","value":"1"}]],
+              "post_type": [
+                "case_study"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "return_format": "id",
+              "instructions": "Leave empty to use published case studies in their Order. Select and drag to show specific cases."
             }
           ],
           "max": 1
@@ -495,6 +503,51 @@
               "name": "articles_cta_url",
               "type": "text",
               "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+            }
+          ],
+          "max": 1
+        },
+        "layout_vp_home_reviews": {
+          "key": "layout_vp_home_reviews",
+          "name": "home_reviews",
+          "label": "Testimonials",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_home_review_eyebrow",
+              "label": "Section label",
+              "name": "review_eyebrow",
+              "type": "text",
+              "default_value": "Testimonials"
+            },
+            {
+              "key": "field_vp_home_review_title",
+              "label": "Heading",
+              "name": "review_title",
+              "type": "text",
+              "required": 1,
+              "default_value": "Client Experiences  That Speak for Victus People"
+            },
+            {
+              "key": "field_vp_home_review_heading",
+              "label": "Accessible carousel label",
+              "name": "review_heading",
+              "type": "text",
+              "instructions": "Used by screen readers. The cards display the quotation and author."
+            },
+            {
+              "key": "field_vp_home_selected_testimonials",
+              "name": "selected_testimonials",
+              "label": "Featured testimonials",
+              "type": "relationship",
+              "post_type": [
+                "testimonial"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "return_format": "id",
+              "instructions": "Leave empty to show all published testimonials in their Order. Select items and drag to curate this carousel."
             }
           ],
           "max": 1
@@ -620,5 +673,5 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796342401
+  "modified": 1796544000
 }

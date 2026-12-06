@@ -203,16 +203,16 @@
             },
             {
               "name": "stories",
-              "label": "Featured stories",
+              "label": "Featured testimonials",
               "type": "relationship",
               "post_type": [
-                "case_study"
+                "testimonial"
               ],
               "post_status": [
                 "publish"
               ],
               "return_format": "id",
-              "instructions": "Choose cases with an existing client quotation. Drag selected cases to set slide order.",
+              "instructions": "Choose testimonials and drag them into the order you want.",
               "key": "field_vp_event_reviews_stories"
             }
           ]
@@ -377,7 +377,7 @@
   "position": "normal",
   "style": "default",
   "menu_order": -10,
-  "modified": 1796515200,
+  "modified": 1796515201,
   "hide_on_screen": [
     "the_content"
   ]

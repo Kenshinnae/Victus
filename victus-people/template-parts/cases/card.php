@@ -1,7 +1,7 @@
 <?php
 $id = $args['id'];
-$context = vp_field( 'context', $id ) ?: vp_field( 'position', $id );
-$summary = vp_field( 'summary', $id ) ?: vp_field( 'quote', $id );
+$context = vp_field( 'context', $id );
+$summary = vp_field( 'summary', $id );
 $value = vp_field( 'metric_value', $id );
 ?>
 <article class="case-card"><a href="<?php echo esc_url( get_permalink( $id ) ); ?>">

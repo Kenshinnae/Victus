@@ -10,6 +10,7 @@ if ( ! $slices ) { return; }
 $total = array_sum( array_column( $slices, 'people' ) );
 $uid = wp_unique_id( 'case-wheel-' );
 $interactive = empty( $args['linked'] );
+$show_tip = $interactive && ( $args['show_tooltip'] ?? true );
 ?>
 <figure class="case-chart">
 	<svg viewBox="<?php echo esc_attr( $args['view_box'] ?? '0 0 554 467.774' ); ?>" role="<?php echo $interactive ? 'group' : 'img'; ?>" aria-label="<?php echo esc_attr( $args['label'] ?? ( $args['caption'] ?: 'Leading colour energies' ) ); ?>" data-case-wheel>
@@ -48,6 +49,10 @@ $interactive = empty( $args['linked'] );
 			</g>
 		<?php endforeach; ?>
 	</svg>
-	<?php if ( $interactive && ( $args['show_tooltip'] ?? true ) ) : ?><div class="case-wheel-tip" role="tooltip" id="<?php echo esc_attr( $uid . '-tip' ); ?>" hidden><strong></strong><p></p></div><?php endif; ?>
-	<?php if ( $args['caption'] ) : ?><figcaption><?php echo esc_html( $args['caption'] ); ?></figcaption><?php endif; ?>
+	<?php if ( $args['caption'] || $show_tip ) : ?>
+		<figcaption>
+			<?php if ( $args['caption'] ) : ?><span><?php echo esc_html( $args['caption'] ); ?></span><?php endif; ?>
+			<?php if ( $show_tip ) : ?><div class="case-wheel-tip" role="tooltip" id="<?php echo esc_attr( $uid . '-tip' ); ?>" hidden><strong></strong><p></p></div><?php endif; ?>
+		</figcaption>
+	<?php endif; ?>
 </figure>

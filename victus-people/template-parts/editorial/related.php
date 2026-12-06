@@ -17,5 +17,5 @@ if ( ! $related ) { return; }
 	<h2>Other Articles</h2>
 	<div class="related-carousel"><div class="gallery-track" tabindex="0" aria-label="Other articles"><?php foreach ( $related as $article ) { get_template_part( 'template-parts/article-card', null, array( 'id' => $article->ID ) ); } ?></div>
 	<?php get_template_part( 'template-parts/slider-controls', null, array( 'label' => 'articles', 'count' => count( $related ) ) ); ?></div>
-	<div class="related-dots" aria-label="Article carousel positions"></div>
+	<div class="carousel-dots related-dots" role="group" aria-label="Article carousel positions"></div>
 </div></section>

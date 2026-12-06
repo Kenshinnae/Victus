@@ -151,7 +151,7 @@ class VP_Starter_Import {
 			$id = $this->remember( $key, $this->check( wp_insert_post( wp_slash( $args ), true ) ) );
 		}
 		if ( ! get_post( $id ) ) { return 0; }
-		$groups = array( 'page' => 'home', 'case_study' => 'case', 'service' => 'service', 'post' => 'post', 'vp_resource' => 'resource' );
+		$groups = array( 'page' => 'home', 'case_study' => 'case', 'testimonial' => 'case', 'service' => 'service', 'post' => 'post', 'vp_resource' => 'resource' );
 		$this->fields( $groups[ $item['type'] ], $id, $item['fields'] );
 		if ( 'case_study' === $item['type'] && ! empty( $item['fields']['quote'] ) ) {
 			$this->fields( 'case', $id, array( 'case_quotation' => vp_case_original_quotation( $id ) ) );

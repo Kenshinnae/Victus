@@ -30,6 +30,7 @@ add_action( 'wp_loaded', function () {
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/page-components.php';
 require_once __DIR__ . '/inc/home-sections.php';
+require_once __DIR__ . '/inc/testimonials.php';
 require_once __DIR__ . '/inc/section-editor.php';
 
 // These page layouts are edited in ACF. Blog articles retain the block editor.
@@ -69,10 +70,10 @@ add_action( 'wp_enqueue_scripts', function () {
 		$file = 'assets/css/forms-and-pages.css';
 		wp_enqueue_style( 'vp-forms-pages', get_theme_file_uri( $file ), array( 'vp-site' ), filemtime( get_theme_file_path( $file ) ) );
 	}
-	if ( is_singular( 'case_study' ) || is_page_template( 'page-case-studies.php' ) ) {
+	if ( is_singular( array( 'case_study', 'testimonial' ) ) || is_front_page() || is_page_template( array( 'front-page.php', 'page-case-studies.php' ) ) ) {
 		$file = 'assets/css/case-studies.css';
 		wp_enqueue_style( 'vp-case-studies', get_theme_file_uri( $file ), array( 'vp-site' ), filemtime( get_theme_file_path( $file ) ) );
-		if ( ! is_singular( 'case_study' ) ) { $components[] = 'case-directory'; }
+		if ( is_page_template( 'page-case-studies.php' ) ) { $components[] = 'case-directory'; }
 	}
 	if ( is_page() || is_home() || is_singular( 'service' ) ) { $components[] = 'photo-viewer'; }
 	if ( is_singular( 'service' ) || is_front_page() || is_page_template( array( 'front-page.php', 'page-i2i-live-event.php' ) ) ) { $components[] = 'event-video'; }

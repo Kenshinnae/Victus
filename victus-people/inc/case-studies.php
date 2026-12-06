@@ -56,7 +56,9 @@ function vp_case_story_order() {
 }
 
 function vp_case_original_quotation( $id ) {
-	$byline = array( get_post_meta( $id, 'person', true ), get_post_meta( $id, 'position', true ) );
+	$person = get_post_meta( $id, 'person', true );
+	if ( ! $person && 'testimonial' === get_post_type( $id ) ) { $person = get_the_title( $id ); }
+	$byline = array( $person, get_post_meta( $id, 'position', true ) );
 	return array( 'visible' => 1, 'quote' => get_post_meta( $id, 'quote', true ), 'author' => implode( ', ', array_filter( $byline ) ) );
 }
 

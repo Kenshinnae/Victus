@@ -229,6 +229,10 @@
 .sd-journey { justify-content:center; gap:clamp(32px,8.89vw,128px); }
 .sd-phase-list { width:min(100%,419px); }
 .sd-phase[open] { border:0; outline:2px solid var(--line); outline-offset:-2px; box-shadow:0 0 10px rgb(220 225 233 / 50%); }
+@media (max-width:900px) {
+	.sd-phase, .sd-phase[open] { padding:16px; border:0; border-bottom:1px solid var(--line); }
+	.sd-phase[open] { border-bottom-color:transparent; }
+}
 .sd-phase-heading { display:grid; gap:0; text-align:left; color:var(--blue); }
 .sd-phase-heading > span { font-size:18px; line-height:1.25; font-weight:400; }
 .sd-phase-heading > strong { font-size:var(--type-card); line-height:1; font-weight:600; text-transform:uppercase; }

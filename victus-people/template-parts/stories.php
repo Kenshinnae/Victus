@@ -7,3 +7,14 @@
 	) );
 	?>
 </section>
+<?php if ( $args['show_cases'] ?? true ) :
+	$ids = vp_home_carousel_posts( 'case_study', $args['featured_cases'] ?? array() );
+	if ( $ids ) : ?>
+		<section class="home-case-carousel" id="case-studies" data-home-carousel aria-label="Case studies" aria-roledescription="carousel"><div class="wrap">
+			<div class="home-carousel-track home-case-track" data-home-track tabindex="0" role="group" aria-label="Case studies">
+				<?php foreach ( $ids as $id ) { get_template_part( 'template-parts/cases/card', null, array( 'id' => $id ) ); } ?>
+			</div>
+			<?php get_template_part( 'template-parts/slider-controls', null, array( 'count' => count( $ids ), 'label' => 'case study' ) ); ?>
+		</div></section>
+	<?php endif; ?>
+<?php endif; ?>

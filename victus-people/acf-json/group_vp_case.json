@@ -1,6 +1,6 @@
 {
   "key": "group_vp_case",
-  "title": "Homepage testimonial (optional)",
+  "title": "Testimonial details",
   "fields": [
     {
       "key": "field_vp_case_quote",
@@ -9,13 +9,15 @@
       "type": "textarea",
       "rows": 6,
       "new_lines": "",
-      "instructions": "Add an approved quotation to include this case in the homepage testimonial slider."
+      "instructions": "Enter the approved quotation in full.",
+      "required": 1
     },
     {
       "key": "field_vp_case_person",
-      "label": "Interviewee",
+      "label": "Display name (optional)",
       "name": "person",
-      "type": "text"
+      "type": "text",
+      "instructions": "Defaults to the testimonial title."
     },
     {
       "key": "field_vp_case_position",
@@ -34,7 +36,7 @@
     },
     {
       "key": "field_vp_case_case_cta_label",
-      "label": "Button label",
+      "label": "Full story button label (event page)",
       "name": "case_cta_label",
       "type": "text"
     },
@@ -43,13 +45,21 @@
       "label": "Button URL",
       "name": "case_cta_url",
       "type": "text",
-      "instructions": "Leave empty to link to this case study. Enter a URL to override the destination."
+      "instructions": "Optional destination for the full story button on the event page."
     }
   ],
-  "location": [],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "testimonial"
+      }
+    ]
+  ],
   "position": "normal",
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796420000
+  "modified": 1796420001
 }

@@ -9,6 +9,13 @@ function vp_import_search_settings() {
 	// Use the site's actual permalink paths, including the front page and custom post types.
 	$ids = get_posts( array( 'post_type' => array( 'page', 'post', 'service', 'case_study' ), 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => -1 ) );
 	$types = array( '/about/' => 'AboutPage', '/contact/' => 'ContactPage', '/blog/' => 'CollectionPage', '/case-study/' => 'CollectionPage', '/free-resources/' => 'CollectionPage' );
+	$case_seed = wp_json_file_decode( get_theme_file_path( 'starter-content/case-studies.json' ), array( 'associative' => true ) );
+	$sample_titles = array();
+	foreach ( $case_seed['posts'] ?? array() as $case ) {
+		if ( in_array( $case['key'], array( 'study-2', 'study-3', 'study-4' ), true ) ) {
+			$sample_titles[ 'post:' . $case['key'] ] = $case['title'];
+		}
+	}
 	$root = trailingslashit( home_url() );
 	foreach ( $ids as $id ) {
 		$url = get_permalink( $id );
@@ -21,8 +28,12 @@ function vp_import_search_settings() {
 			$field = 'description' === $key ? 'metadesc' : 'title';
 			if ( '' === WPSEO_Meta::get_value( $field, $id ) ) { WPSEO_Meta::set_value( $field, $text, $id ); }
 		}
-		if ( 'case_study' === get_post_type( $id ) && 0 === stripos( get_the_title( $id ), 'Lorem ipsum' ) && '0' === (string) WPSEO_Meta::get_value( 'meta-robots-noindex', $id ) ) {
-			WPSEO_Meta::set_value( 'meta-robots-noindex', '1', $id );
+		if ( 'case_study' === get_post_type( $id ) && '0' === (string) WPSEO_Meta::get_value( 'meta-robots-noindex', $id ) ) {
+			$title = get_post_field( 'post_title', $id, 'raw' );
+			$key = get_post_meta( $id, '_vp_starter_key', true );
+			if ( 0 === stripos( $title, 'Lorem ipsum' ) || $title === ( $sample_titles[ $key ] ?? null ) ) {
+				WPSEO_Meta::set_value( 'meta-robots-noindex', '1', $id );
+			}
 		}
 	}
 	$options = array(

@@ -83,3 +83,44 @@ add_action( 'wp_loaded', static function () {
 		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 	}
 } );
+
+// Update only the exact demo text shipped with the original case directory.
+add_action( 'wp_loaded', static function () {
+	if ( get_option( 'vp_case_placeholder_copy_v1' ) || ! get_option( 'vp_case_studies_v1_complete' ) ) { return; }
+	$ids = get_option( 'vp_starter_v1_ids', array() );
+	$seed = wp_json_file_decode( get_theme_file_path( 'starter-content/case-studies.json' ), array( 'associative' => true ) );
+	if ( empty( $ids ) || empty( $seed['posts'] ) || empty( $seed['directory'][0]['body'] ) ) { return; }
+
+	$context = 'Lorem ipsum dolor sit amet consectetur.';
+	$title = $context . ' Ac adipiscing amet quis morbi porta.';
+	$summary = $context . ' Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.';
+	$titles = array(
+		'study-2' => $title,
+		'study-3' => $title,
+		'study-4' => $title . ' Elementum egestas commodo consequat nisi mauris augue amet. Urna penatibus ac mauris et fames vel id faucibus.',
+	);
+	foreach ( $seed['posts'] as $case ) {
+		if ( ! isset( $titles[ $case['key'] ] ) ) { continue; }
+		$key = 'post:' . $case['key'];
+		$id = $ids[ $key ] ?? 0;
+		if ( ! $id || 'case_study' !== get_post_type( $id ) || $key !== get_post_meta( $id, '_vp_starter_key', true ) ) { continue; }
+		if ( get_post_field( 'post_title', $id, 'raw' ) === $titles[ $case['key'] ] ) {
+			if ( is_wp_error( wp_update_post( wp_slash( array( 'ID' => $id, 'post_title' => $case['title'] ) ), true ) ) ) { return; }
+		}
+		foreach ( array( 'context' => $context, 'summary' => $summary ) as $field => $old ) {
+			if ( get_post_meta( $id, $field, true ) === $old && ! update_post_meta( $id, $field, $case['fields'][ $field ], $old ) ) { return; }
+		}
+	}
+
+	$page = $ids['post:case-index'] ?? 0;
+	if ( $page && 'page' === get_post_type( $page ) && 'post:case-index' === get_post_meta( $page, '_vp_starter_key', true ) ) {
+		$old = $context . " Quisque id integer urna sit nunc. \nElementum nec turpis aliquet varius commodo.";
+		foreach ( (array) get_post_meta( $page, 'directory_sections', true ) as $index => $layout ) {
+			if ( 'banner' !== $layout ) { continue; }
+			$field = 'directory_sections_' . $index . '_body';
+			$saved = get_post_meta( $page, $field, true );
+			if ( $old === str_replace( "\r\n", "\n", $saved ) && ! update_post_meta( $page, $field, $seed['directory'][0]['body'], $saved ) ) { return; }
+		}
+	}
+	update_option( 'vp_case_placeholder_copy_v1', 1, false );
+} );

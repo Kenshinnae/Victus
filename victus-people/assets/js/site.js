@@ -103,6 +103,7 @@
 			}
 		}
 		function setMenu(expanded) {
+			nav.inert = !desktop.matches && !expanded;
 			menu.setAttribute('aria-expanded', String(expanded));
 			menu.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
 			if (expanded) {
@@ -151,6 +152,7 @@
 				menu.focus({preventScroll: true});
 			}
 		});
+		setMenu(false);
 		desktop.addEventListener('change', () => setMenu(false));
 		new ResizeObserver(fitMobileMenu).observe(mast);
 		mast.addEventListener('transitionend', event => { if (event.target === mast) fitMobileMenu(); });
@@ -264,6 +266,76 @@
 			if (!next && track.scrollLeft <= 2) position = end;
 			track.scrollTo({left: position, behavior: behavior()});
 		}));
+	});
+
+	// Keep the quote's scroll position visible even on devices with overlay scrollbars.
+	document.querySelectorAll('.testimonial-quote').forEach(box => {
+		const quote = box.querySelector('blockquote');
+		const bar = box.querySelector('input');
+		function measure() {
+			box.classList.remove('has-scrollbar');
+			bar.hidden = quote.scrollHeight <= quote.clientHeight;
+			quote.tabIndex = bar.hidden ? -1 : 0;
+			if (bar.hidden) return;
+			box.classList.add('has-scrollbar');
+			bar.max = quote.scrollHeight - quote.clientHeight;
+			bar.value = quote.scrollTop;
+			bar.style.setProperty('--thumb-size', Math.max(12, quote.clientHeight ** 2 / quote.scrollHeight) + 'px');
+		}
+		bar.addEventListener('input', () => { quote.scrollTop = Number(bar.value); });
+		quote.addEventListener('scroll', () => { bar.value = quote.scrollTop; }, {passive:true});
+		if ('ResizeObserver' in window) new ResizeObserver(measure).observe(box);
+		else window.addEventListener('resize', measure);
+		if (document.fonts) document.fonts.ready.then(measure);
+		measure();
+	});
+
+	document.querySelectorAll('[data-home-carousel]').forEach(region => {
+		const track = region.querySelector('[data-home-track]');
+		const dots = region.querySelector('[data-home-dots]');
+		const controls = region.querySelector('.slider-controls');
+		let stops = [];
+		function current() {
+			return stops.reduce((closest, x, i) => Math.abs(x - track.scrollLeft) < Math.abs(stops[closest] - track.scrollLeft) ? i : closest, 0);
+		}
+		function sync() {
+			if (!dots) return;
+			const active = current();
+			Array.from(dots.children).forEach((button, i) => button.setAttribute('aria-current', String(i === active)));
+		}
+		function go(i) {
+			track.scrollTo({left:stops[i], behavior:behavior()});
+		}
+		function measure() {
+			const max = track.scrollWidth - track.clientWidth;
+			const start = track.firstElementChild.getBoundingClientRect().left;
+			stops = [];
+			for (const card of track.children) {
+				const x = Math.min(max, Math.round(card.getBoundingClientRect().left - start));
+				if (!stops.length || x > stops[stops.length - 1] + 2) stops.push(x);
+			}
+			if (controls) controls.hidden = stops.length < 2;
+			if (!dots) return;
+			if (dots.childElementCount !== stops.length) {
+				dots.replaceChildren(...stops.map((_, i) => {
+					const button = document.createElement('button');
+					button.type = 'button';
+					button.setAttribute('aria-label', 'Show testimonial slide ' + (i + 1) + ' of ' + stops.length);
+					button.addEventListener('click', () => go(i));
+					return button;
+				}));
+			}
+			dots.hidden = stops.length < 2;
+			sync();
+		}
+		region.querySelectorAll('[data-dir]').forEach(button => button.addEventListener('click', () => {
+			const step = button.dataset.dir === 'next' ? 1 : -1;
+			go((current() + step + stops.length) % stops.length);
+		}));
+		track.addEventListener('scroll', sync, {passive:true});
+		if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
+		else window.addEventListener('resize', measure);
+		measure();
 	});
 
 	document.querySelectorAll('[data-reviews]').forEach(region => {

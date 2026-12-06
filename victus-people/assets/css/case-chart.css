@@ -1,6 +1,6 @@
 .case-chart { min-width: 0; display: grid; gap: 24px; justify-items: center; }
 .case-chart svg { width: min(100%,590px); height: auto; aspect-ratio: 590/500; overflow: visible; touch-action: manipulation; }
-.case-chart figcaption { text-align: center; font-weight: 600; color: var(--muted); }
+.case-chart figcaption { width: min(100%,590px); min-width: 0; text-align: center; font-weight: 600; color: var(--muted); }
 .case-chart .slice[role="button"] { cursor: pointer; outline: none; }
 .case-chart :is(.hit,.raised-hit) { fill: transparent; pointer-events: fill; }
 .case-chart .lift { transform-box: fill-box; transform-origin: center; transition: transform 300ms cubic-bezier(.22,.8,.25,1), filter 300ms ease; }
@@ -15,7 +15,9 @@
 .case-chart .number { font-size: 54px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
 .case-chart .percent { font-size: 31px; letter-spacing: 0; }
 .case-chart .count { font-size: 17px; font-weight: 500; }
-.case-wheel-tip { position: fixed; z-index: 15; inset: 0 auto auto 0; pointer-events: none; width: min(315px,calc(100vw - 24px)); padding: 17px 19px; border-radius: 12px; background: white; box-shadow: 0 5px 26px #15213b24; }
+.case-wheel-tip { position: fixed; z-index: 15; inset: 0 auto auto 0; pointer-events: none; width: min(315px,calc(100vw - 24px)); padding: 17px 19px; border-radius: 12px; background: white; box-shadow: 0 5px 26px #15213b24; text-align: start; font-weight: 400; color: var(--ink); overflow-wrap: anywhere; }
+.case-wheel-tip.is-inline { position: static; width: 100%; pointer-events: auto; padding: 14px 16px; border: 1px solid var(--line); background: var(--mist); box-shadow: none; line-height: 1.45; }
+.case-chart figcaption > span + .case-wheel-tip.is-inline { margin-top: 12px; }
 .case-wheel-tip strong::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--dot); }
 .case-wheel-tip p { margin-top: 6px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {

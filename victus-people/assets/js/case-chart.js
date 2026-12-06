@@ -1,23 +1,25 @@
 document.querySelectorAll('[data-case-wheel]').forEach(wheel => {
-  const tip = wheel.parentElement.querySelector('[role=tooltip]');
   if (wheel.getAttribute('role') === 'img') return;
-  let active = null, touchSelection = null, dismissed = null;
+  const tip = wheel.parentElement.querySelector('.case-wheel-tip');
+  const compact = matchMedia('(max-width: 767px), (hover: none), (pointer: coarse)');
+  let active = null, pinned = null, dismissed = null;
   function hideTip() {
     if (active) {
       active.classList.remove('active');
       active.removeAttribute('aria-describedby');
-      if (!tip) active.setAttribute('aria-pressed', 'false');
+      active.setAttribute('aria-pressed', 'false');
     }
     if (tip) tip.hidden = true;
     active = null;
-    touchSelection = null;
+    pinned = null;
   }
-  function showTip(el, energy, x, y) {
+  function showTip(el, energy, x, y, inline = false) {
     if (active !== el) {
       hideTip();
       active = el;
       el.classList.add('active');
-      if (!tip) { el.setAttribute('aria-pressed', 'true'); return; }
+      el.setAttribute('aria-pressed', 'true');
+      if (!tip) return;
       el.setAttribute('aria-describedby', tip.id);
       tip.style.setProperty('--dot', energy.colour);
       tip.querySelector('strong').textContent = energy.name;
@@ -25,6 +27,12 @@ document.querySelectorAll('[data-case-wheel]').forEach(wheel => {
       tip.hidden = false;
     }
     if (!tip) return;
+    tip.classList.toggle('is-inline', inline);
+    tip.setAttribute('role', inline ? 'note' : 'tooltip');
+    if (inline) {
+      tip.style.removeProperty('transform');
+      return;
+    }
     const box = tip.getBoundingClientRect();
     const pad = 12, offset = 14;
     const left = x + box.width + offset <= innerWidth-pad ? x+offset : x-box.width-offset;
@@ -32,45 +40,60 @@ document.querySelectorAll('[data-case-wheel]').forEach(wheel => {
     tip.style.transform = 'translate(' + Math.round(Math.max(pad,Math.min(left,innerWidth-box.width-pad))) + 'px,' + Math.round(Math.max(pad,Math.min(top,innerHeight-box.height-pad))) + 'px)';
   }
   function bindTip(group, energy, label) {
+    let directPointer = false;
     const atCentre = () => {
       const b = label.getBoundingClientRect();
       showTip(group,energy,b.left+b.width/2,b.top+b.height/2);
     };
     const hover = event => {
-      if (event.pointerType !== 'touch' && dismissed !== group) showTip(group, energy, event.clientX, event.clientY);
+      if (event.pointerType !== 'mouse' || (tip && compact.matches) || dismissed === group) return;
+      pinned = null;
+      showTip(group, energy, event.clientX, event.clientY);
     };
+    function toggleSelection() {
+      if (pinned === group) { hideTip(); return; }
+      showTip(group, energy, 0, 0, true);
+      pinned = group;
+    }
     group.addEventListener('pointerenter', hover);
     group.addEventListener('pointermove', hover);
     group.addEventListener('pointerleave', () => {
       dismissed = null;
-      if (active === group && !touchSelection && !group.matches(':focus-visible')) hideTip();
+      if (active === group && !pinned && !group.matches(':focus-visible')) hideTip();
     });
-    group.addEventListener('pointerup', event => {
-      if (event.pointerType !== 'touch') return;
-      if (touchSelection === group) { hideTip(); return; }
-      showTip(group, energy, event.clientX, event.clientY);
-      touchSelection = group;
+    group.addEventListener('pointerdown', event => { directPointer = event.pointerType !== 'mouse'; });
+    group.addEventListener('click', event => {
+      if (directPointer || (tip && compact.matches) || event.detail === 0) toggleSelection();
+      directPointer = false;
     });
-    group.addEventListener('focus', () => { if (group.matches(':focus-visible')) atCentre(); });
-    group.addEventListener('blur', () => { if (active === group) hideTip(); });
+    group.addEventListener('focus', () => { if (!(tip && compact.matches) && group.matches(':focus-visible')) atCentre(); });
+    group.addEventListener('blur', () => { if (active === group && !pinned) hideTip(); });
     group.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); dismissed=null; atCentre(); }
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      dismissed = null;
+      if (tip && compact.matches) toggleSelection();
+      else atCentre();
     });
   }
   wheel.querySelectorAll('.slice').forEach(group => {
-    if (!tip) group.setAttribute('aria-pressed', 'false');
+    group.setAttribute('aria-pressed', 'false');
     bindTip(group, group.dataset, group.querySelector('.stat'));
   });
-  document.addEventListener('pointerdown', event => { if (!wheel.contains(event.target)) hideTip(); });
+  document.addEventListener('pointerdown', event => {
+    if (pinned && tip) return; // Keep the inline description available while the reader scrolls.
+    if (!wheel.contains(event.target)) hideTip();
+  });
   document.addEventListener('keydown', event => { if (active && event.key === 'Escape') { dismissed=active; hideTip(); } });
   function onScroll() {
+    if (pinned && tip) return;
     if (!active || !active.matches(':focus-visible')) { hideTip(); return; }
     const box = active.querySelector('.stat').getBoundingClientRect();
     if (box.bottom <= 0 || box.top >= innerHeight) { hideTip(); return; }
     showTip(active, active.dataset, box.left + box.width / 2, box.top + box.height / 2);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize',hideTip);
+  window.addEventListener('resize', () => { if (!(pinned && tip)) hideTip(); });
 
   // Keep final figures in the markup for assistive technology and non-animated views.
   function animateFiguresOnEntry() {

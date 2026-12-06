@@ -255,7 +255,7 @@
     {
       "key": "case-1",
       "title": "Dr. Marc Wright",
-      "type": "case_study",
+      "type": "testimonial",
       "image": "case-1",
       "fields": {
         "person": "Dr. Marc Wright",
@@ -269,7 +269,7 @@
     {
       "key": "case-2",
       "title": "Parinda Waitayaboon",
-      "type": "case_study",
+      "type": "testimonial",
       "image": "case-2",
       "fields": {
         "person": "Parinda Waitayaboon",
@@ -283,7 +283,7 @@
     {
       "key": "case-3",
       "title": "Kochkorn Sakulisariyaporn",
-      "type": "case_study",
+      "type": "testimonial",
       "image": "case-3",
       "fields": {
         "person": "Kochkorn Sakulisariyaporn",
@@ -297,7 +297,7 @@
     {
       "key": "case-4",
       "title": "Yodying Iamsudjai, MD",
-      "type": "case_study",
+      "type": "testimonial",
       "image": "case-4",
       "fields": {
         "person": "Yodying Iamsudjai, MD",

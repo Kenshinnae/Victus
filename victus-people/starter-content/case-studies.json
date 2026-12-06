@@ -243,11 +243,11 @@
       "key": "study-2",
       "slug": "workshop-agreements",
       "type": "case_study",
-      "title": "Lorem ipsum dolor sit amet consectetur. Ac adipiscing amet quis morbi porta.",
+      "title": "Keeping the team’s video meeting agreement",
       "order": 11,
       "fields": {
-        "context": "Lorem ipsum dolor sit amet consectetur.",
-        "summary": "Lorem ipsum dolor sit amet consectetur. Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.",
+        "context": "Workshop follow-up · Video meetings",
+        "summary": "All eight respondents said they had kept the agreement they made about video meetings.",
         "metric_prefix": "8 of",
         "metric_value": "8",
         "metric_caption": "Fully kept their team agreement on video meetings",
@@ -269,11 +269,11 @@
       "key": "study-3",
       "slug": "team-decisions",
       "type": "case_study",
-      "title": "Lorem ipsum dolor sit amet consectetur. Ac adipiscing amet quis morbi porta.",
+      "title": "Making team decisions faster",
       "order": 12,
       "fields": {
-        "context": "Lorem ipsum dolor sit amet consectetur.",
-        "summary": "Lorem ipsum dolor sit amet consectetur. Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.",
+        "context": "Workshop follow-up · Decision-making",
+        "summary": "Five of the eight respondents said the team was making decisions faster.",
         "metric_prefix": "5 of",
         "metric_value": "8",
         "metric_caption": "Said team decisions are now made faster",
@@ -295,11 +295,11 @@
       "key": "study-4",
       "slug": "team-communication",
       "type": "case_study",
-      "title": "Lorem ipsum dolor sit amet consectetur. Ac adipiscing amet quis morbi porta. Elementum egestas commodo consequat nisi mauris augue amet. Urna penatibus ac mauris et fames vel id faucibus.",
+      "title": "How clearly does the team communicate?",
       "order": 13,
       "fields": {
-        "context": "Lorem ipsum dolor sit amet consectetur.",
-        "summary": "Lorem ipsum dolor sit amet consectetur. Id sapien sem tristique quis sapien scelerisque arcu tellus. Enim lobortis ac accumsan scelerisque donec lacus venenatis gravida. Tincidunt cras facilisis donec at.",
+        "context": "Survey results · Team communication",
+        "summary": "The team rated communication clarity on a five-point scale. The follow-up score was higher than the starting score.",
         "metric_prefix": "3.8 to",
         "metric_value": "4.3",
         "metric_caption": "Clarity of team communication \n(out of 5)",
@@ -325,7 +325,7 @@
       "rating_label": "Average Rating",
       "heading": "Our clients",
       "accent": "share\na commitment",
-      "body": "Lorem ipsum dolor sit amet consectetur. Quisque id integer urna sit nunc. \nElementum nec turpis aliquet varius commodo."
+      "body": "Explore what teams agreed to change in their workshops and what participants reported when they put those agreements into practice."
     },
     {
       "acf_fc_layout": "directory",
