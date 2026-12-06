@@ -624,7 +624,9 @@ html:has(.photo-viewer[open]) { overflow:hidden; }
 	.home-case-track .case-card-copy h3 { display:block; }
 	.home-case-track .case-card-metric { min-height:0; }
 	.home-case-track .case-card-metric small { flex:1; max-width:none; }
+	.testimonial-track { margin-inline-end:calc(-1 * var(--gutter)); padding-inline-end:var(--gutter); }
 	.testimonial-card { flex-basis:100%; min-height:208px; gap:18px; }
+	.testimonial-card:not(:only-child) { flex-basis:calc(100% - 20px); }
 	.testimonial-card blockquote { height:5em; }
 	.testimonial-author { min-height:68px; padding-top:16px; }
 	.testimonial-portrait { width:44px; height:44px; }
