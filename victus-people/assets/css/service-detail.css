@@ -219,8 +219,9 @@
 .sd-gradient::before { left:0; }
 .sd-gradient::after { right:clamp(-32px,calc(100% - 1440px),0px); transform:scaleX(-1); }
 @media (min-width:901px) {
+	.sd-section:has(.sd-timeline-cards) { container-type:inline-size; }
 	.sd-timeline-cards { position:relative; isolation:isolate; align-items:stretch; }
-	.sd-timeline-cards::before { content:""; position:absolute; z-index:-1; top:var(--timeline-level,44%); inset-inline:calc(var(--edge) - var(--gutter)); height:10px; background:linear-gradient(90deg,#ffe0ac,var(--orange)); transform:translateY(-50%); }
+	.sd-timeline-cards::before { content:""; position:absolute; z-index:-1; top:var(--timeline-level,44%); inset-inline:calc(50% - 50cqw); height:10px; background:linear-gradient(90deg,#ffe0ac,var(--orange)); transform:translateY(-50%); }
 	.sd-timeline-cards > .sd-column > .liquid-glass { height:100%; }
 }
 

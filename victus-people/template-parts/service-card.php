@@ -12,6 +12,11 @@ $label = vp_field( 'service_cta_label', $id );
 			<h3><?php echo esc_html( $title ); ?></h3>
 			<?php if ( $teaser ) : ?><div class="service-reveal"><p class="teaser"><?php echo esc_html( $teaser ); ?></p></div><?php endif; ?>
 		</div>
-		<?php if ( $label ) : ?><span class="service-link" aria-hidden="true"><span><?php echo esc_html( $label ); ?></span><img width="18" height="18" loading="lazy" alt="" src="<?php echo vp_icon_url( 'arrow-service.svg' ); ?>"></span><?php endif; ?>
+		<?php if ( $args['featured'] && $label ) : ?>
+			<span class="service-link service-link-label" aria-hidden="true"><?php echo esc_html( $label ); ?></span>
+		<?php endif; ?>
+		<span class="service-link service-link-corner<?php echo $args['featured'] || ! $label ? ' service-link-mobile' : ''; ?>" aria-hidden="true">
+			<img width="18" height="18" alt="" src="<?php echo vp_icon_url( 'arrow-service.svg' ); ?>">
+		</span>
 	</div>
 </a>

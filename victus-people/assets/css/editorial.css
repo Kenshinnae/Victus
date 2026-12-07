@@ -119,7 +119,7 @@
 .related-carousel { margin-top: var(--stack); position: relative; }
 .related-carousel .gallery-track { gap: 32px; border-radius: 0; }
 .related-carousel .article-card img { aspect-ratio:3/2; }
-.related-carousel .slider-controls { position: absolute; top: 38%; transform: translateY(-50%); left: -16px; right: -16px; display: flex; justify-content: space-between; pointer-events: none; }
+.related-carousel .slider-controls { position: absolute; top: 38%; transform: translateY(-50%); left: -16px; right: -16px; justify-content: space-between; pointer-events: none; }
 .related-carousel .slider-controls button { pointer-events: auto; }
 .related-dots:not(:empty) { margin-top:var(--stack); }
 @media (max-width: 1000px) {
@@ -148,7 +148,6 @@
 	.blog-results, .value-grid { grid-template-columns: minmax(0,1fr); }
 	.related-carousel .gallery-track { gap: 16px; }
 	.related-carousel .article-card { flex-basis: 86%; }
-	.related-carousel .slider-controls { left: -6px; right: -6px; }
 	.author-card { flex-direction: column; text-align: center; }
 	.author-card > div:first-child { flex-basis: auto; }
 }
