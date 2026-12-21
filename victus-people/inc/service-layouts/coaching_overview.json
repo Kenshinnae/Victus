@@ -67,6 +67,7 @@
               "tag": "figure",
               "class": "wp-block-image size-full sd-image sd-full sd-ratio-964",
               "kind": "image",
+              "wheel": "types",
               "field": "photo",
               "url": "image_link"
             },

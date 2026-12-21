@@ -1,5 +1,12 @@
 (() => {
 	'use strict';
+	// WebKit can treat focus moved into or out of a dialog after a tap as keyboard focus.
+	const root = document.documentElement;
+	document.addEventListener('pointerdown', () => root.classList.add('vp-pointer'), true);
+	document.addEventListener('keydown', event => {
+		if (event.key === 'Tab' || event.key.startsWith('Arrow')) root.classList.remove('vp-pointer');
+	}, true);
+
 	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const behavior = () => reduced.matches ? 'instant' : 'smooth';
 	if ('IntersectionObserver' in window && !reduced.matches) {

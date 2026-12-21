@@ -246,7 +246,16 @@
               "label": "Button destination",
               "type": "text",
               "instructions": "Enter a full URL or #contact to use the footer contact details.",
-              "key": "field_vp_about_quote_url"
+              "key": "field_vp_about_quote_url",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_about_quote_button",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
             }
           ]
         },
@@ -283,6 +292,16 @@
         "param": "page_template",
         "operator": "==",
         "value": "page-about.php"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "posts_page"
       }
     ]
   ],
@@ -290,7 +309,7 @@
   "position": "normal",
   "style": "default",
   "menu_order": -10,
-  "modified": 1796515200,
+  "modified": 1797552000,
   "hide_on_screen": [
     "the_content"
   ]

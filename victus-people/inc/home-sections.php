@@ -1,6 +1,25 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+function vp_validate_workshop_photos( $valid, $value ) {
+	if ( true === $valid && $value && count( array_filter( (array) $value, 'wp_attachment_is_image' ) ) !== count( (array) $value ) ) {
+		return 'Choose image files for the workshop gallery.';
+	}
+	return $valid;
+}
+add_filter( 'acf/validate_value/key=field_vp_home_activities', 'vp_validate_workshop_photos', 10, 2 );
+add_filter( 'acf/validate_value/key=field_vp_event_gallery_photos', 'vp_validate_workshop_photos', 10, 2 );
+
+add_filter( 'ajax_query_attachments_args', static function ( $query ) {
+	$field = $_POST['query']['_acfuploader'] ?? '';
+	$mime = $query['post_mime_type'] ?? '';
+	if ( in_array( $field, array( 'field_vp_home_activities', 'field_vp_event_gallery_photos' ), true )
+		&& ( ! is_string( $mime ) || 0 !== strpos( $mime, 'image/' ) ) ) {
+		$query['post_mime_type'] = 'image';
+	}
+	return $query;
+} );
+
 // Old homepages stored each field directly on the page. Supply the original rows until
 // the first builder save, including repeater field keys, image IDs and hand-edited text.
 add_filter( 'acf/load_value/key=field_vp_home_sections', static function ( $value, $id, $field ) {
@@ -33,7 +52,7 @@ function vp_home_section( $name, $id ) {
 }
 
 function vp_home_button( $row, $name, $style = 'orange' ) {
-	get_template_part( 'template-parts/cta', null, array( 'label' => $row[ $name . '_label' ], 'url' => $row[ $name . '_url' ], 'style' => $style, 'loading' => 'hero_cta' === $name ? 'eager' : 'lazy' ) );
+	get_template_part( 'template-parts/cta', null, array( 'label' => $row[ $name . '_label' ], 'url' => $row[ $name . '_url' ], 'style' => $style, 'loading' => 'hero_cta' === $name ? 'eager' : 'lazy', 'local_anchor' => isset( $row['section_id'] ) ) );
 }
 
 function vp_render_home( $rows ) {

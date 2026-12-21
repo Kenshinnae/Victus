@@ -14,7 +14,7 @@ $button = static function ( $field, $form ) use ( $id, $form_id ) {
 	return $field;
 };
 ?>
-<div class="vp-form vp-download-form" data-resource-id="<?php echo (int) $id; ?>">
+<div class="vp-form <?php echo ! empty( $args['dialog'] ) ? 'resource-dialog-form' : 'vp-download-form'; ?>" data-resource-id="<?php echo (int) $id; ?>">
 	<?php
 	add_filter( 'fluentform/rendering_field_data_input_hidden', $context, 10, 2 );
 	add_filter( 'fluentform/rendering_field_data_button', $button, 10, 2 );

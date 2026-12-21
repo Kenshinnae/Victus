@@ -179,6 +179,7 @@
                   "tag": "figure",
                   "class": "wp-block-image size-full sd-image sd-full sd-ratio-964",
                   "kind": "image",
+                  "wheel": "types",
                   "field": "photo_2",
                   "url": "image_link_2"
                 }

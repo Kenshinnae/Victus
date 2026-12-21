@@ -9,11 +9,11 @@ function vp_component_palettes() {
 		'directory_sections' => array( 'cta' => 'closing' ),
 		'event_sections'     => array( 'faq' => 'event_faq', 'cta' => 'event_closing' ),
 		'about_sections'     => array(), 'contact_sections' => array(), 'blog_sections' => array(),
-		'resources_sections' => array(), 'extra_sections' => array(),
+		'resources_sections' => array(), 'extra_sections' => array(), 'builder_sections' => array(),
 	);
 	$common = array(
 		'faq' => 'common_faq', 'text' => 'common_text', 'media' => 'common_media',
-		'gallery' => 'common_gallery', 'cta' => 'common_cta',
+		'gallery' => 'common_gallery', 'cta' => 'common_cta', 'form' => 'common_form',
 	);
 	return array_map( static function ( $overrides ) use ( $common ) { return array_replace( $common, $overrides ); }, $native );
 }
@@ -39,6 +39,12 @@ function vp_component_schema() {
 		'gallery' => array( 'label' => 'Photo gallery', 'fields' => array( $heading,
 			array( 'name' => 'photos', 'label' => 'Photos', 'type' => 'gallery', 'return_format' => 'id', 'preview_size' => 'medium', 'instructions' => 'Drag photos into display order. Visitors can select a photo to enlarge it.' ),
 		) ),
+		'form' => array( 'label' => 'Form', 'fields' => array(
+			array( 'name' => 'heading', 'label' => 'Heading', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Heading (optional)' ),
+			array( 'name' => 'subheading', 'label' => 'Subheading', 'type' => 'textarea', 'rows' => 2, 'placeholder' => 'Subheading (optional)' ),
+			array( 'name' => 'section_form', 'label' => 'Fluent Forms', 'type' => 'select', 'ui' => 1, 'allow_null' => 1,
+				'choices' => array(), 'placeholder' => 'Choose a form', 'return_format' => 'value' ),
+		) ),
 		'cta' => array( 'label' => 'Call to action', 'fields' => array( $heading,
 			array( 'name' => 'accent', 'label' => 'Highlighted words after the heading', 'type' => 'text' ),
 			array( 'name' => 'body', 'label' => 'Short description', 'type' => 'textarea', 'rows' => 2 ),
@@ -50,6 +56,12 @@ function vp_component_schema() {
 function vp_component_fields( $fields, $prefix ) {
 	foreach ( $fields as &$field ) {
 		$field['key'] = $prefix . '_' . $field['name'];
+		if ( 'image_side' === $field['name'] ) {
+			// Without a photo this section renders as text, with no image column.
+			$field['conditional_logic'] = array( array(
+				array( 'field' => $prefix . '_image', 'operator' => '!=empty', 'value' => '' ),
+			) );
+		}
 		if ( isset( $field['sub_fields'] ) ) {
 			$field['sub_fields'] = vp_component_fields( $field['sub_fields'], $field['key'] );
 		}
@@ -79,6 +91,11 @@ add_filter( 'acf/prepare_field_for_import/type=flexible_content', static functio
 function vp_render_component( $row ) {
 	$name = $row['acf_fc_layout'] ?? '';
 	if ( 0 !== strpos( $name, 'common_' ) ) { return false; }
+	if ( 'common_form' === $name ) {
+		static $forms = 0;
+		if ( ! vp_section_form_available( $row ) ) { return true; }
+		$row['section_id'] = 1 === ++$forms ? 'form' : 'form-' . $forms;
+	}
 	get_template_part( 'template-parts/components/' . sanitize_key( substr( $name, 7 ) ), null, $row );
 	return true;
 }

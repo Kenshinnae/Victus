@@ -21,21 +21,23 @@ add_action( 'init', function () {
 } );
 
 add_action( 'wp_loaded', function () {
-	if ( ! get_option( 'vp_search_routes_v3' ) ) {
+	if ( ! get_option( 'vp_search_routes_v4' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'vp_search_routes_v3', 1 );
+		if ( class_exists( 'WPSEO_Sitemaps_Cache' ) ) { WPSEO_Sitemaps_Cache::invalidate( 'testimonial' ); }
+		update_option( 'vp_search_routes_v4', 1 );
 	}
 } );
 
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/page-components.php';
+require_once __DIR__ . '/inc/page-builder.php';
 require_once __DIR__ . '/inc/home-sections.php';
 require_once __DIR__ . '/inc/testimonials.php';
 require_once __DIR__ . '/inc/section-editor.php';
 
 // These page layouts are edited in ACF. Blog articles retain the block editor.
 add_filter( 'use_block_editor_for_post', function ( $enabled, $post ) {
-	return 'page' === $post->post_type && ( in_array( $post->ID, array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ), true ) || in_array( get_page_template_slug( $post ), array( 'front-page.php', 'page-case-studies.php', 'page-about.php', 'page-blog.php', 'page-free-resources.php', 'page-i2i-live-event.php', 'page-contact-us.php' ), true ) ) ? false : $enabled;
+	return 'page' === $post->post_type && ( in_array( $post->ID, array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ), true ) || in_array( get_page_template_slug( $post ), array( 'front-page.php', 'template-victus-builder.php', 'page-case-studies.php', 'page-about.php', 'page-blog.php', 'page-free-resources.php', 'page-i2i-live-event.php', 'page-contact-us.php' ), true ) ) ? false : $enabled;
 }, 10, 2 );
 
 add_action( 'wp_enqueue_scripts', function () {
@@ -44,6 +46,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_singular( 'service' ) ) {
 		$file = 'assets/css/service-detail.css';
 		wp_enqueue_style( 'vp-service-detail', get_theme_file_uri( $file ), array( 'vp-site' ), filemtime( get_theme_file_path( $file ) ) );
+		if ( in_array( 'comparison', (array) get_post_meta( get_queried_object_id(), 'service_sections', true ), true ) ) {
+			$file = 'assets/css/discovery-guide.css';
+			wp_enqueue_style( 'vp-discovery-guide', get_theme_file_uri( $file ), array( 'vp-service-detail' ), filemtime( get_theme_file_path( $file ) ) );
+			$file = 'assets/js/energy-map.js';
+			wp_enqueue_script( 'vp-energy-map', get_theme_file_uri( $file ), array(), filemtime( get_theme_file_path( $file ) ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
 	}
 	$components = array( 'disclosures' );
 	if ( is_singular( array( 'service', 'case_study' ) ) ) {
@@ -66,17 +74,17 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'vp-resources', get_theme_file_uri( $file ), array( 'vp-site' ), filemtime( get_theme_file_path( $file ) ) );
 		$components[] = 'resources';
 	}
-	if ( is_page_template( array( 'page-information.php', 'page-free-resources.php', 'page-contact-us.php' ) ) || is_search() || is_404() ) {
+	if ( is_page_template( array( 'page-information.php', 'page-free-resources.php', 'page-contact-us.php' ) ) || is_search() || is_404() || vp_has_form_section() ) {
 		$file = 'assets/css/forms-and-pages.css';
 		wp_enqueue_style( 'vp-forms-pages', get_theme_file_uri( $file ), array( 'vp-site' ), filemtime( get_theme_file_path( $file ) ) );
 	}
-	if ( is_singular( array( 'case_study', 'testimonial' ) ) || is_front_page() || is_page_template( array( 'front-page.php', 'page-case-studies.php' ) ) ) {
+	if ( is_singular( 'case_study' ) || is_front_page() || is_page_template( array( 'front-page.php', 'page-case-studies.php' ) ) ) {
 		$file = 'assets/css/case-studies.css';
 		wp_enqueue_style( 'vp-case-studies', get_theme_file_uri( $file ), array( 'vp-site' ), filemtime( get_theme_file_path( $file ) ) );
 		if ( is_page_template( 'page-case-studies.php' ) ) { $components[] = 'case-directory'; }
 	}
 	if ( is_page() || is_home() || is_singular( 'service' ) ) { $components[] = 'photo-viewer'; }
-	if ( is_singular( 'service' ) || is_front_page() || is_page_template( array( 'front-page.php', 'page-i2i-live-event.php' ) ) ) { $components[] = 'event-video'; }
+	if ( is_singular( 'service' ) || is_page_template( 'page-i2i-live-event.php' ) ) { $components[] = 'event-video'; }
 	foreach ( $components as $component ) {
 		$file = 'assets/js/' . $component . '.js';
 		wp_enqueue_script( 'vp-' . $component, get_theme_file_uri( $file ), array(), filemtime( get_theme_file_path( $file ) ), array( 'strategy' => 'defer', 'in_footer' => true ) );
@@ -89,7 +97,6 @@ require_once __DIR__ . '/inc/view.php';
 require_once __DIR__ . '/inc/service-detail.php';
 require_once __DIR__ . '/inc/service-builder.php';
 require_once __DIR__ . '/inc/case-studies.php';
-require_once __DIR__ . '/inc/case-migration.php';
 require_once __DIR__ . '/inc/editorial.php';
 require_once __DIR__ . '/inc/event-contact.php';
 require_once __DIR__ . '/inc/free-resources.php';

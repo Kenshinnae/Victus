@@ -25,13 +25,6 @@
       "key": "field_vp_case_summary"
     },
     {
-      "name": "metric_prefix",
-      "label": "Metric prefix",
-      "type": "text",
-      "instructions": "For example, “2.8 to”.",
-      "key": "field_vp_case_metric_prefix"
-    },
-    {
       "name": "metric_value",
       "label": "Featured metric",
       "type": "text",
@@ -39,11 +32,36 @@
       "key": "field_vp_case_metric_value"
     },
     {
+      "name": "metric_prefix",
+      "label": "Metric prefix",
+      "type": "text",
+      "instructions": "For example, “2.8 to”.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_case_metric_value",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ],
+      "key": "field_vp_case_metric_prefix"
+    },
+    {
       "name": "metric_caption",
       "label": "Metric caption",
       "type": "textarea",
       "rows": 3,
       "new_lines": "",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_case_metric_value",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ],
       "key": "field_vp_case_metric_caption"
     },
     {
@@ -192,6 +210,15 @@
           "name": "author",
           "label": "Attribution",
           "type": "text",
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_quotation_quote",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
           "key": "field_vp_case_quotation_author"
         }
       ]
@@ -255,6 +282,15 @@
           "name": "author",
           "label": "Attribution",
           "type": "text",
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_starting_point_quote",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
           "key": "field_vp_case_starting_point_author"
         }
       ]
@@ -384,6 +420,15 @@
           "name": "author",
           "label": "Attribution",
           "type": "text",
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_findings_quote",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
           "key": "field_vp_case_findings_author"
         },
         {
@@ -467,8 +512,14 @@
           "ui_off_text": "Hidden"
         },
         {
+          "key": "field_vp_case_agreements_section_heading",
+          "name": "section_heading",
+          "label": "Section heading (optional)",
+          "type": "text"
+        },
+        {
           "name": "heading",
-          "label": "Heading",
+          "label": "First column title",
           "type": "text",
           "key": "field_vp_case_agreements_heading"
         },
@@ -488,6 +539,52 @@
           ],
           "key": "field_vp_case_agreements_items",
           "collapsed": "field_vp_case_agreements_items_label"
+        },
+        {
+          "key": "field_vp_case_agreements_second_heading",
+          "name": "second_heading",
+          "label": "Second column title (optional)",
+          "type": "text"
+        },
+        {
+          "key": "field_vp_case_agreements_second_items",
+          "name": "second_items",
+          "label": "Second column",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add commitment",
+          "collapsed": "field_vp_case_agreements_second_items_label",
+          "sub_fields": [
+            {
+              "key": "field_vp_case_agreements_second_items_label",
+              "name": "label",
+              "label": "Commitment",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "field_vp_case_agreements_third_heading",
+          "name": "third_heading",
+          "label": "Third column title (optional)",
+          "type": "text"
+        },
+        {
+          "key": "field_vp_case_agreements_third_items",
+          "name": "third_items",
+          "label": "Third column",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add commitment",
+          "collapsed": "field_vp_case_agreements_third_items_label",
+          "sub_fields": [
+            {
+              "key": "field_vp_case_agreements_third_items_label",
+              "name": "label",
+              "label": "Commitment",
+              "type": "text"
+            }
+          ]
         }
       ]
     },
@@ -556,7 +653,8 @@
           "label": "Change column",
           "type": "text",
           "default_value": "Change",
-          "key": "field_vp_case_results_change"
+          "key": "field_vp_case_results_change",
+          "instructions": "Leave the changes in all survey rows blank to show just the two periods."
         },
         {
           "name": "measures",
@@ -617,6 +715,20 @@
           "rows": 3,
           "new_lines": "",
           "key": "field_vp_case_results_note"
+        },
+        {
+          "key": "field_vp_case_results_second_note_heading",
+          "name": "second_note_heading",
+          "label": "Second callout title (optional)",
+          "type": "text"
+        },
+        {
+          "key": "field_vp_case_results_second_note",
+          "name": "second_note",
+          "label": "Second callout text",
+          "type": "textarea",
+          "rows": 4,
+          "new_lines": ""
         },
         {
           "name": "source",
@@ -711,6 +823,15 @@
               "name": "author",
               "label": "Attribution",
               "type": "text",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_case_responses_quotes_quote",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ],
               "key": "field_vp_case_responses_quotes_author"
             }
           ],
@@ -840,6 +961,13 @@
           "collapsed": ""
         },
         {
+          "key": "field_vp_case_next_reflection",
+          "name": "reflection",
+          "label": "Commentary below the comparison (optional)",
+          "type": "textarea",
+          "rows": 4
+        },
+        {
           "name": "recaps",
           "label": "Follow-up cards",
           "type": "repeater",
@@ -867,10 +995,147 @@
               "rows": 3,
               "new_lines": "",
               "key": "field_vp_case_next_steps_recaps_quote"
+            },
+            {
+              "key": "field_vp_case_recap_author",
+              "name": "author",
+              "label": "Quote attribution (optional)",
+              "type": "text"
             }
           ],
           "key": "field_vp_case_next_steps_recaps",
           "collapsed": "field_vp_case_next_steps_recaps_title"
+        }
+      ]
+    },
+    {
+      "key": "field_vp_case_recommendation_tab",
+      "name": "",
+      "type": "accordion",
+      "label": "Closing invitation",
+      "open": 0,
+      "multi_expand": 0
+    },
+    {
+      "key": "field_vp_case_case_recommendation",
+      "name": "case_recommendation",
+      "label": "Closing invitation",
+      "type": "group",
+      "layout": "block",
+      "instructions": "Leave blank to use the standard invitation. Add a heading to customise it for this case.",
+      "sub_fields": [
+        {
+          "key": "field_vp_case_recommendation_heading",
+          "name": "heading",
+          "label": "Heading",
+          "type": "textarea",
+          "rows": 2,
+          "new_lines": ""
+        },
+        {
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_recommendation_heading",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
+          "key": "field_vp_case_recommendation_accent",
+          "name": "accent",
+          "label": "Highlighted ending",
+          "type": "textarea",
+          "rows": 2,
+          "new_lines": ""
+        },
+        {
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_recommendation_heading",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
+          "key": "field_vp_case_recommendation_body",
+          "name": "body",
+          "label": "Description",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": ""
+        },
+        {
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_recommendation_heading",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
+          "key": "field_vp_case_recommendation_metrics",
+          "name": "metrics",
+          "label": "Closing figures",
+          "type": "repeater",
+          "layout": "block",
+          "button_label": "Add figure",
+          "collapsed": "field_vp_case_recommendation_metrics_value",
+          "sub_fields": [
+            {
+              "key": "field_vp_case_recommendation_metrics_value",
+              "name": "value",
+              "label": "Result",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_case_recommendation_metrics_label",
+              "name": "label",
+              "label": "Meaning",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
+            }
+          ],
+          "max": 2
+        },
+        {
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_recommendation_heading",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
+          "key": "field_vp_case_recommendation_button",
+          "name": "button",
+          "label": "Button text",
+          "type": "text"
+        },
+        {
+          "conditional_logic": [
+            [
+              {
+                "field": "field_vp_case_recommendation_heading",
+                "operator": "!=empty",
+                "value": ""
+              },
+              {
+                "field": "field_vp_case_recommendation_button",
+                "operator": "!=empty",
+                "value": ""
+              }
+            ]
+          ],
+          "key": "field_vp_case_recommendation_url",
+          "name": "url",
+          "label": "Button URL",
+          "type": "text",
+          "placeholder": "Leave blank to link to Contact Us"
         }
       ]
     }
@@ -888,5 +1153,5 @@
   "position": "normal",
   "style": "default",
   "menu_order": -10,
-  "modified": 1796484214
+  "modified": 1797841143
 }

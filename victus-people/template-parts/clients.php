@@ -4,7 +4,7 @@
 <?php endforeach; ?></dl>
 <?php endif; ?>
 <?php if ( $logos = ( $args['clients'] ?: array() ) ) : ?>
-<section class="clients wrap" aria-label="<?php echo esc_attr( $args['client_heading'] ); ?>">
+<section class="clients wrap"<?php if ( isset( $args['section_id'] ) ) { echo ' id="' . esc_attr( $args['section_id'] ) . '"'; } ?> aria-label="<?php echo esc_attr( $args['client_heading'] ); ?>">
 	<h2 class="eyebrow"><?php echo esc_html( $args['client_heading'] ); ?></h2>
 	<div class="logo-window"><div class="logo-track"><?php for ( $copy = 0; $copy < 2; $copy++ ) : ?>
 		<div class="logo-run"<?php echo $copy ? ' aria-hidden="true"' : ''; ?>><?php foreach ( $logos as $logo ) :

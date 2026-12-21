@@ -26,7 +26,7 @@
 	border-radius: 10px; color: var(--ink); font: inherit; line-height: 1.4; transition: border-color var(--quick), box-shadow var(--quick);
 }
 :is(.vp-form, .info-content) .fluentform :is(select, textarea).ff-el-form-control { height: auto; }
-:is(.vp-form, .info-content) .fluentform .ff-el-form-control:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+:is(.vp-form, .info-content) .fluentform .ff-el-form-control:focus { outline: none; border-color: var(--blue); box-shadow: none; }
 :is(.vp-form, .info-content) .fluentform .ff-el-form-check { margin: 0 0 8px; }
 :is(.vp-form, .info-content) .fluentform :is(input[type=radio], input[type=checkbox]) { accent-color: var(--blue); }
 :is(.vp-form, .info-content) .fluentform .ff-btn-submit.button { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: var(--pill); min-height: 46px; padding: 13px 24px; font: inherit; font-weight: 600; line-height: 1.25; }
@@ -43,6 +43,7 @@
 .vp-download-form .fluentform .ff-el-group { margin: 0; }
 .vp-download-form .fluentform .ff-el-input--label { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden; }
 .vp-download-form .fluentform input.ff-el-form-control { border: 0; border-radius: var(--pill); padding-inline: 32px 8px; font-size: 18px; line-height: 1.25; }
+.vp-download-form .fluentform input.ff-el-form-control:focus { background-color: #eef4ff; }
 .vp-download-form .fluentform input.ff-el-form-control::placeholder { color: var(--ink); opacity: 1; }
 .vp-download-form .fluentform button.ff-btn-submit.button { white-space: nowrap; background: var(--orange); color: var(--navy); }
 .vp-download-form .fluentform .error.text-danger { display: block; padding: 5px 10px; background: white; border-radius: 6px; color: #9d2323; }
@@ -84,7 +85,44 @@
 .contact-card .fluentform .ff_t_c a:hover { text-decoration: underline; }
 .contact-card .fluentform .ff-el-group:has(.ff-el-tc) { margin-block: 0 24px; }
 
-/* The featured report and its dialog have different widths at the same viewport. */
+/* Standalone form sections share the contact form controls. */
+.component-form { margin-block: var(--edge); overflow-wrap: anywhere; }
+.component-form .inner { max-width: 860px; }
+.component-form-intro { text-align: center; margin-bottom: var(--stack); }
+.component-form-intro h2 { text-wrap: balance; }
+.component-form-intro p { max-width: 62ch; margin-inline: auto; font-size: var(--type-subheading); line-height: 1.5; color: var(--muted); }
+.component-form-intro h2 + p { margin-top: 16px; }
+.component-form .component-form-card {
+	background: #fff; padding: clamp(18px, 3vw, 40px); border-radius: var(--radius);
+	box-shadow: 0 4px 20px rgb(0 28 86 / 6%); min-width: 0;
+}
+.component-form-card .fluentform { margin-top: 0; }
+.component-form-card .fluentform :is(fieldset, .ff-t-cell, .ff-el-input--content) { min-width: 0; }
+.component-form-card .fluentform :is(input, select, textarea, button) { max-width: 100%; }
+.component-form-card .fluentform .ff-el-form-check-label:has(> input.ff-el-form-check-input + span) {
+	display: inline-flex; gap: 9px; align-items: flex-start; max-width: 100%; line-height: 1.4; cursor: pointer;
+}
+.component-form-card .fluentform .ff-el-form-check-label > input.ff-el-form-check-input {
+	position: static; flex: none; width: 17px; height: 17px; margin: 2px 0 0;
+}
+.component-form-card .fluentform button.ff-btn-submit:not(.button) {
+	background: var(--navy); color: white; padding: 13px 24px; min-height: 46px; border: 0;
+	font: inherit; font-weight: 600; line-height: 1.25; border-radius: var(--pill); white-space: normal;
+}
+.component-form-card .fluentform button.ff-btn-submit:not(.button):is(:hover,:focus-visible) { background: var(--blue); opacity: 1; }
+.component-form-card .fluentform .ff-t-cell .ff_submit_btn_wrapper { padding-top: 0; border: 0; }
+@media (min-width: 769px) {
+	.component-form-card .fluentform .ff-t-container:last-child:has(.ff_submit_btn_wrapper) .ff-el-group:last-child { margin-bottom: 0; }
+}
+@media (max-width: 782px) {
+	.component-form-card .fluentform .ff-el-form-control { font-size: 16px; }
+	.component-form-card .fluentform .ff-el-form-check { margin-bottom: 12px; }
+}
+@media (max-width: 520px) {
+	.component-form-card .fluentform button.ff-btn-submit { width: 100%; white-space: normal; }
+}
+
+/* Stack inline download forms in narrow columns. */
 @container (max-width: 335px) {
 	.vp-download-form .fluentform form { padding: 0; background: transparent; }
 	.vp-download-form .fluentform fieldset { grid-template-columns: minmax(0,1fr); gap: 8px; }

@@ -166,6 +166,8 @@
               "name": "photos",
               "label": "Workshop photos",
               "type": "gallery",
+              "mime_types": "jpg,jpeg,jpe,png,webp,avif,gif,heic,heif",
+              "instructions": "Add workshop photos and drag them into the order visitors will see.",
               "return_format": "id",
               "preview_size": "thumbnail",
               "key": "field_vp_event_gallery_photos"
@@ -184,7 +186,16 @@
               "label": "Score caption",
               "type": "textarea",
               "rows": 2,
-              "key": "field_vp_event_gallery_note"
+              "key": "field_vp_event_gallery_note",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_event_gallery_score",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
             }
           ]
         },
@@ -195,16 +206,43 @@
           "display": "block",
           "sub_fields": [
             {
+              "key": "field_vp_event_reviews_eyebrow",
+              "name": "eyebrow",
+              "label": "Section label",
+              "type": "text",
+              "default_value": "Testimonials",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_event_reviews_stories",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
+            },
+            {
               "name": "heading",
               "label": "Heading",
               "type": "text",
-              "required": 1,
-              "key": "field_vp_event_reviews_heading"
+              "key": "field_vp_event_reviews_heading",
+              "default_value": "Client Experiences  That Speak for Victus People",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_event_reviews_stories",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
             },
             {
               "name": "stories",
               "label": "Featured testimonials",
               "type": "relationship",
+              "filters": ["search"],
+              "elements": ["featured_image"],
               "post_type": [
                 "testimonial"
               ],
@@ -212,7 +250,7 @@
                 "publish"
               ],
               "return_format": "id",
-              "instructions": "Choose testimonials and drag them into the order you want.",
+              "instructions": "Choose published testimonials and drag them into display order. Leaving this list empty hides this section.",
               "key": "field_vp_event_reviews_stories"
             }
           ]
@@ -354,7 +392,16 @@
               ],
               "allow_null": 1,
               "instructions": "Leave empty to use the Contact Us page.",
-              "key": "field_vp_event_closing_url"
+              "key": "field_vp_event_closing_url",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_event_closing_button",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
             }
           ]
         }
@@ -370,6 +417,16 @@
         "param": "page_template",
         "operator": "==",
         "value": "page-i2i-live-event.php"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "posts_page"
       }
     ]
   ],
@@ -377,7 +434,7 @@
   "position": "normal",
   "style": "default",
   "menu_order": -10,
-  "modified": 1796515201,
+  "modified": 1797552000,
   "hide_on_screen": [
     "the_content"
   ]

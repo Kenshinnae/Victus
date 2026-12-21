@@ -6,6 +6,11 @@
 }
 .acf-fields > .vp-visible-control > .acf-label { margin: 0; }
 .acf-fields > .vp-folded-field, .vp-inline-disclosure[hidden] { display: none; }
+/* Short descriptions next to the wheel should not need a full page of editor space. */
+.layout[data-layout="colour_model"] [data-name="points"] .acf-editor-wrap.delay textarea.wp-editor-area {
+	height: 6em !important;
+	min-height: 6em;
+}
 .vp-inline-disclosure {
 	display: flex; align-items: center; gap: 9px; clear: both; width: 100%; min-height: 41px;
 	border: 0; border-top: 1px solid #dce3ea; background: #f7f9fb; color: #274863;

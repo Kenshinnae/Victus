@@ -16,9 +16,14 @@ get_header();
 	<?php else : ?>
 		<?php vp_editorial_sections( 'resources', get_queried_object_id() ); ?>
 		<dialog class="resource-dialog" id="resource-access" aria-labelledby="resource-dialog-title">
-			<button class="resource-dialog-close" type="button" aria-label="Close">×</button>
-			<h2 id="resource-dialog-title">Get this resource</h2>
-			<?php get_template_part( 'template-parts/resource-request-form', null, array( 'id' => 0, 'label' => 'Download' ) ); ?>
+			<div class="resource-dialog-heading">
+				<button class="resource-dialog-close" type="button" aria-label="Close">
+					<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+				</button>
+				<p class="eyebrow">Free resource</p>
+				<h2 id="resource-dialog-title">Get this resource</h2>
+			</div>
+			<?php get_template_part( 'template-parts/resource-request-form', null, array( 'id' => 0, 'label' => 'Download', 'dialog' => true ) ); ?>
 		</dialog>
 	<?php endif; ?>
 </main>

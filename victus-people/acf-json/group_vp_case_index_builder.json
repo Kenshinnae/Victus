@@ -23,6 +23,7 @@
               "name": "rating_label",
               "label": "Rating label",
               "type": "text",
+              "conditional_logic": [[{"field":"field_vp_case_index_banner_rating","operator":"!=empty","value":""}]],
               "key": "field_vp_case_index_banner_rating_label"
             },
             {
@@ -151,6 +152,7 @@
               "label": "Button destination",
               "type": "text",
               "instructions": "Enter a URL or an anchor such as #contact. Leave empty to show only the label.",
+              "conditional_logic": [[{"field":"field_vp_case_index_closing_button","operator":"!=empty","value":""}]],
               "key": "field_vp_case_index_closing_url"
             }
           ]
@@ -167,6 +169,16 @@
         "param": "page_template",
         "operator": "==",
         "value": "page-case-studies.php"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "posts_page"
       }
     ]
   ],
@@ -174,7 +186,7 @@
   "position": "normal",
   "style": "default",
   "menu_order": -10,
-  "modified": 1796428800,
+  "modified": 1797552000,
   "hide_on_screen": [
     "the_content"
   ]

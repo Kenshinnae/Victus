@@ -5,7 +5,7 @@ $title = get_the_title( $id );
 $teaser = vp_field( 'teaser', $id );
 $label = vp_field( 'service_cta_label', $id );
 ?>
-<a id="service-<?php echo absint( $id ); ?>" class="service-card<?php echo $args['featured'] ? ' featured' : ''; ?>" href="<?php echo $url; ?>" aria-label="<?php echo esc_attr( $label ? $label . ' — ' . $title : $title ); ?>">
+<a id="<?php echo esc_attr( $args['prefix'] ?? 'service' ); ?>-<?php echo absint( $id ); ?>" class="service-card<?php echo $args['featured'] ? ' featured' : ''; ?>" href="<?php echo $url; ?>" aria-label="<?php echo esc_attr( $label ? $label . ' — ' . $title : $title ); ?>">
 	<?php echo vp_photo( get_post_thumbnail_id( $id ), 'large', array( 'sizes' => '(max-width: 699px) 82vw, (max-width: 1440px) ' . ( $args['featured'] ? '40vw' : '25vw' ) . ', 560px' ) ); ?>
 	<div class="service-body">
 		<div>

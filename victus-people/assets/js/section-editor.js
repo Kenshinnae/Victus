@@ -2,8 +2,89 @@
 (function () {
 	'use strict';
 	const examples = window.vpSectionExamples;
-	const available = new Set(examples.names);
+	const available = new Set(Object.keys(examples.images));
 	const builders = new Set(Object.keys(examples.palettes));
+	const descriptions = {
+		common_text: 'A heading and formatted paragraphs.',
+		common_media: 'Place a photo to the left or right of your text.',
+		common_gallery: 'Arrange photos visitors can enlarge.',
+		common_faq: 'Add questions with expandable answers.',
+		common_cta: 'Highlight an invitation and link to the next step.',
+		common_form: 'Use Fluent Forms for sign-ups, enquiries or feedback.',
+		home_hero: 'Open with a headline, background image and button.',
+		home_highlights: 'Show client logos and optional key figures.',
+		home_process: 'Introduce up to four interactive steps.',
+		home_services: 'Display published services as linked cards.',
+		home_reviews: 'Show client quotes, portraits and company logos.',
+		home_articles: 'Display published articles in a carousel.',
+		home_problems: 'Describe common team challenges.',
+		home_outcomes: 'Show what teams can achieve in 90 days.',
+		home_score: 'Pair workshop photos with a score and case studies.',
+		home_giving: 'Share a community story, photo and links.',
+		home_faq: 'Answer common questions about your work.',
+		home_end: 'Close the page with an invitation and button.',
+		about_hero: 'Introduce the organisation with a cover photo.',
+		founders: 'Tell the founders’ story with a byline.',
+		values: 'Explain your values in a series of cards.',
+		advantages: 'Combine supporting figures, benefits and an image.',
+		quote: 'Feature a quotation and an invitation to talk.',
+		certifications: 'Display partner and accreditation logos.',
+		contact_hero: 'Introduce the contact page.',
+		contact_form: 'Show an enquiry form with contact details.',
+		blog_hero: 'Introduce the article collection.',
+		articles: 'List articles by category with featured posts.',
+		banner: 'Introduce case studies with a rating badge.',
+		directory: 'Choose featured cases and control pagination.',
+		closing: 'Invite readers to take the next step.',
+		event_hero: 'Introduce the event with a badge and cover image.',
+		event_details: 'Show the event date, time and location.',
+		event_video: 'Feature a video with a poster and introduction.',
+		event_gallery: 'Pair workshop photos with a satisfaction score.',
+		event_reviews: 'Show selected client testimonial cards.',
+		event_benefits: 'Explain event benefits with alternating photos.',
+		event_faq: 'Answer common questions about attending.',
+		event_closing: 'Invite readers to enquire about the event.',
+		resources_hero: 'Introduce the resource collection.',
+		resource_intro: 'Add a heading and short introduction.',
+		resource_feature: 'Spotlight one downloadable resource.',
+		resource_directory: 'Browse downloads by category.',
+		editorial: 'Add a heading and formatted text.',
+		gallery: 'Arrange workshop photos in a gallery.',
+		faq: 'Add expandable questions about this service.',
+		resources: 'Link to related downloadable resources.',
+		why_choose: 'Present a checklist with a supporting photo.',
+		colour_model: 'Describe the four energies beside the built-in 3D wheel.',
+		profile: 'Present a personal profile and sample download.',
+		audience_workshop: 'Describe the audience and benefits with photos.',
+		training_options: 'Compare individual and team programmes.',
+		comparison: 'Compare three models and edit the four colour profiles and communication tips.',
+		evidence: 'Share research and supporting documentation.',
+		results: 'Highlight performance and satisfaction scores.',
+		team_practices: 'Introduce team habits with a workshop image.',
+		team_modules: 'List the available team masterclasses.',
+		programme_steps: 'Map programme milestones on a timeline.',
+		trusted: 'Feature a client story with supporting media.',
+		how_we_work: 'Explain the approach with a checklist and photo.',
+		intro_columns: 'Present two blocks of text side by side.',
+		leadership_training: 'Pair development topics with training photos.',
+		audience_cards: 'Show who the programme is designed for.',
+		leadership_modules: 'List leadership masterclasses.',
+		programme_overview: 'Outline the programme and its audience.',
+		journey: 'Explain the four phases of the coaching journey.',
+		coaching_method: 'Present coaching benefits and methods.',
+		coaching_overview: 'Describe coaching and self-awareness.',
+		coaching_benefits: 'Illustrate coaching outcomes with photos.',
+		breakthrough: 'Outline the steps in a breakthrough session.',
+		online_support: 'Describe online resources and materials.',
+		intro_video: 'Introduce the training with a video.',
+		research_stats: 'Highlight a result with figures and a source.',
+		report: 'Show a report cover and download button.',
+		culture_videos: 'Explain cultural differences through two videos.',
+		mistakes: 'Reveal common mistakes in expandable rows.',
+		audience_video: 'Present audience groups alongside a video.',
+		course_topics: 'Describe course topics and delivery options.',
+		consultation: 'Invite readers to a consultation.',
+	};
 	const serviceGroups = {
 		'More service sections': ['resources', 'why_choose'],
 		'Insights Discovery': ['colour_model', 'profile', 'audience_workshop', 'training_options', 'comparison', 'evidence'],
@@ -20,11 +101,16 @@
 		return node;
 	}
 
-	function imageFor(key) {
+	function imageFor(key, enlarged = false) {
 		const img = make('img', 'vp-example-image');
-		img.src = examples.base + encodeURIComponent(key) + '.webp';
 		img.alt = '';
-		img.loading = 'lazy';
+		if (!enlarged) {
+			img.loading = 'lazy';
+			img.addEventListener('load', () => {
+				img.classList.toggle('is-tall', img.naturalHeight > img.naturalWidth);
+			});
+		}
+		img.src = examples.images[key];
 		return img;
 	}
 
@@ -37,7 +123,9 @@
 		close.type = 'button';
 		const bar = make('div', 'vp-example-dialog-bar');
 		bar.append(heading, close);
-		dialog.append(bar, make('p', '', 'Layout example · Reference image from the theme design.'), imageFor(key));
+		const preview = !document.querySelector('#acf-group_vp_case, #acf-group_vp_resource') && previewButton();
+		if (preview) close.before(preview);
+		dialog.append(bar, make('p', '', preview ? 'Layout example. Use Preview page to see your changes.' : 'Layout example. The content shown here is a sample.'), imageFor(key, true));
 		document.body.append(dialog);
 		dialog.addEventListener('click', e => { if (e.target === dialog || e.target === close) dialog.close(); });
 		dialog.addEventListener('close', () => { dialog.remove(); trigger.focus(); }, {once: true});
@@ -60,41 +148,92 @@
 
 	function previewButton() {
 		const native = document.getElementById('post-preview');
-		if (!native) return null;
+		if (!native && !acf.isGutenberg()) return null;
 		const button = make('button', 'button vp-preview-page', 'Preview page');
 		button.type = 'button';
 		button.title = 'Open the WordPress page preview in a new tab';
-		button.addEventListener('click', () => native.click());
+		button.addEventListener('click', async () => {
+			if (native) return native.click();
+			const tab = window.open('about:blank', '_blank');
+			if (!tab) return;
+			tab.opener = null;
+			button.disabled = true;
+			try {
+				const editor = wp.data.dispatch('core/editor');
+				const link = await editor.__unstableSaveForPreview({forceIsAutosaveable: true});
+				if (!link || wp.data.select('core/editor').didPostSaveRequestFail()) throw new Error();
+				tab.location.replace(link);
+			} catch {
+				tab.close();
+				wp.data.dispatch('core/notices').createErrorNotice('The preview could not open. Save your changes and try again.');
+			} finally {
+				button.disabled = false;
+			}
+		});
 		return button;
 	}
 
-	function decoratePicker(control, group) {
-		const template = control.querySelector(':scope > .tmpl-popup');
-		if (!template) return;
+	// ACF applies layout limits to its own menu before we present the choices.
+	function openPicker(field, trigger) {
+		const group = field.dataset.name;
+		const model = acf.getField(jQuery(field));
+		if (!model.validateAdd()) return;
 		const parser = document.createElement('template');
-		parser.innerHTML = template.textContent;
-		const list = parser.content.querySelector('ul');
-		if (!list) return;
-		list.classList.add('vp-layout-picker');
-		const links = new Map(Array.from(list.querySelectorAll('a[data-layout]'), link => [link.dataset.layout, link]));
-		for (const [name, link] of links) {
-			if (available.has(name)) link.prepend(imageFor(name));
-		}
+		parser.innerHTML = model.getPopupHTML();
+		const links = new Map(Array.from(parser.content.querySelectorAll('a[data-layout]'), link => [link.dataset.layout, link]));
+		const dialog = make('dialog', 'vp-layout-picker');
+		const bar = make('div', 'vp-example-dialog-bar');
+		const heading = make('h2', '', 'Add section');
+		heading.id = 'vp-picker-title';
+		dialog.setAttribute('aria-labelledby', heading.id);
+		const close = make('button', 'button', 'Cancel');
+		close.type = 'button';
+		bar.append(heading, close);
+		dialog.append(bar);
+		let nextFocus = trigger;
 		function addGroup(title, names) {
 			const options = names.map(name => links.get(name)).filter(Boolean);
 			if (!options.length) return;
-			list.append(make('li', 'vp-layout-category', title));
+			const grid = make('div', 'vp-layout-choices');
+			dialog.append(make('h3', '', title), grid);
 			for (const option of options) {
-				list.append(option.closest('li'));
-				links.delete(option.dataset.layout);
+				const key = option.dataset.layout;
+				const button = make('button', 'vp-layout-choice');
+				button.type = 'button';
+				button.dataset.layout = key;
+				button.disabled = option.classList.contains('disabled');
+				if (available.has(key)) button.append(imageFor(key));
+				const text = make('span');
+				text.append(make('strong', '', option.title), make('span', '', button.disabled ? 'Layout limit reached' : descriptions[key]));
+				button.append(text);
+				grid.append(button);
+				links.delete(key);
 			}
 		}
-		addGroup('Reusable sections', Object.values(examples.palettes[group]));
+		const palette = examples.palettes[group];
+		addGroup('Standard layouts', [palette.text, palette.media, palette.gallery, palette.faq, palette.cta, palette.form]);
 		if (group === 'service_sections') {
 			for (const [title, names] of Object.entries(serviceGroups)) addGroup(title, names);
 		}
 		addGroup('Page designs', Array.from(links.keys()));
-		template.textContent = list.outerHTML;
+		dialog.addEventListener('click', event => {
+			if (event.target === close || event.target === dialog) return dialog.close();
+			const choice = event.target.closest('.vp-layout-choice');
+			if (!choice || choice.disabled) return;
+			const before = trigger.dataset.context === 'top-actions' ? model.$layouts().first() : jQuery(trigger).closest('.layout');
+			const row = model.add({layout: choice.dataset.layout, before: before.length ? before : false});
+			if (!row) return;
+			nextFocus = row[0].querySelector('a[data-name="collapse-layout"]');
+			dialog.close();
+			row[0].scrollIntoView({block: 'nearest'});
+		});
+		dialog.addEventListener('close', () => {
+			dialog.remove();
+			nextFocus?.focus({preventScroll: true});
+		}, {once: true});
+		document.body.append(dialog);
+		dialog.showModal();
+		close.focus();
 	}
 
 	function summary(row, fields = row.querySelector(':scope > .acf-fields')) {
@@ -106,24 +245,55 @@
 			return (value || '').replace(/<[^>]*>|\s+/g, ' ').replace(/\s+/g, ' ').trim();
 		}
 		const heading = textValue('heading');
+		if (row.dataset.layout === 'common_form') {
+			return [heading, textValue('section_form') || 'Choose a form'].filter(Boolean).join(' · ');
+		}
 		const accent = textValue('accent');
 		if (heading && accent) return row.dataset.layout === 'event_benefits' ? accent + ' ' + heading : heading + ' ' + accent;
 		if (row.dataset.layout === 'home_hero') return ['hero_first', 'hero_second', 'hero_accent'].map(textValue).filter(Boolean).join(' ');
-		const homeTitle = fields.querySelector(':scope > [data-name$="_title"], :scope > [data-name="client_heading"], :scope > [data-name="review_heading"]');
-		if (homeTitle && row.dataset.layout?.startsWith('home_')) return textValue(homeTitle.dataset.name);
+		const homeTitle = fields.querySelector(':scope > [data-name$="_title"], :scope > [data-name="client_heading"]');
+		if (homeTitle && row.dataset.layout?.startsWith('home_') && textValue(homeTitle.dataset.name)) return textValue(homeTitle.dataset.name);
 		for (const name of ['heading', 'editorial_heading', 'resource', 'quote', 'venue', 'title', 'eyebrow', 'context', 'lead']) {
 			const text = textValue(name);
 			if (text) return text;
 		}
+		const photos = fields.querySelectorAll('.acf-gallery-attachment');
+		if (photos.length) return photos.length + (photos.length === 1 ? ' photo' : ' photos');
+		for (const input of fields.querySelectorAll('input[type="text"]:enabled, textarea:enabled')) {
+			if (input.closest('.acf-clone, .acf-relationship')) continue;
+			const value = input.value.replace(/<[^>]*>|\s+/g, ' ').trim();
+			if (value) return value;
+		}
 		return '';
+	}
+
+	// Follow the selected presentation, including when ACF duplicates or moves a row.
+	function exampleForRow(row) {
+		const key = row.dataset.layout;
+		const selected = name => row.querySelector(':scope > .acf-fields > [data-name="' + name + '"] input:checked')?.value;
+		const hasItems = name => row.querySelector(':scope > .acf-fields > [data-name="' + name + '"] .acf-row:not(.acf-clone)');
+		if (key === 'home_score' && !selected('show_cases')) return 'home_score_gallery';
+		if (key === 'home_highlights' && !hasItems('metrics') && row.querySelector('[data-name="clients"] .acf-gallery-attachment')) return 'home_highlights_clients';
+		if (key === 'event_video') {
+			if (selected('style') === 'navy') return 'event_video_navy';
+			if (!hasItems('points')) return 'event_video_plain';
+		}
+		if (key === 'resource_feature' && selected('image_side') === 'right') return 'resource_feature_right';
+		if (key === 'common_media' && selected('image_side') === 'left') return 'common_media_left';
+		return key;
 	}
 
 	function updateRow(row) {
 		const header = row.querySelector(':scope > .acf-fc-layout-actions-wrap');
 		const handle = header?.querySelector('.acf-fc-layout-handle');
 		if (!handle) return;
-		const key = row.dataset.layout;
-		if (available.has(key) && !header.querySelector('.vp-example-button')) header.prepend(exampleButton(key, row.dataset.label || key));
+		const key = exampleForRow(row);
+		const current = header.querySelector('.vp-example-button');
+		if (available.has(key) && current?.dataset.example !== key) {
+			const button = exampleButton(key, row.dataset.label || key);
+			if (current) current.replaceWith(button);
+			else header.prepend(button);
+		}
 		let heading = handle.querySelector('.vp-layout-summary');
 		if (!heading) {
 			heading = make('span', 'vp-layout-summary');
@@ -149,8 +319,42 @@
 				visibility.title = shown ? 'Hide this section on the page' : 'Show this section on the page';
 			}
 		}
+		const controls = header.querySelector('.acf-fc-layout-controls');
+		if (!controls.querySelector('.vp-move')) {
+			for (const [direction, icon] of [['up', 'arrow-up-alt2'], ['down', 'arrow-down-alt2']]) {
+				const move = make('button', 'vp-move dashicons dashicons-' + icon);
+				move.type = 'button';
+				move.dataset.move = direction;
+				move.title = 'Move ' + direction;
+				move.setAttribute('aria-label', 'Move ' + row.dataset.label + ' ' + direction);
+				controls.insertBefore(move, controls.querySelector('[data-name="add-layout"]'));
+			}
+			for (const [name, action] of Object.entries({'add-layout': 'Insert before', 'duplicate-layout': 'Duplicate', 'remove-layout': 'Delete', 'more-layout-actions': 'More actions for', 'collapse-layout': 'Toggle'})) {
+				controls.querySelector('[data-name="' + name + '"]')?.setAttribute('aria-label', action + ' ' + row.dataset.label);
+			}
+		}
 		const toggle = header.querySelector('a[data-name="collapse-layout"]');
 		toggle?.setAttribute('aria-expanded', String(!row.classList.contains('-collapsed')));
+	}
+
+	// The block editor covers the title when its Meta Boxes panel opens.
+	// Keep this input bound to the WordPress page title, with no extra post meta.
+	function addPageTitle(field) {
+		const label = make('label', 'vp-page-title', 'Page title');
+		const input = make('input', 'widefat');
+		input.type = 'text';
+		label.append(input);
+		field.prepend(label);
+		const sync = () => {
+			const title = wp.data.select('core/editor').getEditedPostAttribute('title') || '';
+			if (input.value !== title) input.value = title;
+		};
+		input.addEventListener('input', () => wp.data.dispatch('core/editor').editPost({title: input.value}));
+		sync();
+		const unsubscribe = wp.data.subscribe(() => {
+			if (!input.isConnected) unsubscribe();
+			else sync();
+		}, 'core/editor');
 	}
 
 	function prepareBuilder(field) {
@@ -159,7 +363,10 @@
 		const values = control?.querySelector(':scope > .values');
 		if (!values || !builders.has(group) || control.classList.contains('vp-section-builder')) return;
 		control.classList.add('vp-section-builder');
-		decoratePicker(control, group);
+		if (group === 'builder_sections' && acf.isGutenberg()) addPageTitle(field);
+		const model = acf.getField(jQuery(field));
+		const empty = control.querySelector(':scope > .no-value-message');
+		if (empty && group === 'builder_sections') empty.textContent = 'Select Add section to start building your page.';
 		const rows = Array.from(values.children).filter(row => row.matches('.layout'));
 		// Start with a page outline on first visit. Afterwards use ACF's own saved open/closed state.
 		try {
@@ -172,21 +379,81 @@
 		} catch { /* ACF retains its normal state when browser storage is unavailable. */ }
 		const stateChanges = new MutationObserver(records => {
 			new Set(records.map(record => record.target)).forEach(updateRow);
+			if (records.some(record => record.attributeName === 'data-enabled')) updateFormLinks();
 		});
+		function updateFormLinks() {
+			let number = 0;
+			for (const row of values.querySelectorAll(':scope > .layout[data-layout="common_form"]')) {
+				const input = row.querySelector('[data-name="section_form"] > .acf-input');
+				const select = input?.querySelector('select');
+				if (!select) continue;
+				let hint = input.querySelector('.vp-form-anchor');
+				if (!hint) {
+					hint = make('p', 'description vp-form-anchor');
+					hint.append('Link a button to this section using ', make('code'), '.');
+					input.append(hint);
+				}
+				hint.hidden = row.dataset.enabled === '0' || !select.value || select.value === input.parentElement.dataset.unavailable;
+				if (!hint.hidden) hint.querySelector('code').textContent = ++number === 1 ? '#form' : '#form-' + number;
+			}
+		}
 		function attach(row) {
 			updateRow(row);
 			stateChanges.observe(row, {attributes: true, attributeFilter: ['class', 'data-enabled']});
 		}
 		rows.forEach(attach);
+		function updateMoveButtons() {
+			updateFormLinks();
+			const all = Array.from(values.children).filter(el => el.matches('.layout') && el.querySelector('.vp-move'));
+			all.forEach((row, index) => {
+				row.querySelector('[data-move="up"]').disabled = index === 0;
+				row.querySelector('[data-move="down"]').disabled = index === all.length - 1;
+			});
+		}
+		updateMoveButtons();
 		const toolbar = make('div', 'vp-editor-toolbar');
 		const preview = previewButton();
-		toolbar.append(make('span', '', 'Open a section and edit its text directly.'));
+		toolbar.append(make('span', '', 'Click Add section to choose a layout. Drag to reorder, click a thumbnail to preview, or click Shown to hide.'));
 		if (preview) toolbar.append(preview);
 		control.prepend(toolbar);
+		const announcement = make('span', 'screen-reader-text');
+		announcement.setAttribute('role', 'status');
+		control.append(announcement);
+		control.addEventListener('click', event => {
+			// ACF normally skips confirmation on Shift-click.
+			const remove = event.target.closest('[data-name="remove-layout"]');
+			if (remove && event.shiftKey && remove.closest('.acf-flexible-content') === control) {
+				event.preventDefault();
+				event.stopPropagation();
+				remove.click();
+				return;
+			}
+			const add = event.target.closest('[data-name="add-layout"]');
+			if (!add || add.closest('.acf-flexible-content') !== control) return;
+			event.preventDefault();
+			event.stopPropagation();
+			openPicker(field, add);
+		}, true);
 		control.addEventListener('click', e => {
-			const button = e.target.closest('.vp-layout-visibility');
+			const button = e.target.closest('.vp-layout-visibility, .vp-move');
 			const row = button?.closest('.layout');
-			if (row?.parentElement === values) acf.getField(jQuery(field)).onClickToggleLayout(e, jQuery(row));
+			if (row?.parentElement !== values) return;
+			if (!button.dataset.move) return model.onClickToggleLayout(e, jQuery(row));
+			const up = button.dataset.move === 'up';
+			const sibling = up ? row.previousElementSibling : row.nextElementSibling;
+			if (!sibling) return;
+			// Match ACF's drag lifecycle so rich text editors survive the move.
+			acf.doAction('unmount', jQuery(row));
+			if (up) sibling.before(row);
+			else sibling.after(row);
+			acf.doAction('remount', jQuery(row));
+			model.render();
+			model.$input().trigger('change');
+			const position = Array.from(values.children).indexOf(row) + 1;
+			announcement.textContent = row.dataset.label + ' moved to position ' + position + ' of ' + values.children.length + '.';
+			updateMoveButtons();
+			if (button.disabled) row.querySelector('.vp-move:enabled')?.focus();
+			else button.focus();
 		});
 		const changed = target => {
 			const row = target.closest('.layout');
@@ -194,21 +461,26 @@
 		};
 		field.addEventListener('input', e => changed(e.target));
 		// Select2, including the Resource selector, uses jQuery change events.
-		jQuery(field).on('change.vpSection', e => changed(e.target));
+		jQuery(field).on('change.vpSection', e => {
+			changed(e.target);
+			if (e.target.closest('[data-name="section_form"]')) updateFormLinks();
+		});
 		new MutationObserver(records => {
 			for (const rec of records) {
 				for (const el of rec.addedNodes) if (el.nodeType === 1 && el.matches('.layout')) attach(el);
 			}
+			updateMoveButtons();
 		}).observe(values, {childList: true});
 	}
 
 	const settingsExamples = {
-		options_brand: ['site_header', 'Header across the site'],
+		options_navigation_tab: ['site_header', 'Main navigation'],
+		options_brand: ['site_header_hero', 'Header over the homepage banner'],
 		options_social_tab: ['site_social', 'Social icons in the header and footer'],
-		options_contact: ['site_footer', 'Contact details shared across the site'],
+		options_contact: ['site_contact', 'Contact details shared across the site'],
 		options_footer_tab: ['site_footer', 'Footer across the site'],
 		options_resources_tab: ['resources', 'Resource links on service pages'],
-		options_case_chart_tab: ['case_findings', 'Colour wheel on case studies']
+		options_case_chart_tab: ['site_case_chart', 'Colour wheel on case studies']
 	};
 	function tabExample(tab) {
 		const key = tab.dataset.key?.replace(/^field_vp_/, '') || '';
@@ -236,7 +508,7 @@
 		if (!panels.length) return;
 		box.classList.add('vp-case-outline');
 		const toolbar = make('div', 'vp-editor-toolbar');
-		toolbar.append(make('span', '', 'Open a section to edit its content.'));
+		toolbar.append(make('span', '', 'Open a section to edit its content. The template sets the order. Click Shown or Hidden to change visibility.'));
 		const preview = previewButton();
 		if (preview) toolbar.append(preview);
 		panels[0].before(toolbar);
@@ -338,22 +610,46 @@
 		const trigger = e.target.closest('.vp-example-button');
 		if (trigger && available.has(trigger.dataset.example)) openExample(trigger.dataset.example, trigger.dataset.exampleTitle, trigger);
 	});
+	// Exclude deleted values even if Save is pressed during ACF's exit animation.
+	acf.addAction('remove', $el => {
+		if ($el.is('.vp-section-builder > .values > .layout')) $el.find(':input').prop('disabled', true);
+	});
 	acf.addAction('append', $el => { if ($el?.[0]) enhance($el[0]); });
+	acf.addAction('check_screen_complete', () => {
+		if (!acf.isGutenberg() || !document.querySelector('#acf-group_vp_page_builder:not(.acf-hidden)')) return;
+		document.querySelector('.edit-post-meta-boxes-main__presenter button[aria-expanded=false]')?.click();
+	});
 	acf.addAction('ready', function () {
 		enhance(document);
+		const quote = document.querySelector('#acf-group_vp_case .acf-field[data-name="quote"]');
+		if (quote && available.has('testimonial_card')) quote.before(guide('testimonial_card', 'Testimonial card', false));
+		for (const select of document.querySelectorAll('.vp-menu-location select')) {
+			const edit = select.nextElementSibling;
+			const syncMenu = () => {
+				const url = new URL(edit.href);
+				url.searchParams.set('menu', select.value);
+				edit.href = url.href;
+				edit.hidden = select.value === '0';
+			};
+			select.addEventListener('change', syncMenu);
+			syncMenu();
+		}
 		const resource = document.querySelector('#acf-group_vp_resource .acf-field[data-name="resource_file"]');
 		const featured = document.querySelector('#acf-group_vp_resource [data-name="feature_only"] input[type="checkbox"]');
+		const inline = document.querySelector('#acf-group_vp_resource [data-name="resource_inline_form"] input[type="checkbox"]');
 		if (resource && featured) {
 			let panel;
 			function update() {
 				panel?.remove();
-				const key = featured.checked ? 'resource_feature' : 'resource_directory';
+				const banner = inline?.checked ? 'resource_feature' : 'resource_feature_right';
+				const key = featured.checked ? banner : 'resource_card';
 				if (available.has(key)) {
 					panel = guide(key, featured.checked ? 'Featured resource placement' : 'Card in the Free Resources directory', false);
+					if (!featured.checked) panel.querySelector('div span').textContent = 'Cards crop the cover to a square. Keep titles inside the centre square.';
 					resource.before(panel);
 				}
 			}
-			jQuery(featured).on('change.vpSection', update);
+			jQuery(featured).add(inline).on('change.vpSection', update);
 			update();
 		}
 	});

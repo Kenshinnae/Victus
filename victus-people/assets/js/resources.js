@@ -44,6 +44,11 @@
 	const form = dialog.querySelector('form');
 	const resource = form?.elements.namedItem('resource_id');
 	if (!resource) return;
+	const email = form.elements.namedItem('resource_email');
+	if (email) {
+		email.autocomplete = 'email';
+		if (email.placeholder === 'Your Email....') email.placeholder = 'you@example.com';
+	}
 	const submit = form.querySelector('button.ff-btn-submit');
 	const defaultLabel = submit?.textContent.trim();
 	let opener;
@@ -52,6 +57,12 @@
 		if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 		event.preventDefault();
 		opener = link;
+		if (resource.value !== link.dataset.resourceId) {
+			const field = email?.closest('.ff-el-group');
+			field?.querySelectorAll('.error.text-danger').forEach(error => error.remove());
+			field?.classList.remove('ff-el-is-error');
+			email?.removeAttribute('aria-invalid');
+		}
 		resource.value = link.dataset.resourceId;
 		if (submit && !submit.querySelector('img')) {
 			const label = link.dataset.requestButton || defaultLabel;
@@ -60,7 +71,9 @@
 		}
 		dialog.querySelector('h2').textContent = link.dataset.requestTitle;
 		dialog.showModal();
-		form.elements.namedItem('resource_email')?.focus();
+		dialog.scrollTop = 0;
+		// Keep the on-screen keyboard closed until a touch user taps the field.
+		if (!event.detail || matchMedia('(pointer: fine)').matches) email?.focus({preventScroll: true});
 	});
 	dialog.querySelector('.resource-dialog-close').addEventListener('click', () => dialog.close());
 	dialog.addEventListener('click', event => {

@@ -121,10 +121,12 @@ add_filter( 'wpseo_sitemap_urlimages', static function ( $images, $id ) {
 		$photos[] = vp_field( 'article_cover', $id );
 	} elseif ( 'page' === $type ) {
 		$templates = array( 'page-about.php' => 'about', 'page-i2i-live-event.php' => 'event', 'page-free-resources.php' => 'resources', 'page-case-studies.php' => 'directory', 'page-contact-us.php' => 'contact', 'page-blog.php' => 'blog' );
+		$templates['template-victus-builder.php'] = 'builder';
 		$group = $templates[ get_page_template_slug( $id ) ] ?? 'extra';
 		$rows = (int) get_option( 'page_on_front' ) === (int) $id ? vp_home_sections( $id ) : ( vp_field( $group . '_sections', $id ) ?: array() );
 	}
 	$fields = array(
+		'home_hero' => array( 'hero_image' ), 'home_highlights' => array( 'clients' ),
 		'home_score' => array( 'activities' ), 'home_giving' => array( 'giving_image' ),
 		'about_hero' => array( 'image' ), 'event_gallery' => array( 'photos' ), 'event_video' => array( 'poster' ),
 		'common_gallery' => array( 'photos' ), 'common_media' => array( 'image' ),

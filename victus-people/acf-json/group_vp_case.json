@@ -1,51 +1,52 @@
 {
   "key": "group_vp_case",
-  "title": "Testimonial details",
+  "title": "Testimonial card",
   "fields": [
     {
       "key": "field_vp_case_quote",
-      "label": "Testimonial",
+      "label": "Client quotation",
       "name": "quote",
       "type": "textarea",
       "rows": 6,
       "new_lines": "",
-      "instructions": "Enter the approved quotation in full.",
+      "instructions": "Enter the full quotation. Visitors can scroll longer quotes inside the card.",
       "required": 1
     },
     {
       "key": "field_vp_case_person",
-      "label": "Display name (optional)",
+      "label": "Name on card (if different)",
       "name": "person",
       "type": "text",
-      "instructions": "Defaults to the testimonial title."
+      "instructions": "Leave empty to use the client name entered above.",
+      "wrapper": {"width": "50"}
     },
     {
       "key": "field_vp_case_position",
-      "label": "Role",
+      "label": "Job title",
       "name": "position",
-      "type": "text"
+      "type": "text",
+      "wrapper": {"width": "50"}
+    },
+    {
+      "key": "field_vp_testimonial_portrait",
+      "label": "Client portrait",
+      "name": "_thumbnail_id",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "thumbnail",
+      "instructions": "Choose a photo for the round portrait beside the client’s name.",
+      "wrapper": {"width": "50"}
     },
     {
       "key": "field_vp_case_logo",
-      "label": "Client logo",
+      "label": "Company logo",
       "name": "logo",
       "type": "image",
       "return_format": "id",
       "preview_size": "medium",
-      "library": "all"
-    },
-    {
-      "key": "field_vp_case_case_cta_label",
-      "label": "Full story button label (event page)",
-      "name": "case_cta_label",
-      "type": "text"
-    },
-    {
-      "key": "field_vp_case_case_cta_url",
-      "label": "Button URL",
-      "name": "case_cta_url",
-      "type": "text",
-      "instructions": "Optional destination for the full story button on the event page."
+      "library": "all",
+      "instructions": "Shown to the right of the client’s name and job title.",
+      "wrapper": {"width": "50"}
     }
   ],
   "location": [
@@ -61,5 +62,6 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796420001
+  "hide_on_screen": ["featured_image", "permalink", "slug"],
+  "modified": 1796614000
 }

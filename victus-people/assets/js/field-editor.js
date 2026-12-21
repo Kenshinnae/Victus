@@ -10,8 +10,9 @@
 		home_problems: { problem_eyebrow: 'Section opening', problems: 'Challenges' },
 		home_process: { process_title: 'Section heading', steps: 'Steps' },
 		home_faq: { faq_eyebrow: 'Section heading', faqs: 'Questions and answers' },
-		home_score: { score_eyebrow: 'Section heading', score_value: 'Satisfaction score', activities: 'Workshop gallery', gallery_video_url: 'Video', show_cases: 'Case study cards' },
+		home_score: { score_eyebrow: 'Section heading', score_value: 'Satisfaction score', activities: 'Workshop photos', show_cases: 'Case study cards' },
 		home_reviews: { selected_testimonials: 'Testimonials to show' },
+		home_services: { service_eyebrow: 'Section heading', selected_services: 'Services to show' },
 		home_articles: { articles_eyebrow: 'Section heading', articles: 'Featured articles', articles_cta_label: 'Button' },
 		home_giving: { giving_eyebrow: 'Story', giving_image: 'Photo', giving_cta_label: 'First button', foundation_cta_label: 'Foundation button' },
 		home_end: { closing_eyebrow: 'Invitation', closing_cta_label: 'Button' },
@@ -36,7 +37,7 @@
 		event_details: { event_date: 'Date and time', venue: 'Venue' },
 		event_video: { style: 'Text and appearance', poster: 'Video' },
 		event_gallery: { eyebrow: 'Section heading', photos: 'Workshop gallery', score: 'Satisfaction score' },
-		event_reviews: { heading: 'Section heading', stories: 'Stories' },
+		event_reviews: { eyebrow: 'Section heading', stories: 'Testimonials to show' },
 		event_benefits: { accent: 'Section heading', items: 'Benefits' },
 		event_faq: { eyebrow: 'Section heading', items: 'Questions and answers' },
 		event_closing: { eyebrow: 'Invitation', button: 'Button' },
@@ -49,10 +50,10 @@
 		breakthrough: { heading: 'Introduction', title_2: 'Session steps' },
 		trusted: { heading: 'Client story', photo: 'Client artwork', photo_2: 'Video' },
 		results: { heading: 'Heading and score', number: 'Performance', description_3: 'Sales', number_2: 'Communication and source' },
-		coaching_overview: { heading: 'Introduction', photo: 'Profile graphic', description_2: 'Benefits' },
+		coaching_overview: { heading: 'Introduction', description_2: 'Benefits' },
 		coaching_method: { heading: 'Coaching', label: 'Benefits', photo: 'Coaching photo', heading_2: 'Method', photo_2: 'Method photo' },
 		coaching_benefits: { heading: 'Introduction', photo: 'Profile image', subtitle: 'Reflection and benefits', heading_2: 'Self-awareness', photo_2: 'Coaching photo' },
-		colour_model: { heading: 'Section opening', photo: 'Wheel and energies', title: 'Model explanation' },
+		colour_model: { heading: 'Section opening', points: 'Four colour energies', title: 'Model explanation' },
 		mistakes: { heading: 'Section opening', questions: 'Leadership mistakes' },
 		culture_videos: { heading: 'Section heading', photo: 'First video', subtitle: 'Observations', copy: 'Explanation', photo_2: 'Second video' },
 		consultation: { photo: 'Photo', heading: 'Invitation', label: 'Button' },
@@ -63,7 +64,7 @@
 		leadership_modules: { eyebrow: 'Section opening', modules: 'Masterclasses' },
 		team_modules: { eyebrow: 'Section opening', modules: 'Masterclasses' },
 		leadership_training: { heading: 'Training introduction', photo: 'Training photo', photo_2: 'Practice photo', heading_2: 'Development' },
-		comparison: { eyebrow: 'Introduction', label: 'Model comparison', photo: 'Comparison graphic', heading_2: 'Colour energies', title_2: 'Key takeaways', photo_3: 'Working styles graphic', photo_4: 'Communication graphic' },
+		comparison: { eyebrow: 'Introduction', discovery: 'Compare three models', description_3: 'Model takeaways', heading_2: 'Four colour energies and communication tips', thinking: 'Communication diagram labels' },
 		audience_cards: { heading: 'Section heading', items: 'Audience cards' },
 		online_support: { heading: 'Introduction and materials', photo: 'Course photo' },
 		profile: { heading: 'Introduction', label: 'Profile components', label_2: 'Sample profile button', photo: 'Workshop photo', label_3: 'Example' },
@@ -81,6 +82,14 @@
 	const disclose = new WeakMap();
 	let sequence = 0;
 
+	// ACF saves flexible and repeater rows by index. Keep optional values with
+	// their own row even while a condition hides them, including after a move.
+	acf.addAction('disable_field', (field, context) => {
+		if (context !== 'conditional_logic' || !/^field_vps?_/.test(field.get('key')) || field.get('required')) return;
+		if (!field.$el.closest('.layout[data-layout], .acf-row').length || field.$el.closest('.acf-clone, [data-id="acfcloneindex"]').length) return;
+		field.enable(field.getConditions().cid, context);
+	});
+
 	function textStyle(field) {
 		const name = field.dataset.name || '';
 		if (!['textarea', 'text'].includes(field.dataset.type)) return '';
@@ -88,7 +97,7 @@
 		if (name === 'accent' || name.endsWith('_accent')) return 'accent';
 		if (/^(hero_first|hero_second|worked|growing)$/.test(name) || /(^|_)(heading|title)(?:_\d+)?$/.test(name)) return 'heading';
 		if (name === 'question') return 'question';
-		if (/^(body|intro|quote|answer|description)$/.test(name) || /_(intro|copy)$/.test(name)) return 'body';
+		if (/^(body|intro|quote|answer|description|subheading)$/.test(name) || /_(intro|copy)$/.test(name)) return 'body';
 		return '';
 	}
 
@@ -122,9 +131,9 @@
 		button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') === 'false'));
 		for (const field of fields) disclose.set(field, () => setOpen(true));
 		setOpen(false);
-		// Flat ACF tabs hide their fields individually. Keep the disclosure on its own tab.
-		if (fields[0].dataset.vpTabField) {
-			const update = () => { button.hidden = fields.every(f => f.classList.contains('acf-hidden')); };
+		// Both tabs and conditional logic can hide all the fields in a group.
+		if (fields.some(f => f.dataset.vpTabField || f.hasAttribute('data-conditions'))) {
+			const update = () => { button.hidden = fields.every(f => f.hidden || f.classList.contains('acf-hidden')); };
 			const observer = new MutationObserver(update);
 			fields.forEach(f => observer.observe(f, {attributes: true, attributeFilter: ['class']}));
 			update();
@@ -158,7 +167,7 @@
 		}
 	}
 
-	function directFields(list) { return Array.from(list.children).filter(f => f.matches('.acf-field')); }
+	function directFields(list) { return Array.from(list.children).filter(f => f.matches('.acf-field:not([hidden])')); }
 
 	function initialize(scope) {
 		function visit(selector, action) {

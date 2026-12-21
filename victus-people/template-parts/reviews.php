@@ -12,11 +12,9 @@ $section_id = $args['section_id'] ?? 'testimonials';
 		<h2 id="<?php echo esc_attr( $section_id . '-title' ); ?>"><?php echo esc_html( $title ); ?></h2>
 	</header>
 	<div class="home-card-navigation testimonial-stage">
-		<div class="home-carousel-track testimonial-track" <?php if ( ! empty( $args['stories_anchor'] ) ) : ?>id="client-stories" <?php endif; ?>data-home-track tabindex="0" role="group" aria-label="<?php echo esc_attr( ( $args['review_heading'] ?? '' ) ?: 'Client testimonials' ); ?>">
+		<div class="home-carousel-track testimonial-track" <?php if ( ! empty( $args['stories_anchor'] ) ) : ?>id="client-stories" <?php endif; ?>data-home-track tabindex="0" role="group" aria-labelledby="<?php echo esc_attr( $section_id . '-title' ); ?>">
 			<?php foreach ( $ids as $id ) :
 				$author = vp_field( 'person', $id ) ?: get_the_title( $id );
-				$link_label = ! empty( $args['link_stories'] ) ? vp_field( 'case_cta_label', $id ) : '';
-				$story_url = $link_label ? vp_url( vp_field( 'case_cta_url', $id ) ?: get_permalink( get_post_meta( $id, '_vp_source_case', true ) ?: $id ) ) : '';
 				?>
 				<article class="testimonial-card">
 					<div class="testimonial-quote">
@@ -26,11 +24,7 @@ $section_id = $args['section_id'] ?? 'testimonials';
 					<footer class="testimonial-author">
 						<?php echo vp_photo( get_post_thumbnail_id( $id ), 'thumbnail', array( 'class' => 'testimonial-portrait', 'alt' => '', 'sizes' => '60px' ) ); ?>
 						<div class="testimonial-byline">
-							<strong><?php if ( $story_url ) : ?>
-								<a href="<?php echo $story_url; ?>" aria-label="<?php echo esc_attr( $author . ' — ' . $link_label ); ?>"><?php echo esc_html( $author ); ?></a>
-							<?php else : ?>
-								<?php echo esc_html( $author ); ?>
-							<?php endif; ?></strong>
+							<strong><?php echo esc_html( $author ); ?></strong>
 							<?php if ( $position = vp_field( 'position', $id ) ) : ?><p><?php echo esc_html( $position ); ?></p><?php endif; ?></div>
 						<?php echo vp_photo( vp_field( 'logo', $id ), 'medium', array( 'class' => 'testimonial-logo', 'sizes' => '85px' ) ); ?>
 					</footer>

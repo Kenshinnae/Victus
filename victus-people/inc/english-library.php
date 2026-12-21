@@ -187,8 +187,6 @@ final class VP_English_Library {
 					if ( get_post_meta( $id, 'resource_file', true ) || ( $current && $current !== ( $spec['original_url'] ?? '' ) ) ) { continue; }
 					update_field( 'field_vp_resource_file', (int) $this->fill( $value ), $id );
 					delete_post_meta( $id, 'resource_url' );
-				} elseif ( 0 === strpos( $field, 'gallery_video_' ) ) {
-					update_field( 'field_vp_home_' . $field, $this->fill( $value ), $id );
 				} else {
 					update_post_meta( $id, $field, $this->fill( $value ) );
 				}

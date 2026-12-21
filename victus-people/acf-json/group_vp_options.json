@@ -3,6 +3,20 @@
   "title": "Site-wide settings",
   "fields": [
     {
+      "key": "field_vp_options_navigation_tab",
+      "label": "Navigation & pages",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_vp_options_navigation",
+      "label": "Manage your website",
+      "name": "",
+      "type": "message",
+      "message": ""
+    },
+    {
       "key": "field_vp_options_brand",
       "label": "Header & Button",
       "name": "",
@@ -59,7 +73,16 @@
       "wrapper": {
         "width": "55",
         "class": ""
-      }
+      },
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_options_header_cta_label",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_options_social_tab",
@@ -490,5 +513,5 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796420000
+  "modified": 1797552000
 }

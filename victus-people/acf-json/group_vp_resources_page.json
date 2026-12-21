@@ -149,6 +149,16 @@
         "param": "page_template",
         "operator": "==",
         "value": "page-free-resources.php"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "posts_page"
       }
     ]
   ],
@@ -156,7 +166,7 @@
   "position": "normal",
   "style": "default",
   "menu_order": -10,
-  "modified": 1796515200,
+  "modified": 1797552000,
   "hide_on_screen": [
     "the_content"
   ]

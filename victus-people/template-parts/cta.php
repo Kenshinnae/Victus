@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 if ( empty( $args['label'] ) ) { return; }
-$url = vp_url( $args['url'] );
+$url = vp_url( $args['url'], ! empty( $args['local_anchor'] ) );
 $style = $args['style'];
 $target = ! empty( $args['new_tab'] ) ? ' target="_blank" rel="noopener noreferrer"' : '';
 $class = 'button button-' . esc_attr( $style );

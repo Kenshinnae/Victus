@@ -184,7 +184,8 @@
               "name": "destination",
               "label": "Button destination",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_f10d84a6f91f2","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_1c8bd86336c61",
@@ -233,7 +234,8 @@
               "name": "image_link",
               "label": "Video URL",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_6f24b66c6306d","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_1ec67edb7564d",
@@ -407,7 +409,8 @@
               "name": "image_link",
               "label": "Artwork link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_365605e2b1187","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_13ffe20d4146f",
@@ -423,7 +426,8 @@
               "name": "image_link_2",
               "label": "Video URL",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_13ffe20d4146f","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -566,18 +570,20 @@
             {
               "key": "field_vps_9ebe9f34c0ded",
               "name": "photo",
-              "label": "Profile graphic",
+              "label": "Custom illustration",
               "type": "image",
               "return_format": "id",
               "preview_size": "medium",
-              "instructions": "Insights Discovery colour wheel"
+              "instructions": "Remove this replacement to restore the automatic Insights Discovery wheel.",
+              "vp_wheel_reference": true
             },
             {
               "key": "field_vps_b2055f2ee56c6",
               "name": "image_link",
-              "label": "Graphic link",
+              "label": "Illustration link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Clear this destination to remove the link.",
+              "vp_wheel_reference": true
             },
             {
               "key": "field_vps_a7a966fe1d2b8",
@@ -701,7 +707,8 @@
               "name": "image_link",
               "label": "Coaching photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_9e478e942060c","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_9e8d55c676bf8",
@@ -756,7 +763,8 @@
               "name": "image_link_2",
               "label": "Method photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_6f643a3be0500","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -796,7 +804,8 @@
               "name": "image_link",
               "label": "Profile image link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_95b7401051633","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_c236d43c42de3",
@@ -910,7 +919,8 @@
               "name": "image_link_2",
               "label": "Coaching photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_74aa2bdb9ced3","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -939,23 +949,26 @@
             {
               "key": "field_vps_72ec7f929cd86",
               "name": "photo",
-              "label": "Colour wheel",
+              "label": "Custom illustration",
               "type": "image",
               "return_format": "id",
               "preview_size": "medium",
-              "instructions": "The four Insights Discovery colour energies"
+              "instructions": "Remove this replacement to restore the automatic Insights Discovery wheel.",
+              "vp_wheel_reference": true
             },
             {
               "key": "field_vps_33b754c6f066d",
               "name": "image_link",
-              "label": "Colour wheel link",
+              "label": "Illustration link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Clear this destination to remove the link.",
+              "vp_wheel_reference": true
             },
             {
               "key": "field_vps_43275df95ee39",
               "name": "points",
-              "label": "Colour energies",
+              "label": "Colour energy descriptions",
+              "instructions": "These descriptions appear below the illustration. The 3D wheel is built into the design.",
               "type": "repeater",
               "layout": "block",
               "button_label": "Add colour energy",
@@ -978,7 +991,7 @@
                 {
                   "key": "field_vps_e47f3c9ed58b1",
                   "name": "description",
-                  "label": "Item text",
+                  "label": "Description",
                   "type": "wysiwyg",
                   "tabs": "visual",
                   "toolbar": "basic",
@@ -1095,7 +1108,8 @@
               "name": "image_link",
               "label": "First video URL",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_e3db286c8de70","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_4f7218db24803",
@@ -1174,7 +1188,8 @@
               "name": "image_link_2",
               "label": "Second video URL",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_f1acd38b13913","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -1198,7 +1213,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_a5f4d2e598c24","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_efee2125eac66",
@@ -1231,7 +1247,8 @@
               "name": "destination",
               "label": "Button destination",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_02a82c2d665ce","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -1505,7 +1522,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_2fea5415c9d66","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -1547,7 +1565,8 @@
               "name": "image_link",
               "label": "Video URL",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_e271d80e9a99e","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -1726,7 +1745,8 @@
               "name": "image_link",
               "label": "Training photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_e53b277cddf17","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_0dbc065b41afd",
@@ -1742,7 +1762,8 @@
               "name": "image_link_2",
               "label": "Practice photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_0dbc065b41afd","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_8d66c74066f14",
@@ -1797,103 +1818,108 @@
             {
               "key": "field_vps_e12ba97a3a4b1",
               "name": "description",
-              "label": "Introduction",
+              "label": "Introduction (optional)",
               "type": "textarea",
               "rows": 2,
               "new_lines": ""
             },
             {
-              "key": "field_vps_6d7576a70d1c5",
-              "name": "label",
-              "label": "Takeaway heading",
-              "type": "textarea",
-              "rows": 2,
-              "new_lines": ""
+              "key": "field_vps_comparison_discovery",
+              "name": "discovery",
+              "label": "First model",
+              "type": "text",
+              "wrapper": {
+                "width": "33"
+              },
+              "default_value": "Insights Discovery®"
             },
             {
-              "key": "field_vps_e187cb84bb251",
-              "name": "title",
-              "label": "Featured model",
-              "type": "textarea",
-              "rows": 2,
-              "new_lines": ""
+              "key": "field_vps_comparison_disc",
+              "name": "disc",
+              "label": "Second model",
+              "type": "text",
+              "wrapper": {
+                "width": "33"
+              },
+              "default_value": "DISC"
             },
             {
-              "key": "field_vps_2459a5c8faf30",
-              "name": "description_2",
-              "label": "Featured model summary",
-              "type": "textarea",
-              "rows": 2,
-              "new_lines": ""
+              "key": "field_vps_comparison_strengths",
+              "name": "strengths",
+              "label": "Third model",
+              "type": "text",
+              "wrapper": {
+                "width": "33"
+              },
+              "default_value": "CliftonStrengths"
             },
             {
-              "key": "field_vps_d36d03b117463",
-              "name": "items",
-              "label": "Other models",
+              "key": "field_vps_comparison_models",
+              "name": "models",
+              "label": "Comparison topics",
               "type": "repeater",
               "layout": "block",
-              "button_label": "Add model",
-              "min": 0,
-              "max": 0,
+              "button_label": "Add topic",
+              "collapsed": "field_vps_comparison_models_topic",
               "sub_fields": [
                 {
-                  "key": "field_vps_548f4afc0d28f",
-                  "name": "title",
-                  "label": "Title",
-                  "type": "textarea",
-                  "rows": 2,
-                  "new_lines": ""
+                  "key": "field_vps_comparison_models_topic",
+                  "name": "topic",
+                  "label": "Question",
+                  "type": "text"
                 },
                 {
-                  "key": "field_vps_26de49757af32",
-                  "name": "description",
-                  "label": "Description",
+                  "key": "field_vps_comparison_models_discovery",
+                  "name": "discovery",
+                  "label": "First model",
                   "type": "textarea",
-                  "rows": 2,
-                  "new_lines": ""
+                  "rows": 4,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "33"
+                  }
+                },
+                {
+                  "key": "field_vps_comparison_models_disc",
+                  "name": "disc",
+                  "label": "Second model",
+                  "type": "textarea",
+                  "rows": 4,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "33"
+                  }
+                },
+                {
+                  "key": "field_vps_comparison_models_strengths",
+                  "name": "strengths",
+                  "label": "Third model",
+                  "type": "textarea",
+                  "rows": 4,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "33"
+                  }
                 }
-              ],
-              "collapsed": "field_vps_548f4afc0d28f"
-            },
-            {
-              "key": "field_vps_89c2aa39dbe43",
-              "name": "photo",
-              "label": "Comparison graphic",
-              "type": "image",
-              "return_format": "id",
-              "preview_size": "medium",
-              "instructions": "Comparison of Insights Discovery, DISC and MBTI"
-            },
-            {
-              "key": "field_vps_edbd44e033624",
-              "name": "image_link",
-              "label": "Comparison graphic link",
-              "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
-            },
-            {
-              "key": "field_vps_07297e4858d0f",
-              "name": "heading_2",
-              "label": "Colour energies heading",
-              "type": "textarea",
-              "rows": 2,
-              "new_lines": ""
+              ]
             },
             {
               "key": "field_vps_3401af78e7fa8",
               "name": "photo_2",
-              "label": "Colour wheel",
+              "label": "Custom illustration",
               "type": "image",
               "return_format": "id",
               "preview_size": "medium",
-              "instructions": "The Insights Discovery colour wheel"
+              "instructions": "Remove this replacement to restore the automatic Insights Discovery wheel.",
+              "vp_wheel_reference": true
             },
             {
               "key": "field_vps_d9863178bb147",
               "name": "image_link_2",
-              "label": "Colour wheel link",
+              "label": "Illustration link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Clear this destination to remove the link.",
+              "vp_wheel_reference": true
             },
             {
               "key": "field_vps_f59216018f844",
@@ -1933,36 +1959,192 @@
               "collapsed": "field_vps_10dade790eeff"
             },
             {
-              "key": "field_vps_5276e891ebcd6",
-              "name": "photo_3",
-              "label": "Working styles graphic",
-              "type": "image",
-              "return_format": "id",
-              "preview_size": "medium",
-              "instructions": "Working with Fiery Red, Sunshine Yellow, Earth Green and Cool Blue"
+              "key": "field_vps_07297e4858d0f",
+              "name": "heading_2",
+              "label": "Heading above the four colours",
+              "type": "textarea",
+              "rows": 2,
+              "new_lines": ""
             },
             {
-              "key": "field_vps_5af0080b2e55b",
-              "name": "image_link_3",
-              "label": "Working styles link",
+              "key": "field_vps_comparison_energies",
+              "name": "energies",
+              "label": "Colour energies",
+              "type": "repeater",
+              "layout": "block",
+              "button_label": "Add colour",
+              "collapsed": "field_vps_comparison_energies_name",
+              "sub_fields": [
+                {
+                  "key": "field_vps_comparison_energies_name",
+                  "name": "name",
+                  "label": "Energy name",
+                  "type": "text",
+                  "wrapper": {
+                    "width": "60"
+                  }
+                },
+                {
+                  "key": "field_vps_comparison_energies_colour",
+                  "name": "colour",
+                  "label": "Colour and quadrant",
+                  "type": "select",
+                  "choices": {
+                    "red": "Red · top right",
+                    "blue": "Blue · top left",
+                    "yellow": "Yellow · bottom right",
+                    "green": "Green · bottom left"
+                  },
+                  "wrapper": {
+                    "width": "40"
+                  }
+                },
+                {
+                  "key": "field_vps_comparison_energies_signs",
+                  "name": "signs",
+                  "label": "Non-verbal indicators",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": "One bullet per line."
+                },
+                {
+                  "key": "field_vps_comparison_energies_values",
+                  "name": "values",
+                  "label": "Values",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_comparison_energies_focus",
+                  "name": "focus",
+                  "label": "Focus",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_comparison_energies_motivations",
+                  "name": "motivations",
+                  "label": "Motivations",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": "One bullet per line."
+                },
+                {
+                  "key": "field_vps_comparison_energies_fears",
+                  "name": "fears",
+                  "label": "Fears",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": "One bullet per line."
+                },
+                {
+                  "key": "field_vps_comparison_energies_accent",
+                  "name": "accent",
+                  "label": "Highlighted word",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": ""
+                },
+                {
+                  "key": "field_vps_comparison_energies_tips",
+                  "name": "tips",
+                  "label": "Communication tips",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": "",
+                  "wrapper": {
+                    "width": "50"
+                  },
+                  "instructions": "One bullet per line."
+                }
+              ],
+              "max": 4
+            },
+            {
+              "key": "field_vps_comparison_thinking",
+              "name": "thinking",
+              "label": "Top",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "default_value": "Thinking",
+              "wrapper": {
+                "width": "50"
+              }
             },
             {
-              "key": "field_vps_f345f768b52e5",
-              "name": "photo_4",
-              "label": "Communication graphic",
-              "type": "image",
-              "return_format": "id",
-              "preview_size": "medium",
-              "instructions": "Communication preferences of the four colour energies"
-            },
-            {
-              "key": "field_vps_a258fc7fec460",
-              "name": "image_link_4",
-              "label": "Communication graphic link",
+              "key": "field_vps_comparison_feeling",
+              "name": "feeling",
+              "label": "Bottom",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "default_value": "Feeling",
+              "wrapper": {
+                "width": "50"
+              }
+            },
+            {
+              "key": "field_vps_comparison_introvert",
+              "name": "introvert",
+              "label": "Left",
+              "type": "text",
+              "default_value": "Introvert",
+              "wrapper": {
+                "width": "50"
+              }
+            },
+            {
+              "key": "field_vps_comparison_extrovert",
+              "name": "extrovert",
+              "label": "Right",
+              "type": "text",
+              "default_value": "Extrovert",
+              "wrapper": {
+                "width": "50"
+              }
+            },
+            {
+              "key": "field_vps_comparison_perception",
+              "name": "perception",
+              "label": "Centre",
+              "type": "text",
+              "default_value": "Sensation / Intuition",
+              "wrapper": {
+                "width": "50"
+              }
+            },
+            {
+              "key": "field_vps_comparison_phrase",
+              "name": "phrase",
+              "label": "Shared sentence",
+              "type": "text",
+              "default_value": "Let’s get it done",
+              "wrapper": {
+                "width": "50"
+              }
             }
           ]
         },
@@ -2088,7 +2270,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_dd3c4e19f4e18","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -2166,7 +2349,8 @@
               "name": "destination",
               "label": "Sample profile URL",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_31bae030138a3","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_182cf431b5045",
@@ -2182,7 +2366,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_182cf431b5045","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_d4907e9d9a7e6",
@@ -2222,7 +2407,8 @@
               "name": "image_link",
               "label": "Cover link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_3cbdcf482b9ba","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_921ecc45e5f06",
@@ -2255,7 +2441,8 @@
               "name": "destination",
               "label": "Report URL",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_c1dcf0068734f","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -2327,7 +2514,8 @@
               "name": "destination",
               "label": "Documentation URL",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_6ee80bd4b1dc8","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_16c95eed2e754",
@@ -2343,7 +2531,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_16c95eed2e754","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_c6e1ad7ad7ce8",
@@ -2795,7 +2984,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_b22003a5edd59","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -2889,7 +3079,8 @@
               "name": "destination",
               "label": "Individual button URL",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_672d5449a76db","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_c6f7fa2e9bf05",
@@ -2959,7 +3150,8 @@
               "name": "destination_2",
               "label": "Team button URL",
               "type": "text",
-              "instructions": "Enter a URL or #contact. Leave empty to show the label only."
+              "instructions": "Enter a URL or #contact. Leave empty to show the label only.",
+              "conditional_logic": [[{"field":"field_vps_8c297296b5cb4","operator":"!=empty","value":""}]]
             },
             {
               "key": "field_vps_6d854a6e6ac9a",
@@ -2975,7 +3167,8 @@
               "name": "image_link",
               "label": "Video URL",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_6d854a6e6ac9a","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -3121,7 +3314,8 @@
               "name": "image_link",
               "label": "Photo link",
               "type": "text",
-              "instructions": "Optional. Enter the destination to open when this image is selected."
+              "instructions": "Optional. Enter the destination to open when this image is selected.",
+              "conditional_logic": [[{"field":"field_vps_734109a1b599b","operator":"!=empty","value":""}]]
             }
           ]
         },
@@ -3164,7 +3358,16 @@
       "name": "detail_eyebrow",
       "label": "Section label",
       "type": "text",
-      "default_value": "Our Service"
+      "default_value": "Our Service",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_detail_heading",
@@ -3172,7 +3375,16 @@
       "label": "Page headline",
       "type": "textarea",
       "rows": 2,
-      "instructions": "Leave empty to use the service title."
+      "instructions": "Leave empty to use the service title.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_detail_intro",
@@ -3180,7 +3392,16 @@
       "label": "Introduction",
       "type": "textarea",
       "rows": 5,
-      "instructions": "Separate paragraphs with a blank line."
+      "instructions": "Separate paragraphs with a blank line.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_detail_spacious_intro",
@@ -3189,7 +3410,21 @@
       "type": "true_false",
       "ui": 1,
       "default_value": 0,
-      "instructions": "Adds a larger gap between paragraphs in the hero."
+      "instructions": "Adds a larger gap between paragraphs in the hero.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          },
+          {
+            "field": "field_vp_service_detail_intro",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_detail_image",
@@ -3198,20 +3433,52 @@
       "type": "image",
       "return_format": "id",
       "preview_size": "medium",
-      "instructions": "Leave empty to use the featured image."
+      "instructions": "Leave empty to use the featured image.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_detail_cta_label",
       "name": "detail_cta_label",
       "label": "Hero button label",
-      "type": "text"
+      "type": "text",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_detail_cta_url",
       "name": "detail_cta_url",
       "label": "Hero button destination",
       "type": "text",
-      "instructions": "Enter the actual web address or #contact to reach the contact details. Leave an unassigned program or download link empty."
+      "instructions": "Enter the actual web address or #contact to reach the contact details. Leave an unassigned program or download link empty.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_hide_hero",
+            "operator": "!=",
+            "value": "1"
+          },
+          {
+            "field": "field_vp_service_detail_cta_label",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ]
     },
     {
       "key": "field_vp_service_card_tab",
@@ -3254,5 +3521,5 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796369999
+  "modified": 1797552000
 }

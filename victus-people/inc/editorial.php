@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', function () {
-	foreach ( array( 'about', 'blog', 'resources', 'event', 'contact', 'home', 'extra' ) as $page ) {
+	foreach ( array( 'about', 'blog', 'resources', 'event', 'contact', 'home', 'extra', 'builder' ) as $page ) {
 		register_post_meta( 'page', '_' . $page . '_sections_layout_meta', array(
 			'type' => 'object', 'single' => true, 'show_in_rest' => false, 'revisions_enabled' => true,
 		) );

@@ -3,11 +3,91 @@ defined( 'ABSPATH' ) || exit;
 
 use FluentForm\App\Models\Form;
 use FluentForm\App\Models\FormMeta;
+use FluentForm\App\Modules\Acl\Acl;
 
 function vp_form_id( $key ) {
 	$ids = get_option( 'vp_fluent_forms', array() );
 	return absint( $ids[ $key ] ?? 0 );
 }
+
+// The resource form needs a file ID supplied by its dedicated download button.
+function vp_section_form_choices() {
+	static $choices = null;
+	if ( null !== $choices ) { return $choices; }
+	$choices = array();
+	if ( ! class_exists( Form::class ) || ! shortcode_exists( 'fluentform' ) ) { return $choices; }
+	$download = vp_form_id( 'download' );
+	foreach ( Form::where( 'status', 'published' )->orderBy( 'title' )->get( array( 'id', 'title' ) ) as $form ) {
+		if ( (int) $form->id === $download ) { continue; }
+		$choices[ $form->id ] = wp_strip_all_tags( $form->title ) . ' (#' . (int) $form->id . ')';
+	}
+	return $choices;
+}
+
+function vp_section_form_available( $row ) {
+	$id = $row['section_form'] ?? '';
+	return ( is_int( $id ) || is_string( $id ) ) && isset( vp_section_form_choices()[ $id ] );
+}
+
+add_filter( 'acf/prepare_field/name=section_form', static function ( $field ) {
+	if ( 0 !== strpos( $field['key'], 'field_vp_' ) ) { return $field; }
+	$field['choices'] = vp_section_form_choices();
+	$field['instructions'] = 'Choose a published form. The section stays hidden until you select one.';
+	if ( ! class_exists( Form::class ) || ! shortcode_exists( 'fluentform' ) ) {
+		$field['instructions'] = 'Activate Fluent Forms to use this section.';
+	} elseif ( ! $field['choices'] ) {
+		$field['instructions'] = 'Publish a form in Fluent Forms, then reload this page.';
+	}
+	// Keep a previously selected ID if the form is temporarily unavailable.
+	$id = absint( $field['value'] ?? 0 );
+	if ( $id && ! isset( $field['choices'][ $id ] ) ) {
+		$field['choices'][ $id ] = 'Unavailable form (#' . $id . ')';
+		$field['wrapper']['data-unavailable'] = (string) $id;
+		$field['instructions'] = 'This section is hidden. Choose a published form or restore the selected form in Fluent Forms.';
+	}
+	if ( class_exists( Acl::class ) && Acl::hasPermission( 'fluentform_forms_manager' ) ) {
+		$field['instructions'] .= ' <a href="' . esc_url( admin_url( 'admin.php?page=fluent_forms' ) ) . '" target="_blank" rel="noopener">Manage forms ↗</a>';
+	}
+	return $field;
+} );
+
+// Detect ACF layouts before wp_head, including the revision used for Preview page.
+function vp_has_form_section() {
+	if ( ! ( is_page() || is_singular( 'service' ) || is_home() ) || ! function_exists( 'acf_get_valid_post_id' ) ) { return false; }
+	$id = acf_get_valid_post_id( get_queried_object_id() );
+	if ( ! $id || post_password_required( $id ) ) { return false; }
+	foreach ( array_keys( vp_component_palettes() ) as $name ) {
+		if ( in_array( 'common_form', (array) get_post_meta( $id, $name, true ), true ) ) { return true; }
+	}
+	return false;
+}
+
+add_filter( 'fluentform/load_styles', static function ( $load ) {
+	return $load || vp_has_form_section();
+} );
+
+// Fluent Forms scopes the fields and scripts to an instance but repeats these
+// three HTML IDs. Keep the submission names and data-form_id intact.
+add_filter( 'do_shortcode_tag', static function ( $html, $tag, $attributes ) {
+	if ( 'fluentform' !== $tag || empty( $attributes['id'] ) || ! vp_has_form_section() ) { return $html; }
+	static $instances = array();
+	$id = absint( $attributes['id'] );
+	$instances[ $id ] = ( $instances[ $id ] ?? 0 ) + 1;
+	if ( 1 === $instances[ $id ] ) { return $html; }
+	$base = "fluentform_{$id}";
+	$unique = $base . '_' . $instances[ $id ];
+	$ids = array(
+		$base => $unique,
+		$base . '_errors' => $unique . '_errors',
+		'_' . $base . '_fluentformnonce' => '_' . $unique . '_fluentformnonce',
+	);
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag() ) {
+		$current = $tags->get_attribute( 'id' );
+		if ( isset( $ids[ $current ] ) ) { $tags->set_attribute( 'id', $ids[ $current ] ); }
+	}
+	return $tags->get_updated_html();
+}, 10, 3 );
 
 // Called under the starter import lock. Only seed new forms; the builder owns subsequent edits.
 function vp_install_fluent_forms() {
@@ -62,6 +142,17 @@ function vp_install_fluent_forms() {
 				if ( $row['button'] ) { $spec['form_fields']['submitButton']['settings']['button_ui']['text'] = $row['button']; }
 				break;
 			}
+			// Seed choices only on explicit creation. Existing forms belong to their editors.
+			$options = array();
+			foreach ( vp_posts( 'service' ) as $service ) {
+				$options[] = array( 'label' => $service->post_title, 'value' => $service->post_title, 'calc_value' => '' );
+			}
+			foreach ( $spec['form_fields']['fields'] as &$select ) {
+				if ( 'select' === $select['element'] && 'service' === ( $select['attributes']['name'] ?? '' ) ) {
+					$select['settings']['advanced_options'] = $options;
+				}
+			}
+			unset( $select );
 		}
 		$id = Form::insertGetId( array( 'title' => $spec['title'], 'form_fields' => wp_json_encode( $spec['form_fields'] ), 'status' => 'published', 'type' => 'form', 'created_by' => get_current_user_id() ) );
 		if ( ! $id ) { throw new RuntimeException( 'Could not create ' . $spec['title'] ); }
@@ -76,32 +167,7 @@ function vp_install_fluent_forms() {
 		update_option( 'vp_fluent_forms', $ids, false );
 		do_action( 'fluentform/form_imported', $id );
 	}
-	vp_sync_service_options();
 }
-
-function vp_sync_service_options() {
-	$id = vp_form_id( 'contact' );
-	if ( ! $id || ! class_exists( Form::class ) ) { return; }
-	$form = Form::find( $id );
-	if ( ! $form ) { return; }
-	$data = json_decode( $form->form_fields, true );
-	$options = array();
-	foreach ( vp_posts( 'service' ) as $service ) {
-		$options[] = array( 'label' => $service->post_title, 'value' => $service->post_title, 'calc_value' => '' );
-	}
-	foreach ( $data['fields'] as &$field ) {
-		if ( 'select' === $field['element'] && 'service' === $field['attributes']['name'] && $field['settings']['advanced_options'] !== $options ) {
-			$field['settings']['advanced_options'] = $options;
-			$form->form_fields = wp_json_encode( $data );
-			$form->save();
-			return;
-		}
-	}
-}
-add_action( 'save_post_service', 'vp_sync_service_options', 20, 0 );
-add_action( 'deleted_post', function ( $id, $post ) {
-	if ( 'service' === $post->post_type ) { vp_sync_service_options(); }
-}, 10, 2 );
 
 function vp_render_fluent_form( $id ) {
 	if ( $id && class_exists( Form::class ) && shortcode_exists( 'fluentform' ) && Form::where( 'id', $id )->where( 'status', 'published' )->first() ) {

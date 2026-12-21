@@ -1,0 +1,383 @@
+{
+  "key": "group_vp_page_builder",
+  "title": "Page layout",
+  "fields": [
+    {
+      "key": "field_vp_builder_sections",
+      "name": "builder_sections",
+      "label": "Page sections",
+      "type": "flexible_content",
+      "button_label": "Add section",
+      "instructions": "Choose from standard layouts and Victus page designs.",
+      "layouts": {
+        "layout_vp_builder_hero": {
+          "key": "layout_vp_builder_hero",
+          "name": "home_hero",
+          "label": "Hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_builder_hero_first",
+              "label": "First line",
+              "name": "hero_first",
+              "type": "text",
+              "instructions": "If all three headline fields are empty, the page title appears here."
+            },
+            {
+              "key": "field_vp_builder_hero_second",
+              "label": "Second line",
+              "name": "hero_second",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_hero_accent",
+              "label": "Highlighted words",
+              "name": "hero_accent",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_hero_intro",
+              "label": "Introduction",
+              "name": "hero_intro",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_builder_hero_rating",
+              "label": "Rating",
+              "name": "hero_rating",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_hero_rating_label",
+              "label": "Rating label",
+              "name": "hero_rating_label",
+              "type": "text",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_builder_hero_rating",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
+            },
+            {
+              "key": "field_vp_builder_hero_image",
+              "label": "Background image",
+              "name": "hero_image",
+              "type": "image",
+              "return_format": "id",
+              "preview_size": "medium",
+              "library": "all"
+            },
+            {
+              "key": "field_vp_builder_hero_cta_label",
+              "label": "Button label",
+              "name": "hero_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_hero_cta_url",
+              "label": "Button URL",
+              "name": "hero_cta_url",
+              "type": "text",
+              "instructions": "Enter a URL or a section anchor, such as #services. Leave blank to display the label without a link.",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_builder_hero_cta_label",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "layout_vp_builder_highlights": {
+          "key": "layout_vp_builder_highlights",
+          "name": "home_highlights",
+          "label": "Client logos",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_builder_metrics",
+              "label": "Summary numbers",
+              "name": "metrics",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_builder_metrics_number",
+                  "label": "Number",
+                  "name": "number",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_builder_metrics_unit",
+                  "label": "Unit (superscript)",
+                  "name": "unit",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_builder_metrics_label",
+                  "label": "Label",
+                  "name": "label",
+                  "type": "text"
+                }
+              ],
+              "max": 4
+            },
+            {
+              "key": "field_vp_builder_client_heading",
+              "label": "Client strip label",
+              "name": "client_heading",
+              "type": "text",
+              "default_value": "Clients who trust us"
+            },
+            {
+              "key": "field_vp_builder_clients",
+              "label": "Client logos (drag to reorder)",
+              "name": "clients",
+              "type": "gallery",
+              "return_format": "id"
+            }
+          ]
+        },
+        "layout_vp_builder_process": {
+          "key": "layout_vp_builder_process",
+          "name": "home_process",
+          "label": "Our process",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_builder_process_title",
+              "label": "First line",
+              "name": "process_title",
+              "type": "text",
+              "default_value": "Our process"
+            },
+            {
+              "key": "field_vp_builder_process_accent",
+              "label": "Highlighted line",
+              "name": "process_accent",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_steps",
+              "label": "Process steps",
+              "name": "steps",
+              "type": "repeater",
+              "layout": "row",
+              "button_label": "Add item",
+              "sub_fields": [
+                {
+                  "key": "field_vp_builder_steps_title",
+                  "label": "Step name",
+                  "name": "title",
+                  "type": "text"
+                },
+                {
+                  "key": "field_vp_builder_steps_description",
+                  "label": "Selected step description",
+                  "name": "description",
+                  "type": "textarea",
+                  "rows": 3,
+                  "new_lines": ""
+                }
+              ],
+              "max": 4
+            }
+          ]
+        },
+        "layout_vp_builder_services": {
+          "key": "layout_vp_builder_services",
+          "name": "home_services",
+          "label": "Services",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_builder_service_eyebrow",
+              "label": "Section label",
+              "name": "service_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_service_title",
+              "label": "Heading",
+              "name": "service_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "default_value": "Our services"
+            },
+            {
+              "key": "field_vp_builder_service_intro",
+              "label": "Introduction",
+              "name": "service_intro",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_vp_builder_selected_services",
+              "name": "selected_services",
+              "label": "Featured services",
+              "type": "relationship",
+              "return_format": "id",
+              "post_type": [
+                "service"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "filters": [
+                "search"
+              ],
+              "instructions": "Leave empty to show all published services. Drag selected services into order."
+            }
+          ]
+        },
+        "layout_vp_builder_reviews": {
+          "key": "layout_vp_builder_reviews",
+          "name": "home_reviews",
+          "label": "Testimonials",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_builder_review_eyebrow",
+              "label": "Section label",
+              "name": "review_eyebrow",
+              "type": "text",
+              "default_value": "Testimonials"
+            },
+            {
+              "key": "field_vp_builder_review_title",
+              "label": "Heading",
+              "name": "review_title",
+              "type": "text",
+              "required": 1,
+              "default_value": "Client Experiences  That Speak for Victus People"
+            },
+            {
+              "key": "field_vp_builder_selected_testimonials",
+              "name": "selected_testimonials",
+              "label": "Featured testimonials",
+              "type": "relationship",
+              "filters": [
+                "search"
+              ],
+              "elements": [
+                "featured_image"
+              ],
+              "post_type": [
+                "testimonial"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "return_format": "id",
+              "instructions": "Leave empty to show all published testimonials in their Order. Select items and drag to curate this carousel."
+            }
+          ]
+        },
+        "layout_vp_builder_articles": {
+          "key": "layout_vp_builder_articles",
+          "name": "home_articles",
+          "label": "Latest articles",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_vp_builder_articles_eyebrow",
+              "label": "Section label",
+              "name": "articles_eyebrow",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_articles_title",
+              "label": "Heading",
+              "name": "articles_title",
+              "type": "textarea",
+              "rows": 3,
+              "new_lines": "",
+              "default_value": "Latest articles"
+            },
+            {
+              "key": "field_vp_builder_articles",
+              "label": "Posts (drag selected posts to reorder)",
+              "name": "articles",
+              "type": "relationship",
+              "return_format": "id",
+              "post_type": [
+                "post"
+              ],
+              "post_status": [
+                "publish"
+              ],
+              "filters": [
+                "search",
+                "taxonomy"
+              ],
+              "instructions": "Leave empty to show the six latest published articles. Drag selected articles into order."
+            },
+            {
+              "key": "field_vp_builder_articles_cta_label",
+              "label": "Button label",
+              "name": "articles_cta_label",
+              "type": "text"
+            },
+            {
+              "key": "field_vp_builder_articles_cta_url",
+              "label": "Button URL",
+              "name": "articles_cta_url",
+              "type": "text",
+              "instructions": "Leave blank to link to the Blog page, or enter a URL or section anchor.",
+              "conditional_logic": [
+                [
+                  {
+                    "field": "field_vp_builder_articles_cta_label",
+                    "operator": "!=empty",
+                    "value": ""
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "front_page"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "posts_page"
+      },
+      {
+        "param": "page_template",
+        "operator": "==",
+        "value": "template-victus-builder.php"
+      }
+    ]
+  ],
+  "hide_on_screen": [
+    "the_content"
+  ],
+  "active": true,
+  "modified": 1797552000
+}

@@ -8,40 +8,6 @@ add_action( 'init', function () {
 	) );
 }, 20 );
 
-// Earlier releases stored list items as line breaks and colour changes as highlights.
-// Only translate an exact, unchanged starter value, including on unsaved ACF revisions.
-function vp_service_upgrade_text( $value, $post_id, $field ) {
-	if ( ! is_string( $value ) || '' === $value || 0 !== strpos( $field['key'], 'field_vps_' ) ) { return $value; }
-	static $index, $presets = array();
-	$directory = get_template_directory() . '/starter-content/services/';
-	if ( null === $index ) {
-		$index = wp_json_file_decode( $directory . 'text-upgrades.json', array( 'associative' => true ) ) ?: array();
-	}
-	if ( ! isset( $index[ $field['key'] ] ) ) { return $value; }
-	$stored = str_replace( "\r\n", "\n", $value );
-	$links = array();
-	if ( false !== strpos( $stored, 'href=' ) ) {
-		$ids = get_option( 'vp_starter_v1_ids', array() );
-		foreach ( $ids as $key => $id ) {
-			if ( preg_match( '/^post:(service-[1-5])$/', $key, $matches ) && 'service' === get_post_type( $id ) ) {
-				$links[ '@service:' . $matches[1] ] = get_permalink( $id );
-			}
-		}
-		$stored = strtr( $stored, array_flip( $links ) );
-	}
-	$digest = hash( 'sha256', $stored );
-	$path = $index[ $field['key'] ][ $digest ] ?? null;
-	if ( ! $path ) { return $value; }
-	$preset = array_shift( $path );
-	if ( ! isset( $presets[ $preset ] ) ) {
-		$presets[ $preset ] = wp_json_file_decode( $directory . 'service-' . (int) $preset . '.json', array( 'associative' => true ) );
-	}
-	$text = $presets[ $preset ];
-	foreach ( $path as $key ) { $text = $text[ $key ] ?? null; }
-	return is_string( $text ) ? strtr( $text, $links ) : $value;
-}
-add_filter( 'acf/load_value/type=wysiwyg', 'vp_service_upgrade_text', 12, 3 );
-
 // Prepared layouts apply their own typography. Preserve authored paragraph and line breaks.
 add_filter( 'acf/pre_format_value', function ( $result, $value, $post_id, $field, $escape_html ) {
 	if ( null === $result && ! $escape_html && ! is_admin() && 'wysiwyg' === $field['type'] && 0 === strpos( $field['key'], 'field_vps_' ) ) {
@@ -82,6 +48,47 @@ function vp_service_paragraphs( $value, $class ) {
 	}
 	return $tags->get_updated_html();
 }
+
+// The original import and the newer English library use different identifiers.
+function vp_service_wheel_type( $id ) {
+	if ( ! $id ) { return ''; }
+	$artwork = get_post_meta( $id, '_vp_library_file', true ) ?: get_post_meta( $id, '_vp_starter_key', true );
+	$wheels = array(
+		'media:the-four-insights-discovery-colour-energies' => 'energies', 'colourful-personality-b92ed1c3f414.webp' => 'energies',
+		'media:the-insights-discovery-colour-wheel' => 'types', 'insight-discovery-5adb168608a9.webp' => 'types',
+	);
+	return $wheels[ $artwork ] ?? '';
+}
+
+// New layouts need no attachment. The original image is also the print and no-JS view.
+function vp_service_wheel_image( $wheel ) {
+	$images = array(
+		'energies' => array( 'the-four-insights-discovery-colour-energies.webp', 'The four Insights Discovery colour energies', 1000, 989 ),
+		'types'    => array( 'the-insights-discovery-colour-wheel.webp', 'The Insights Discovery colour wheel', 576, 624 ),
+	);
+	if ( ! isset( $images[ $wheel ] ) ) { return ''; }
+	list( $file, $alt, $width, $height ) = $images[ $wheel ];
+	return sprintf(
+		'<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">',
+		esc_url( get_theme_file_uri( 'starter-content/media/' . $file ) ), esc_attr( $alt ), $width, $height
+	);
+}
+
+// Keep only actual custom replacements and links editable. Round-trip the old
+// values as hidden inputs so ACF can still move them with a reordered layout.
+add_filter( 'acf/prepare_field', static function ( $field ) {
+	if ( empty( $field['vp_wheel_reference'] ) ) { return $field; }
+	$value = $field['value'] ?? '';
+	if ( $value && ( 'image' !== $field['type'] || ! vp_service_wheel_type( $value ) ) ) { return $field; }
+	$field['type'] = 'vp_wheel_reference';
+	$field['wrapper'] = array( 'hidden' => 'hidden' );
+	$field['label'] = $field['instructions'] = '';
+	return $field;
+} );
+
+add_action( 'acf/render_field/type=vp_wheel_reference', static function ( $field ) {
+	acf_hidden_input( array( 'name' => $field['name'], 'value' => $field['value'] ?? '' ) );
+} );
 
 function vp_service_node( $node, $row ) {
 	$kind  = $node['kind'] ?? 'container';
@@ -130,14 +137,9 @@ function vp_service_node( $node, $row ) {
 			break;
 		case 'image':
 			$html = vp_photo( $value, 'full' );
+			$wheel = $html ? vp_service_wheel_type( $value ) : ( $node['wheel'] ?? '' );
+			if ( ! $html && $wheel ) { $html = vp_service_wheel_image( $wheel ); }
 			if ( ! $html ) { return ''; }
-			// Use the selected Media Library artwork; a replacement photo keeps its normal presentation.
-			$wheels = array(
-				'media:the-four-insights-discovery-colour-energies' => 'energies', 'colourful-personality-b92ed1c3f414.webp' => 'energies',
-				'media:the-insights-discovery-colour-wheel' => 'types', 'insight-discovery-5adb168608a9.webp' => 'types',
-			);
-			$artwork = get_post_meta( $value, '_vp_library_file', true ) ?: get_post_meta( $value, '_vp_starter_key', true );
-			$wheel = $wheels[ $artwork ] ?? '';
 			$url = vp_url( $row[ $node['url'] ] ?? '' );
 			if ( $wheel ) {
 				$attrs .= ' data-discovery-wheel="' . esc_attr( $wheel ) . '" id="' . esc_attr( wp_unique_prefixed_id( 'colour-wheel-' . $wheel . '-' ) ) . '"';
@@ -215,16 +217,52 @@ function vp_service_node( $node, $row ) {
 	return '<' . $tag . $attrs . '>' . $html . '</' . $tag . '>';
 }
 
+// Keep the saved comparison visible between installing the theme and applying
+// the content update. A saved empty repeater is an intentional editor choice.
+function vp_legacy_comparison( $id, $index, $row ) {
+	$prefix = 'service_sections_' . $index . '_';
+	if ( metadata_exists( 'post', $id, '_' . $prefix . 'models' ) || ! metadata_exists( 'post', $id, '_' . $prefix . 'items' ) ) {
+		return '';
+	}
+	foreach ( array( 'label', 'title', 'description_2', 'photo', 'image_link', 'photo_3', 'image_link_3', 'photo_4', 'image_link_4' ) as $key ) {
+		$row[ $key ] = get_post_meta( $id, $prefix . $key, true );
+	}
+	$row['items'] = array();
+	$count = (int) get_post_meta( $id, $prefix . 'items', true );
+	for ( $i = 0; $i < $count; ++$i ) {
+		$row['items'][] = array(
+			'title'       => get_post_meta( $id, $prefix . "items_{$i}_title", true ),
+			'description' => get_post_meta( $id, $prefix . "items_{$i}_description", true ),
+		);
+	}
+	return vp_service_node( vp_service_layout( 'comparison' ), $row );
+}
+
+function vp_service_legacy_body( $id ) {
+	if ( get_post_meta( $id, '_vp_service_builder_version', true ) || metadata_exists( 'post', $id, '_service_sections' ) || metadata_exists( 'post', $id, 'service_sections' ) ) {
+		return '';
+	}
+	return trim( (string) get_post_field( 'post_content', $id, 'raw' ) );
+}
+
 function vp_service_body( $id ) {
-	if ( ! get_post_meta( $id, '_vp_service_builder_version', true ) && ! metadata_exists( 'post', $id, '_service_sections' ) && get_post_field( 'post_content', $id ) ) {
-		// Preserve the public version until the installation's one-time import completes.
+	if ( '' !== vp_service_legacy_body( $id ) ) {
+		// Keep rendering the saved post until an editor saves its builder rows.
 		the_content();
 		return;
 	}
-	foreach ( (array) vp_field( 'service_sections', $id ) as $row ) {
+	foreach ( (array) vp_field( 'service_sections', $id ) as $index => $row ) {
 		if ( ! is_array( $row ) ) { continue; }
 		if ( vp_render_component( $row ) ) { continue; }
 		$name = $row['acf_fc_layout'];
+		if ( 'comparison' === $name ) {
+			if ( empty( $row['models'] ) && empty( $row['energies'] ) ) {
+				$legacy = vp_legacy_comparison( $id, $index, $row );
+				if ( $legacy ) { echo $legacy; continue; }
+			}
+			get_template_part( 'template-parts/discovery-comparison', null, $row );
+			continue;
+		}
 		if ( 'editorial' === $name ) {
 			$title = $row['editorial_heading'] ?? '';
 			echo '<section class="sd-section sd-editorial">';
@@ -239,7 +277,7 @@ function vp_service_body( $id ) {
 
 add_filter( 'acf/prepare_field/name=design_preset', function ( $field ) {
 	$id = acf_get_valid_post_id();
-	return is_numeric( $id ) && get_post_meta( $id, 'service_sections', true ) ? false : $field;
+	return is_numeric( $id ) && ( get_post_meta( $id, 'service_sections', true ) || '' !== vp_service_legacy_body( $id ) ) ? false : $field;
 } );
 
 add_action( 'acf/save_post', function ( $id ) {

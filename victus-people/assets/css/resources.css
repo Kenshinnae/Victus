@@ -35,13 +35,12 @@
 .resource-category { margin: 20px 0 12px; color: var(--blue); font-size: var(--type-subheading); font-weight: 600; }
 .resource-card h3 { font-weight: 500; color: #0b1429; }
 .resource-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.resource-card:focus-within { outline: 3px solid #4285e9; outline-offset: 5px; border-radius: var(--radius); }
 .resource-summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-block: 12px 20px; color: var(--muted); }
 .resource-summary :is(ul,ol), .resource-description :is(ul,ol) { padding-inline-start: 1.4em; }
 .resource-download { margin-top: auto; min-width: 122px; border: 1px solid var(--navy); color: var(--navy); background: transparent; }
 .resource-download::before { background: var(--navy); }
-.resource-card:focus-within .resource-download { color: white; }
-.resource-card:focus-within .resource-download::before { transform: translateY(0); border-radius: 0; }
+.resource-card:has(a:focus-visible) .resource-download { color: white; }
+.resource-card:has(a:focus-visible) .resource-download::before { transform: translateY(0); border-radius: 0; }
 .resource-empty { margin-top: var(--stack); text-align: center; }
 @media (hover:hover) {
 	.resource-filters a:hover { background: var(--blue); color: white; }
@@ -69,15 +68,99 @@
 .resource-request-notice { margin-top: 10px; font-size: .875rem; line-height: 1.4; color: var(--muted); }
 .resource-feature .resource-request-notice { color: #d1d9ed; }
 .resource-request-notice a, .resource-back { text-decoration: underline; text-underline-offset: .15em; }
-.resource-dialog { width: min(32rem,calc(100% - 2rem)); max-height: 90vh; border: 0; border-radius: var(--radius); padding: clamp(28px,4vw,48px); background: #fff; color: var(--ink); box-shadow: 0 20px 60px rgb(0 16 58 / 20%); }
-.resource-dialog::backdrop { background: rgb(0 18 54 / 60%); }
-.resource-dialog h2, .resource-request-page h1 { color: var(--navy); font-size: var(--type-card); line-height: 1.15; margin: 0 0 24px; }
-.resource-dialog h2 { padding-right: 28px; }
-.resource-dialog-close { position: absolute; inset: 8px 8px auto auto; width: 42px; height: 42px; line-height: 1; font-size: 27px; color: var(--navy); background: var(--mist); border-radius: 50%; }
+.resource-request-page h1 { color: var(--navy); font-size: var(--type-card); line-height: 1.15; margin: 0 0 24px; }
 .resource-request-page { margin-block: var(--panel-space); }
 .resource-request-page .inner { max-width: 36rem; }
 .resource-request-page .resource-back { display: inline-block; margin-bottom: 24px; color: var(--blue); }
 .resource-request-page [role=alert] { margin-bottom: 16px; }
+
+/* The dialog header echoes the concentric circles on the resource covers. */
+html:has(.resource-dialog[open]) { overflow: hidden; }
+.resource-dialog {
+	--dialog-inset: clamp(20px, 5vw, 32px);
+	width: min(30rem, 100% - 2rem);
+	max-width: none;
+	max-height: calc(100vh - 2rem);
+	max-height: calc(100dvh - 2rem);
+	overflow: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: var(--radius);
+	padding: 0;
+	background: white;
+	color: var(--ink);
+	box-shadow: 0 24px 76px rgb(0 16 58 / 26%);
+}
+.resource-dialog::backdrop { background: rgb(0 18 54 / 57%); backdrop-filter: blur(4px); }
+.resource-dialog-heading {
+	position: relative;
+	padding: 30px var(--dialog-inset) 28px;
+	background:
+		radial-gradient(circle at 94% 128%, #ffffff21 0 88px, #ffffff14 89px 120px, #ffffff0c 121px 152px, transparent 153px),
+		linear-gradient(112deg, var(--navy) 16%, var(--blue));
+}
+.resource-dialog-heading .eyebrow { color: var(--orange); font-size: .8125rem; line-height: 1.25; padding-right: 46px; margin-bottom: 16px; }
+.resource-dialog-heading h2 { color: white; font-size: clamp(1.4375rem, 5.8vw, 1.8125rem); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+.resource-dialog-close {
+	position: absolute;
+	inset: 12px 14px auto auto;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	color: white;
+	background: rgb(255 255 255 / 12%);
+	transition: background-color var(--quick);
+}
+.resource-dialog-close:is(:hover,:focus-visible) { background: rgb(255 255 255 / 24%); outline-color: white; }
+.resource-dialog-form { padding: 26px var(--dialog-inset) 28px; }
+.resource-dialog-form .fluentform fieldset { min-width: 0; }
+.resource-dialog-form .fluentform .ff-el-input--label { line-height: 1.3; }
+.resource-dialog-form .fluentform input.ff-el-form-control {
+	min-height: 52px;
+	padding-inline: 46px 14px;
+	background: #fff url(../icons/contact-email.svg) no-repeat 15px center / 21px;
+	border-color: #b5c1d4;
+	font-size: 1rem;
+}
+.resource-dialog-form .fluentform input.ff-el-form-control::placeholder { color: var(--muted); opacity: 1; }
+.resource-dialog-form .fluentform .ff-el-is-error input.ff-el-form-control { border-color: #b42318; }
+.resource-dialog-form .fluentform .ff-el-is-error .error.text-danger { margin-top: 6px; color: #b42318; font-size: .875rem; line-height: 1.35; }
+.resource-dialog-form .fluentform .ff-el-group.ff_submit_btn_wrapper { margin: 0; }
+.resource-dialog-form .fluentform button.ff-btn-submit.button {
+	width: 100%;
+	min-height: 50px;
+	background: var(--orange);
+	color: var(--navy);
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.resource-dialog-form .fluentform button.ff-btn-submit.button::after {
+	width: 20px;
+	height: 20px;
+	mask-image: url(../icons/download.svg);
+	transform: none;
+}
+.resource-dialog-form .fluentform button.ff-btn-submit.button:is(:hover,:focus-visible)::after { transform: translateY(2px); }
+.resource-dialog-form .resource-request-notice {
+	margin-top: 18px;
+	padding-left: 24px;
+	background: url(../icons/privacy-lock.svg) no-repeat left 2px / 16px;
+	font-size: .875rem;
+	line-height: 1.45;
+	text-wrap: balance;
+}
+.resource-dialog-form .resource-request-notice a { color: var(--blue); white-space: nowrap; }
+@media (max-height: 480px) {
+	.resource-dialog { max-height: calc(100dvh - 16px); }
+	.resource-dialog-heading { padding-block: 17px; }
+	.resource-dialog-heading .eyebrow { margin-bottom: 8px; }
+	.resource-dialog-heading h2 { padding-right: 34px; font-size: 1.375rem; }
+	.resource-dialog-form { padding-block: 16px; }
+	.resource-dialog-form .fluentform .ff-el-group { margin-bottom: 12px; }
+	.resource-dialog-form .resource-request-notice { margin-top: 12px; }
+}
 @media (prefers-reduced-motion:no-preference) {
 	.resource-dialog[open] { animation: vp-resource-in var(--reveal) var(--hover-ease); }
 }

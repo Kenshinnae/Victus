@@ -26,6 +26,7 @@
               "tag": "figure",
               "class": "wp-block-image size-full sd-image sd-full sd-ratio-1011",
               "kind": "image",
+              "wheel": "energies",
               "field": "photo",
               "url": "image_link"
             },

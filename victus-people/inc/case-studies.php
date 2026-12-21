@@ -17,7 +17,15 @@ function vp_case_heading( $row ) {
 }
 
 function vp_case_copy( $text ) {
-	return wpautop( esc_html( (string) $text ) );
+	$text = esc_html( (string) $text );
+	// Keep pasted bullet lists editable in the same plain-text field.
+	if ( false !== strpos( $text, '•' ) ) {
+		$text = preg_replace_callback( '/(?:^•[ \t]+[^\r\n]+(?:\R|$))+/mu', static function ( $match ) {
+			$items = preg_split( '/^•[ \t]+/mu', trim( $match[0] ), -1, PREG_SPLIT_NO_EMPTY );
+			return '<ul><li>' . implode( '</li><li>', array_map( 'trim', $items ) ) . '</li></ul>';
+		}, $text );
+	}
+	return wpautop( $text );
 }
 
 function vp_case_quote( $row, $class = 'case-quote-card' ) {
@@ -87,6 +95,16 @@ function vp_case_wheel_data( $row ) {
 	return $row;
 }
 
+// An attribution or trend setting alone has no visible content. Zero is a valid result.
+function vp_case_row_has_content( $row ) {
+	if ( ! is_array( $row ) ) { return false; }
+	unset( $row['author'], $row['trend'] );
+	foreach ( $row as $value ) {
+		if ( is_array( $value ) ? ! empty( $value ) : '' !== trim( (string) $value ) ) { return true; }
+	}
+	return false;
+}
+
 function vp_case_detail_sections() {
 	foreach ( vp_case_story_order() as $section ) {
 		$row = vp_field( 'field_vp_case_case_' . $section, get_the_ID() );
@@ -102,9 +120,12 @@ function vp_case_detail_sections() {
 		unset( $row['visible'] );
 		if ( 'metrics' === $section && empty( $row['lead'] ) ) { $row['lead'] = vp_field( 'summary' ); }
 
-		// Default table headings alone do not make a survey section.
-		$content = 'results' === $section ? array_diff_key( $row, array_flip( array( 'measure', 'before', 'after', 'change' ) ) ) : $row;
-		if ( ! array_filter( $content, static function ( $value ) { return is_numeric( $value ) || ! empty( $value ); } ) ) { continue; }
+		foreach ( $row as $field => $value ) {
+			if ( is_array( $value ) ) { $row[ $field ] = array_values( array_filter( $value, 'vp_case_row_has_content' ) ); }
+		}
+		// Table and progress column labels only appear alongside their data.
+		$content = array_diff_key( $row, array_flip( array( 'measure', 'before', 'after', 'change', 'worked', 'growing' ) ) );
+		if ( ! vp_case_row_has_content( $content ) ) { continue; }
 		if ( 'findings' === $section ) { $row = vp_case_wheel_data( $row ); }
 		if ( 'quotation' === $section && vp_field( 'quote' ) ) {
 			get_template_part( 'template-parts/cases/testimonial', null, $row );

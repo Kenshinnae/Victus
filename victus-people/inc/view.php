@@ -25,12 +25,13 @@ function vp_gallery_photo( $id, $attrs = array() ) {
 function vp_icon_url( $file ) {
 	return esc_url( get_theme_file_uri( 'assets/icons/' . $file ) );
 }
-function vp_url( $url ) {
+function vp_url( $url, $local_anchor = false ) {
 	$url = trim( (string) $url );
 	if ( '' === $url || '#' === $url ) {
 		return '';
 	}
-	return esc_url( '#' === $url[0] && '#contact' !== $url && ! is_front_page() ? home_url( '/' ) . $url : $url );
+	if ( preg_match( '/^#form(?:-[0-9]+)?$/D', $url ) ) { return esc_url( $url ); }
+	return esc_url( ! $local_anchor && '#' === $url[0] && '#contact' !== $url && ! is_front_page() ? home_url( '/' ) . $url : $url );
 }
 function vp_button( $name, $style = 'orange', $id = false ) {
 	$url = vp_field( $name . '_url', $id );

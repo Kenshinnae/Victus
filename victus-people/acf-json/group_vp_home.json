@@ -49,6 +49,7 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_hero_rating","operator":"!=empty","value":""}]],
               "key": "field_vp_home_hero_rating_label",
               "label": "Rating label",
               "name": "hero_rating_label",
@@ -70,6 +71,7 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_hero_cta_label","operator":"!=empty","value":""}]],
               "key": "field_vp_home_hero_cta_url",
               "label": "Button URL",
               "name": "hero_cta_url",
@@ -177,7 +179,8 @@
           "sub_fields": [
             {
               "key": "field_vp_home_results_eyebrow",
-              "label": "Section label",
+              "label": "Lead-in to results",
+              "instructions": "Shown below the list of team challenges when the sections are paired, or above the results when used alone.",
               "name": "results_eyebrow",
               "type": "text"
             },
@@ -216,6 +219,7 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_results_cta_label","operator":"!=empty","value":""}]],
               "key": "field_vp_home_results_cta_url",
               "label": "Button URL",
               "name": "results_cta_url",
@@ -332,6 +336,7 @@
               "step": 0.1
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_score_value","operator":"!=empty","value":""}]],
               "key": "field_vp_home_score_note",
               "label": "Source",
               "name": "score_note",
@@ -341,25 +346,13 @@
             },
             {
               "key": "field_vp_home_activities",
-              "label": "Activity photos",
+              "label": "Workshop photos",
               "name": "activities",
               "type": "gallery",
-              "return_format": "id"
-            },
-            {
-              "key": "field_vp_home_gallery_video_url",
-              "name": "gallery_video_url",
-              "type": "url",
-              "label": "Workshop video URL",
-              "instructions": "Add the YouTube video shown with the workshop photos."
-            },
-            {
-              "key": "field_vp_home_gallery_video_poster",
-              "name": "gallery_video_poster",
-              "type": "image",
-              "label": "Workshop video cover",
               "return_format": "id",
-              "preview_size": "medium"
+              "preview_size": "thumbnail",
+              "mime_types": "jpg,jpeg,jpe,png,webp,avif,gif,heic,heif",
+              "instructions": "Add workshop photos and drag them into the order visitors will see."
             },
             {
               "key": "field_vp_home_show_cases",
@@ -431,6 +424,7 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_giving_cta_label","operator":"!=empty","value":""}]],
               "key": "field_vp_home_giving_cta_url",
               "label": "Button URL",
               "name": "giving_cta_url",
@@ -444,6 +438,7 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_foundation_cta_label","operator":"!=empty","value":""}]],
               "key": "field_vp_home_foundation_cta_url",
               "label": "Button URL",
               "name": "foundation_cta_url",
@@ -498,11 +493,12 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_articles_cta_label","operator":"!=empty","value":""}]],
               "key": "field_vp_home_articles_cta_url",
               "label": "Button URL",
               "name": "articles_cta_url",
               "type": "text",
-              "instructions": "Leave empty to display the label without a link. Enter a URL or a section anchor."
+              "instructions": "Leave empty to link to the published blog page, or enter a URL or a section anchor."
             }
           ],
           "max": 1
@@ -529,17 +525,12 @@
               "default_value": "Client Experiences  That Speak for Victus People"
             },
             {
-              "key": "field_vp_home_review_heading",
-              "label": "Accessible carousel label",
-              "name": "review_heading",
-              "type": "text",
-              "instructions": "Used by screen readers. The cards display the quotation and author."
-            },
-            {
               "key": "field_vp_home_selected_testimonials",
               "name": "selected_testimonials",
               "label": "Featured testimonials",
               "type": "relationship",
+              "filters": ["search"],
+              "elements": ["featured_image"],
               "post_type": [
                 "testimonial"
               ],
@@ -639,6 +630,7 @@
               "type": "text"
             },
             {
+              "conditional_logic": [[{"field":"field_vp_home_closing_cta_label","operator":"!=empty","value":""}]],
               "key": "field_vp_home_closing_cta_url",
               "label": "Button URL",
               "name": "closing_cta_url",
@@ -663,6 +655,11 @@
         "param": "page_template",
         "operator": "==",
         "value": "front-page.php"
+      },
+      {
+        "param": "page_type",
+        "operator": "!=",
+        "value": "posts_page"
       }
     ]
   ],
@@ -673,5 +670,5 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796544000
+  "modified": 1797552000
 }

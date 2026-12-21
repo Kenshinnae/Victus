@@ -25,19 +25,6 @@ function vp_install_resource_requests() {
 	) " . $wpdb->get_charset_collate() . ';' );
 	if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) ) { return false; }
 
-	// Only update the original survey destination. Preserve a destination already changed by the editor.
-	$ids = get_option( 'vp_starter_v1_ids', array() );
-	$id = $ids['post:free-resource-1'] ?? 0;
-	if ( $id && 'vp_resource' === get_post_type( $id ) ) {
-		$old = 'https://victuspeople.com/free-resources/#wpforms-3118';
-		if ( $old === get_post_meta( $id, 'resource_url', true ) ) {
-			update_post_meta( $id, 'resource_url', 'https://victuspeople.com/wp-content/uploads/2026/04/Cross-Cultural-Leadership-Survey-Thailand-2026-1.pdf', $old );
-		}
-		if ( ! metadata_exists( 'post', $id, 'resource_inline_form' ) ) {
-			add_post_meta( $id, 'resource_inline_form', '1', true );
-			add_post_meta( $id, '_resource_inline_form', 'field_vp_resource_resource_inline_form', true );
-		}
-	}
 	update_option( 'vp_resource_requests_schema', '1', false );
 	return true;
 }

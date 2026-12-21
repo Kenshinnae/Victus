@@ -130,7 +130,8 @@ function vp_service_make_rows( $content, $design = '', $strict = false ) {
 	foreach ( vp_service_named_blocks( $content ) as $i => $block ) {
 		$name = $map[ $block['attrs']['metadata']['name'] ?? '' ] ?? ( $orders[ $design ][ $i ] ?? '' );
 		$original = preg_replace( '/<!--.*?-->/s', '', serialize_block( $block ) );
-		if ( $name ) {
+		// The old comparison uses retired fields. Keep its saved markup editable in full.
+		if ( $name && ( $design || 'comparison' !== $name ) ) {
 			$doc = new DOMDocument();
 			$doc->loadHTML( '<html><head><meta charset="utf-8"></head><body>' . $original . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 			$top = vp_service_elements( $doc->getElementsByTagName( 'body' )->item( 0 ) );
@@ -159,11 +160,34 @@ function vp_service_store_rows( $id, $rows ) {
 	update_post_meta( $id, '_vp_service_builder_version', 1 );
 }
 
-// Also upgrade independently authored services on their first edit.
-add_action( 'load-post.php', function () {
-	$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
-	if ( 'service' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) || get_post_meta( $id, '_vp_service_builder_version', true ) || metadata_exists( 'post', $id, '_service_sections' ) ) { return; }
-	$body = get_post_field( 'post_content', $id, 'raw' );
-	if ( trim( $body ) && function_exists( 'update_field' ) ) { vp_service_store_rows( $id, vp_service_make_rows( $body ) ); }
+// ACF renders flexible rows and nested repeater items by field key.
+function vp_service_editor_values( $row, $fields ) {
+	$values = array();
+	foreach ( $fields as $field ) {
+		if ( ! isset( $row[ $field['name'] ] ) ) { continue; }
+		$value = $row[ $field['name'] ];
+		if ( 'repeater' === $field['type'] ) {
+			foreach ( $value as $i => $item ) {
+				$value[ $i ] = vp_service_editor_values( $item, $field['sub_fields'] );
+			}
+		}
+		$values[ $field['key'] ] = $value;
+	}
+	return $values;
+}
+
+// Populate the edit form from the saved body without writing on editor load.
+add_filter( 'acf/prepare_field/key=field_vp_service_service_sections', static function ( $field ) {
+	$id = acf_get_valid_post_id();
+	if ( ! empty( $field['value'] ) || ! is_numeric( $id ) || 'service' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) { return $field; }
+	$body = vp_service_legacy_body( $id );
+	if ( '' === $body ) { return $field; }
+	$layouts = array_column( $field['layouts'], 'sub_fields', 'name' );
+	$field['value'] = array();
+	foreach ( vp_service_make_rows( $body ) as $row ) {
+		$name = $row['acf_fc_layout'];
+		$field['value'][] = array( 'acf_fc_layout' => $name ) + vp_service_editor_values( $row, $layouts[ $name ] );
+	}
+	return $field;
 } );
 
