@@ -90,6 +90,18 @@ add_action( 'acf/render_field/type=vp_wheel_reference', static function ( $field
 	acf_hidden_input( array( 'name' => $field['name'], 'value' => $field['value'] ?? '' ) );
 } );
 
+// Leave ordinary delivery notes as text unless the editor supplied three named stages.
+function vp_service_course_steps( $value ) {
+	$steps = explode( '→', $value );
+	if ( 3 !== count( $steps ) ) { return ''; }
+	$items = '';
+	foreach ( $steps as $step ) {
+		if ( ! preg_match( '/^(.+?)\s*(\([^()]+\))$/u', trim( $step ), $parts ) ) { return ''; }
+		$items .= '<li><strong>' . esc_html( $parts[1] ) . '</strong> <span>' . esc_html( $parts[2] ) . '</span></li>';
+	}
+	return '<ol class="sd-course-steps" role="list">' . $items . '</ol>';
+}
+
 function vp_service_node( $node, $row ) {
 	$kind  = $node['kind'] ?? 'container';
 	$tag   = $node['tag'] ?? 'div';
@@ -114,7 +126,14 @@ function vp_service_node( $node, $row ) {
 		case 'text':
 		case 'rich':
 			if ( 'flow' === ( $node['format'] ?? '' ) ) { return vp_service_paragraphs( $value, $class ); }
+			if ( 'course-steps' === ( $node['format'] ?? '' ) ) {
+				$steps = vp_service_course_steps( $value );
+				if ( $steps ) { return $steps; }
+			}
 			$html = ( 'rich' === $kind || 'inline' === ( $node['format'] ?? '' ) ) ? vp_service_inline( $value ) : nl2br( esc_html( $value ), false );
+			if ( 'survey-responses' === ( $node['format'] ?? '' ) && isset( $row['survey_intro'] ) ) {
+				$html = preg_replace( '/^([^<\n]+:)(?=<br>)/u', '<strong>$1</strong>', $html );
+			}
 			if ( '' === trim( $html ) ) { return ''; }
 			if ( 'a' === $tag ) {
 				$url = vp_url( $row[ $node['url'] ] ?? '' );
@@ -194,6 +213,8 @@ function vp_service_node( $node, $row ) {
 				}
 			}
 			foreach ( $node['children'] ?? array() as $child ) { $html .= vp_service_node( $child, $row ); }
+			// Derived copy is not a separate field in the original import template.
+			if ( isset( $node['append'] ) ) { $html .= vp_service_node( $node['append'], $row ); }
 			if ( ! $html ) { return ''; }
 			if ( in_array( 'sd-gallery', explode( ' ', $class ), true ) ) {
 				$attrs .= ' data-gallery';
@@ -269,6 +290,14 @@ function vp_service_body( $id ) {
 			if ( $title ) { echo '<h2>' . esc_html( $title ) . '</h2>'; }
 			echo wp_kses_post( $row['editorial_copy'] ?? '' ) . '</section>';
 			continue;
+		}
+		if ( 'research_stats' === $name ) {
+			// A blank line separates the introduction from the responses in the saved textarea.
+			$copy = str_replace( array( "\r\n", "\r" ), "\n", trim( $row['description'] ?? '' ) );
+			$parts = preg_split( '/\n[ \t]*\n+/', $copy, 2 );
+			if ( 2 === count( $parts ) ) {
+				list( $row['survey_intro'], $row['description'] ) = $parts;
+			}
 		}
 		$template = vp_service_layout( $name );
 		if ( $template ) { echo vp_service_node( $template, $row ); }

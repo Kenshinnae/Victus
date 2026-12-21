@@ -1319,6 +1319,7 @@
               "key": "field_vps_23ac21e628f94",
               "name": "format",
               "label": "Delivery format",
+              "instructions": "For a three-step graphic, enter three stages with module ranges in parentheses, separated by →. Other formats display as plain text.",
               "type": "textarea",
               "rows": 2,
               "new_lines": ""
@@ -2773,8 +2774,9 @@
               "key": "field_vps_bdec6abd376c0",
               "name": "description",
               "label": "Survey source",
+              "instructions": "Leave a blank line after the introduction to place it above the statistics. The remaining lines appear below them.",
               "type": "textarea",
-              "rows": 2,
+              "rows": 7,
               "new_lines": ""
             }
           ]

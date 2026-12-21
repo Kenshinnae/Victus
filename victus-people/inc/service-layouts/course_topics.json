@@ -73,6 +73,7 @@
           "tag": "p",
           "class": "sd-text sd-full sd-type-16-400-125 sd-ink-232323",
           "kind": "text",
+          "format": "course-steps",
           "field": "format"
         }
       ]

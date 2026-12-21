@@ -13,6 +13,13 @@
             {
               "tag": "div",
               "class": "wp-block-group sd-column sd-full",
+              "presentation": "sd-gap-16",
+              "append": {
+                "tag": "p",
+                "class": "sd-text sd-full sd-type-16-400-125 sd-ink-ffffff sd-center sd-survey-intro",
+                "kind": "text",
+                "field": "survey_intro"
+              },
               "children": [
                 {
                   "tag": "h2",
@@ -81,6 +88,7 @@
           "tag": "p",
           "class": "sd-text sd-full sd-type-16-400-125 sd-ink-ffffff sd-center",
           "kind": "text",
+          "format": "survey-responses",
           "field": "description"
         }
       ]
