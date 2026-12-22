@@ -192,15 +192,14 @@
 			}
 		});
 		visit('#acf-group_vp_resource > .inside', list => mount(directFields(list), 'resource_item'));
+		visit('#acf-group_vp_service [data-key="field_vp_service_detail_accordion"] > .acf-accordion-content > .acf-fields', list => {
+			mount(directFields(list), 'service_detail');
+		});
 		visit('#acf-group_vp_service > .inside', list => {
-			const starts = [['detail_hide_hero', 'service_detail'], ['teaser', 'service_card']];
-			for (const [name, key] of starts) {
-				const first = list.querySelector(':scope > [data-name="' + name + '"]');
-				if (!first || prepared.has(first)) continue;
-				const fields = [];
-				for (let f = first; f?.matches('.acf-field:not(.acf-field-tab)'); f = f.nextElementSibling) { fields.push(f); f.dataset.vpTabField = '1'; }
-				mount(fields, key);
-			}
+			const first = list.querySelector(':scope > [data-name="teaser"]');
+			const fields = [];
+			for (let f = first; f?.matches('.acf-field:not(.acf-field-tab)'); f = f.nextElementSibling) { fields.push(f); f.dataset.vpTabField = '1'; }
+			mount(fields, 'service_card');
 		});
 		visit('.layout[data-layout$="faq"] .acf-row .acf-field', field => {
 			if (field.closest('.acf-clone')) return;

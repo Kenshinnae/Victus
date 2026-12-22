@@ -72,10 +72,11 @@ Deploy เฉพาะไฟล์ธีมผ่าน Git แก้ข้อ�
 ## Editing a service
 
 1. Open **Services → Add Service**, give it a title and choose **Start with a service design**. Select one of the five designs and click **Save Draft** to load its sections, or choose **Build my own sections** and click **Add section**.
-2. In **Page sections**, expand a row and edit its named fields. Use the Media Library to replace photos, drag gallery images to change their order, and use **Add question**, **Add masterclass**, or the relevant item button to extend a list.
+2. Under **Page sections**, open **Page hero** to edit the headline, introduction, photo and button. It stays at the top. Click **Shown** or **Hidden** to change its visibility while keeping the content.
+3. Expand any row below the hero to edit it. Use the Media Library to replace photos, drag gallery images to change their order, and use **Add question**, **Add masterclass**, or the relevant item button to extend a list.
    Gallery thumbnails open the full Media Library image. Set its **Alt Text** and optional **Caption** in Media.
-3. Drag a section by its header to change its position. Use **⋯ → Disable** to hide it and **Enable** to show it again. The duplicate and delete controls act on that section. Click **Save Draft** or **Update**, then **Preview** or **View Service**.
-4. **Service page hero** controls the opening title, introduction, media, button and visibility. **Homepage card** controls the teaser and button on Home. Use **Featured image** for the card photo and **Order** for its position on Home.
+   Drag these sections by their headers to reorder them. Use **Shown** or **Hidden** to change visibility. The duplicate and delete controls act on that section. Click **Save Draft** or **Update**, then **Preview** or **View Service**.
+4. The separate **Homepage card** tab controls the teaser and button on Home. Use **Featured image** for the card photo and **Order** for its position on Home.
 5. To feature a new published service in a menu, open **Appearance → Menus**, add it under **Our Service** in Header or add it to **Footer — Our Service**, then save the menu.
 
 Each question list opens one answer at a time. Select the open question again to close it. On ordinary WordPress pages, consecutive Details blocks form a group. You can also assign a group name in the block settings.

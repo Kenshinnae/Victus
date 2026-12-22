@@ -363,6 +363,7 @@
 		const values = control?.querySelector(':scope > .values');
 		if (!values || !builders.has(group) || control.classList.contains('vp-section-builder')) return;
 		control.classList.add('vp-section-builder');
+		if (group === 'service_sections') prepareServiceHero(field, control);
 		if (group === 'builder_sections' && acf.isGutenberg()) addPageTitle(field);
 		const model = acf.getField(jQuery(field));
 		const empty = control.querySelector(':scope > .no-value-message');
@@ -413,7 +414,10 @@
 		updateMoveButtons();
 		const toolbar = make('div', 'vp-editor-toolbar');
 		const preview = previewButton();
-		toolbar.append(make('span', '', 'Click Add section to choose a layout. Drag to reorder, click a thumbnail to preview, or click Shown to hide.'));
+		const instructions = group === 'service_sections'
+			? 'Page hero stays first. Drag other sections to reorder them. Click a thumbnail to preview or Shown to hide.'
+			: 'Click Add section to choose a layout. Drag to reorder, click a thumbnail to preview, or click Shown to hide.';
+		toolbar.append(make('span', '', instructions));
 		if (preview) toolbar.append(preview);
 		control.prepend(toolbar);
 		const announcement = make('span', 'screen-reader-text');
@@ -500,13 +504,100 @@
 		return box;
 	}
 
-	// Case stories have a fixed sequence. ACF accordions provide the editing panels
-	// and open the right panel on validation. The header uses the service editor controls.
+	// ACF owns the accordion and validation. The switch uses the original saved checkbox.
+	function prepareFixedPanel(panel, fields, key, number) {
+		const header = panel.querySelector(':scope > .acf-accordion-title');
+		const content = panel.querySelector(':scope > .acf-accordion-content');
+		const label = header.querySelector('label');
+		const title = label.textContent.trim();
+		panel.id = key.replace(/_/g, '-');
+		content.id = panel.id + '-fields';
+
+		const trigger = make('button', 'vp-case-toggle');
+		trigger.type = 'button';
+		trigger.setAttribute('aria-controls', content.id);
+		if (number) trigger.append(make('span', 'vp-case-number', String(number)));
+		const main = make('span', 'vp-case-caption');
+		const excerpt = make('span', 'vp-layout-summary');
+		main.append(make('span', '', title), excerpt);
+		trigger.append(main);
+		label.replaceWith(trigger);
+		const updateState = () => trigger.setAttribute('aria-expanded', String(panel.classList.contains('-open')));
+		new MutationObserver(updateState).observe(panel, {attributes: true, attributeFilter: ['class']});
+		updateState();
+		const isHero = key === 'service_detail';
+		const pageTitle = isHero && document.getElementById('title');
+		const updateSummary = () => {
+			excerpt.textContent = isHero
+				? fields.querySelector('[data-name="detail_heading"] textarea')?.value.trim() || pageTitle?.value || ''
+				: summary(panel, fields);
+		};
+		if (pageTitle) pageTitle.addEventListener('input', updateSummary);
+		fields.addEventListener('input', updateSummary);
+		updateSummary();
+
+		if (available.has(key)) {
+			const example = exampleButton(key, title);
+			example.addEventListener('click', event => {
+				event.stopPropagation();
+				openExample(key, title, example);
+			});
+			header.prepend(example);
+		}
+		const visible = fields.querySelector(isHero ? ':scope > [data-name="detail_hide_hero"]' : ':scope > [data-name="visible"]');
+		const checkbox = visible?.querySelector('input[type=checkbox]');
+		if (checkbox) {
+			const control = make('button', 'vp-layout-visibility');
+			control.type = 'button';
+			control.setAttribute('role', 'switch');
+			control.setAttribute('aria-label', 'Show on page: ' + title);
+			const sync = () => {
+				const shown = isHero ? !checkbox.checked : checkbox.checked;
+				control.setAttribute('aria-checked', String(shown));
+				control.textContent = shown ? 'Shown' : 'Hidden';
+			};
+			control.addEventListener('click', event => {
+				event.stopPropagation();
+				checkbox.click();
+			});
+			jQuery(checkbox).on('change.vpSection', sync);
+			header.append(control);
+			visible.hidden = true;
+			sync();
+		}
+		return {header, trigger};
+	}
+
+	// The hero belongs to the page outline, but is not a sortable or repeatable layout.
+	// Keep its original input names and place it outside ACF's .values list.
+	function prepareServiceHero(field, control) {
+		const panel = field.parentElement.querySelector(':scope > .acf-accordion[data-key="field_vp_service_detail_accordion"]');
+		if (!panel) return;
+		const fields = panel.querySelector(':scope > .acf-accordion-content > .acf-fields');
+		const {trigger} = prepareFixedPanel(panel, fields, 'service_detail');
+		const pin = () => {
+			if (control.contains(panel)) return;
+			const outline = make('div', 'vp-fixed-outline');
+			control.querySelector(':scope > .no-value-message, :scope > .values').before(outline);
+			outline.append(panel);
+		};
+		// If ACF restored the card tab, let it reveal the accordion before moving it.
+		if (panel.classList.contains('acf-hidden')) {
+			acf.addAction('show_field/key=field_vp_service_detail_accordion', pin);
+		} else {
+			pin();
+		}
+		control.addEventListener('click', event => {
+			const action = event.target.closest('.acf-fc-expand-all, .acf-fc-collapse-all');
+			if (action && action.matches('.acf-fc-expand-all') !== panel.classList.contains('-open')) trigger.click();
+		});
+	}
+
 	function prepareCaseEditor(box) {
 		if (box.classList.contains('vp-case-outline')) return;
 		const panels = Array.from(box.querySelectorAll(':scope > .inside > .acf-accordion'));
 		if (!panels.length) return;
-		box.classList.add('vp-case-outline');
+		box.classList.add('vp-case-outline', 'vp-fixed-outline');
 		const toolbar = make('div', 'vp-editor-toolbar');
 		toolbar.append(make('span', '', 'Open a section to edit its content. The template sets the order. Click Shown or Hidden to change visibility.'));
 		const preview = previewButton();
@@ -515,60 +606,11 @@
 
 		let number = 0;
 		for (const panel of panels) {
-			const header = panel.querySelector(':scope > .acf-accordion-title');
 			const content = panel.querySelector(':scope > .acf-accordion-content');
-			const label = header.querySelector('label');
-			const title = label.textContent.trim();
 			const group = content.querySelector(':scope > .acf-fields > .acf-field-group');
 			const fields = group ? group.querySelector(':scope > .acf-input > .acf-fields') : content.querySelector(':scope > .acf-fields');
 			const key = group?.dataset.name || 'case_directory';
-			panel.id = key.replace(/_/g, '-');
-			content.id = panel.id + '-fields';
-
-			const trigger = make('button', 'vp-case-toggle');
-			trigger.type = 'button';
-			trigger.setAttribute('aria-controls', content.id);
-			if (group) trigger.append(make('span', 'vp-case-number', String(++number)));
-			const main = make('span', 'vp-case-caption');
-			const excerpt = make('span', 'vp-layout-summary');
-			main.append(make('span', '', title), excerpt);
-			trigger.append(main);
-			label.replaceWith(trigger);
-			const updateState = () => trigger.setAttribute('aria-expanded', String(panel.classList.contains('-open')));
-			new MutationObserver(updateState).observe(panel, {attributes: true, attributeFilter: ['class']});
-			updateState();
-			const updateSummary = () => { excerpt.textContent = summary(panel, fields); };
-			fields.addEventListener('input', updateSummary);
-			updateSummary();
-
-			if (available.has(key)) {
-				const example = exampleButton(key, title);
-				example.addEventListener('click', event => {
-					event.stopPropagation();
-					openExample(key, title, example);
-				});
-				header.prepend(example);
-			}
-			const visible = fields.querySelector(':scope > [data-name="visible"]');
-			const checkbox = visible?.querySelector('input[type=checkbox]');
-			if (checkbox) {
-				const control = make('button', 'vp-layout-visibility');
-				control.type = 'button';
-				control.setAttribute('role', 'switch');
-				control.setAttribute('aria-label', 'Show on page: ' + title);
-				const sync = () => {
-					control.setAttribute('aria-checked', String(checkbox.checked));
-					control.textContent = checkbox.checked ? 'Shown' : 'Hidden';
-				};
-				control.addEventListener('click', event => {
-					event.stopPropagation();
-					checkbox.click();
-				});
-				jQuery(checkbox).on('change.vpCase', sync);
-				header.append(control);
-				visible.hidden = true;
-				sync();
-			}
+			const {header, trigger} = prepareFixedPanel(panel, fields, key, group ? ++number : 0);
 			header.addEventListener('click', () => {
 				const fragment = panel.classList.contains('-open') ? '' : '#' + panel.id;
 				history.replaceState(history.state, '', location.pathname + location.search + fragment);

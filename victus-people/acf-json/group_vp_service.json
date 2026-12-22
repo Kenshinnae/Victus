@@ -25,12 +25,108 @@
       "allow_null": 0
     },
     {
+      "key": "field_vp_service_detail_accordion",
+      "name": "",
+      "label": "Page hero",
+      "type": "accordion",
+      "open": 0,
+      "multi_expand": 1
+    },
+    {
+      "key": "field_vp_service_detail_hide_hero",
+      "name": "detail_hide_hero",
+      "label": "Hide the hero on this service",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "The title remains available to screen readers. Your hero content is kept for later."
+    },
+    {
+      "key": "field_vp_service_detail_eyebrow",
+      "name": "detail_eyebrow",
+      "label": "Section label",
+      "type": "text",
+      "default_value": "Our Service"
+    },
+    {
+      "key": "field_vp_service_detail_heading",
+      "name": "detail_heading",
+      "label": "Page headline",
+      "type": "textarea",
+      "rows": 2,
+      "instructions": "Leave empty to use the service title."
+    },
+    {
+      "key": "field_vp_service_detail_intro",
+      "name": "detail_intro",
+      "label": "Introduction",
+      "type": "textarea",
+      "rows": 5,
+      "instructions": "Separate paragraphs with a blank line."
+    },
+    {
+      "key": "field_vp_service_detail_spacious_intro",
+      "name": "detail_spacious_intro",
+      "label": "Extra space between introduction paragraphs",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0,
+      "instructions": "Adds a larger gap between paragraphs in the hero.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_intro",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ]
+    },
+    {
+      "key": "field_vp_service_detail_image",
+      "name": "detail_image",
+      "label": "Hero photo",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "instructions": "Leave empty to use the featured image."
+    },
+    {
+      "key": "field_vp_service_detail_cta_label",
+      "name": "detail_cta_label",
+      "label": "Hero button label",
+      "type": "text"
+    },
+    {
+      "key": "field_vp_service_detail_cta_url",
+      "name": "detail_cta_url",
+      "label": "Hero button destination",
+      "type": "text",
+      "instructions": "Enter the actual web address or #contact to reach the contact details. Leave an unassigned program or download link empty.",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_vp_service_detail_cta_label",
+            "operator": "!=empty",
+            "value": ""
+          }
+        ]
+      ]
+    },
+    {
+      "key": "field_vp_service_detail_end",
+      "name": "",
+      "label": "",
+      "type": "accordion",
+      "endpoint": 1
+    },
+    {
       "key": "field_vp_service_service_sections",
       "name": "service_sections",
       "label": "Page sections",
       "type": "flexible_content",
       "button_label": "Add section",
-      "instructions": "Drag sections into page order. Open a title to edit. Hidden sections keep their content.",
+      "instructions": "The page hero always comes first. Drag the other sections to reorder them.",
       "layouts": {
         "layout_vps_programme_steps": {
           "key": "layout_vps_programme_steps",
@@ -3339,148 +3435,6 @@
           ]
         }
       }
-    },
-    {
-      "key": "field_vp_service_detail_tab",
-      "name": "detail_tab",
-      "label": "Service page hero",
-      "type": "tab"
-    },
-    {
-      "key": "field_vp_service_detail_hide_hero",
-      "name": "detail_hide_hero",
-      "label": "Hide the hero on this service",
-      "type": "true_false",
-      "ui": 1,
-      "default_value": 0,
-      "instructions": "The title remains available to screen readers. Your hero content is kept for later."
-    },
-    {
-      "key": "field_vp_service_detail_eyebrow",
-      "name": "detail_eyebrow",
-      "label": "Section label",
-      "type": "text",
-      "default_value": "Our Service",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          }
-        ]
-      ]
-    },
-    {
-      "key": "field_vp_service_detail_heading",
-      "name": "detail_heading",
-      "label": "Page headline",
-      "type": "textarea",
-      "rows": 2,
-      "instructions": "Leave empty to use the service title.",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          }
-        ]
-      ]
-    },
-    {
-      "key": "field_vp_service_detail_intro",
-      "name": "detail_intro",
-      "label": "Introduction",
-      "type": "textarea",
-      "rows": 5,
-      "instructions": "Separate paragraphs with a blank line.",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          }
-        ]
-      ]
-    },
-    {
-      "key": "field_vp_service_detail_spacious_intro",
-      "name": "detail_spacious_intro",
-      "label": "Extra space between introduction paragraphs",
-      "type": "true_false",
-      "ui": 1,
-      "default_value": 0,
-      "instructions": "Adds a larger gap between paragraphs in the hero.",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          },
-          {
-            "field": "field_vp_service_detail_intro",
-            "operator": "!=empty",
-            "value": ""
-          }
-        ]
-      ]
-    },
-    {
-      "key": "field_vp_service_detail_image",
-      "name": "detail_image",
-      "label": "Hero photo",
-      "type": "image",
-      "return_format": "id",
-      "preview_size": "medium",
-      "instructions": "Leave empty to use the featured image.",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          }
-        ]
-      ]
-    },
-    {
-      "key": "field_vp_service_detail_cta_label",
-      "name": "detail_cta_label",
-      "label": "Hero button label",
-      "type": "text",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          }
-        ]
-      ]
-    },
-    {
-      "key": "field_vp_service_detail_cta_url",
-      "name": "detail_cta_url",
-      "label": "Hero button destination",
-      "type": "text",
-      "instructions": "Enter the actual web address or #contact to reach the contact details. Leave an unassigned program or download link empty.",
-      "conditional_logic": [
-        [
-          {
-            "field": "field_vp_service_detail_hide_hero",
-            "operator": "!=",
-            "value": "1"
-          },
-          {
-            "field": "field_vp_service_detail_cta_label",
-            "operator": "!=empty",
-            "value": ""
-          }
-        ]
-      ]
     },
     {
       "key": "field_vp_service_card_tab",
