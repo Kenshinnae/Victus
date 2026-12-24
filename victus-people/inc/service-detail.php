@@ -39,7 +39,7 @@ add_shortcode( 'vp_service_score', function () {
 	}
 	if ( ! is_numeric( $value ) ) { return ''; }
 	ob_start();
-	get_template_part( 'template-parts/score', null, array( 'value' => $value, 'class' => 'sd-score', 'label' => 'Client satisfaction' ) );
+	get_template_part( 'template-parts/score', null, array( 'value' => $value, 'class' => 'sd-score', 'label' => vp_ui( 'Client satisfaction' ) ) );
 	return ob_get_clean();
 } );
 

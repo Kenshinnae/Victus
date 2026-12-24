@@ -28,6 +28,7 @@ add_action( 'wp_loaded', function () {
 	}
 } );
 
+require_once __DIR__ . '/inc/languages.php';
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/page-components.php';
 require_once __DIR__ . '/inc/page-builder.php';

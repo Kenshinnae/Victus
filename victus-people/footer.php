@@ -1,11 +1,11 @@
 <footer class="footer" id="contact">
 	<div class="footer-rule"></div>
 	<div class="wrap footer-main">
-		<div class="footer-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Victus People home"><?php echo vp_photo( vp_field( 'footer_logo', 'option' ), 'medium' ) ?: esc_html( get_bloginfo( 'name' ) ); ?></a><p><?php echo nl2br( vp_text( 'footer_description', 'option' ) ); ?></p></div>
+		<div class="footer-brand"><a href="<?php echo esc_url( vp_language_home() ); ?>" aria-label="Victus People home"><?php echo vp_photo( vp_field( 'footer_logo', 'option' ), 'medium' ) ?: esc_html( get_bloginfo( 'name' ) ); ?></a><p><?php echo nl2br( vp_text( 'footer_description', 'option' ) ); ?></p></div>
 		<?php foreach ( array( 'explore' => 'Explore', 'services' => 'Our Service' ) as $location => $fallback ) : ?>
-			<nav aria-labelledby="footer-<?php echo esc_attr( $location ); ?>"><h2 id="footer-<?php echo esc_attr( $location ); ?>"><?php echo esc_html( vp_field( 'footer_' . $location . '_title', 'option' ) ?: $fallback ); ?></h2><?php vp_menu( $location ); ?></nav>
+			<nav aria-labelledby="footer-<?php echo esc_attr( $location ); ?>"><h2 id="footer-<?php echo esc_attr( $location ); ?>"><?php echo esc_html( vp_field( 'footer_' . $location . '_title', 'option' ) ?: vp_ui( $fallback ) ); ?></h2><?php vp_menu( $location ); ?></nav>
 		<?php endforeach; ?>
-		<div class="connect"><h2><?php echo esc_html( vp_field( 'footer_contact_title', 'option' ) ?: 'Let’s connect' ); ?></h2>
+		<div class="connect"><h2><?php echo esc_html( vp_field( 'footer_contact_title', 'option' ) ?: vp_ui( 'Let’s connect' ) ); ?></h2>
 			<?php if ( $email = vp_field( 'email', 'option' ) ) : ?><a href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo esc_html( $email ); ?></a><?php endif; ?>
 			<?php if ( $phone = vp_field( 'phone', 'option' ) ) : ?><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a><?php endif; ?>
 			<p><?php echo nl2br( vp_text( 'address', 'option' ) ); ?></p><?php vp_socials(); ?>

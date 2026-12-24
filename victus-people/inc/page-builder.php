@@ -81,7 +81,7 @@ function vp_render_builder( $rows ) {
 				$row['hero_first'] = get_the_title();
 			}
 		} elseif ( 'articles' === $part && ! $row['articles'] ) {
-			$row['articles'] = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'numberposts' => 6, 'fields' => 'ids' ) );
+			$row['articles'] = get_posts( array( 'suppress_filters' => false, 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'numberposts' => 6, 'fields' => 'ids' ) );
 		}
 		get_template_part( 'template-parts/' . $part, null, $row );
 	}

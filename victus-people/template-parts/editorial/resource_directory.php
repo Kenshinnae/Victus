@@ -10,7 +10,7 @@ $chosen = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? absint( wp_unsl
 $current = isset( $groups[ $chosen ] ) ? $chosen : $initial;
 ?>
 <section class="resource-directory panel soft" id="<?php echo esc_attr( $anchor ); ?>" data-category-key="<?php echo esc_attr( $key ); ?>" data-initial="<?php echo absint( $initial ); ?>"><div class="inner">
-	<h2><?php echo esc_html( $args['heading'] ?: 'Our Resources' ); ?></h2>
+	<h2><?php echo esc_html( $args['heading'] ?: vp_ui( 'Our Resources' ) ); ?></h2>
 	<?php if ( $groups ) : ?>
 	<nav class="resource-filters category-strip" aria-label="Filter resources by category">
 		<?php foreach ( $groups as $id => $group ) : ?>

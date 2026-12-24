@@ -7,7 +7,7 @@ if ( empty( $args['heading'] ) && empty( $args['accent'] ) && empty( $args['body
 </div><div class="closing-action">
 	<?php if ( ! empty( $args['body'] ) ) : ?><p><?php echo vp_case_lines( $args['body'] ); ?></p><?php endif; ?>
 	<?php if ( ! empty( $link['url'] ) ) { get_template_part( 'template-parts/cta', null, array(
-		'label' => $link['title'] ?: 'Learn more', 'url' => $link['url'], 'style' => 'orange', 'new_tab' => '_blank' === ( $link['target'] ?? '' ),
+		'label' => $link['title'] ?: vp_ui( 'Learn more' ), 'url' => $link['url'], 'style' => 'orange', 'new_tab' => '_blank' === ( $link['target'] ?? '' ),
 		'local_anchor' => is_page_template( 'template-victus-builder.php' ),
 	) ); } ?>
 </div></section>

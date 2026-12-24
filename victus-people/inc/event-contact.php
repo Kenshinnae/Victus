@@ -16,7 +16,7 @@ function vp_contact_permalink() {
 		$pages = get_posts( array( 'post_type' => 'page', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_wp_page_template', 'meta_value' => 'page-contact-us.php' ) );
 		$id = $pages[0] ?? 0;
 	}
-	return $id ? get_permalink( $id ) : '';
+	return $id ? get_permalink( vp_language_post( $id ) ) : '';
 }
 
 function vp_event_youtube_id( $url ) {

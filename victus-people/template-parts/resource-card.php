@@ -6,5 +6,5 @@ $id = $args['id'];
 	<p class="resource-category"><?php echo esc_html( $args['category'] ); ?></p>
 	<h3><?php get_template_part( 'template-parts/resource-request-link', null, array( 'id' => $id ) ); ?></h3>
 	<div class="resource-summary"><?php echo vp_resource_summary( $id ); ?></div>
-	<span class="button resource-download" aria-hidden="true"><?php echo esc_html( get_post_meta( $id, 'resource_button', true ) ?: 'Download' ); ?></span>
+	<span class="button resource-download" aria-hidden="true"><?php echo esc_html( get_post_meta( $id, 'resource_button', true ) ?: vp_ui( 'Download' ) ); ?></span>
 </article>

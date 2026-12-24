@@ -15,7 +15,7 @@ add_filter( 'enter_title_here', static function ( $placeholder, $post ) {
 }, 10, 2 );
 
 function vp_home_carousel_posts( $type, $selection ) {
-	$args = array( 'post_type' => $type, 'post_status' => 'publish', 'has_password' => false, 'numberposts' => -1, 'fields' => 'ids', 'orderby' => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ) );
+	$args = array( 'suppress_filters' => false, 'post_type' => $type, 'post_status' => 'publish', 'has_password' => false, 'numberposts' => -1, 'fields' => 'ids', 'orderby' => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ) );
 	if ( $selection ) {
 		$args['post__in'] = array_map( 'absint', $selection );
 		$args['orderby'] = 'post__in';
@@ -45,7 +45,7 @@ add_action( 'template_redirect', static function () {
 	if ( $review && 'testimonial' === $review->post_type && 'publish' === $review->post_status && '' === $review->post_password ) {
 		$home = (int) get_option( 'page_on_front' );
 		$anchor = $home && vp_home_section( 'home_reviews', $home ) ? '#testimonials' : '';
-		wp_safe_redirect( home_url( '/' ) . $anchor, 301 );
+		wp_safe_redirect( vp_language_home() . $anchor, 301 );
 		exit;
 	}
 }, 1 );

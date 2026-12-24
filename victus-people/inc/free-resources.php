@@ -36,7 +36,7 @@ function vp_resource_summary( $id ) {
 
 function vp_resource_groups() {
 	$items = get_posts( array(
-		'post_type' => 'vp_resource', 'post_status' => 'publish', 'has_password' => false,
+		'suppress_filters' => false, 'post_type' => 'vp_resource', 'post_status' => 'publish', 'has_password' => false,
 		'numberposts' => -1, 'orderby' => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ),
 	) );
 	$groups = array();

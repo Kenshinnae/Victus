@@ -59,7 +59,7 @@ add_filter( 'wpseo_schema_article', static function ( $data ) {
 // Include the actual directory page in the article and case study hierarchy.
 add_filter( 'wpseo_breadcrumb_links', static function ( $links ) {
 	if ( ! is_singular( array( 'post', 'case_study' ) ) || count( $links ) < 2 ) { return $links; }
-	$id = is_singular( 'post' ) ? vp_blog_page_id() : ( get_option( 'vp_starter_v1_ids', array() )['post:case-index'] ?? 0 );
+	$id = is_singular( 'post' ) ? vp_blog_page_id() : vp_language_post( get_option( 'vp_starter_v1_ids', array() )['post:case-index'] ?? 0 );
 	if ( ! $id || 'publish' !== get_post_status( $id ) || in_array( $id, array_column( $links, 'id' ) ) ) { return $links; }
 	array_splice( $links, 1, 0, array( array( 'id' => $id, 'text' => get_the_title( $id ), 'url' => get_permalink( $id ) ) ) );
 	return $links;

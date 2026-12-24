@@ -12,7 +12,7 @@ $image = get_post_thumbnail_id( $id );
 		<h2><?php if ( $accent ) : ?><em><?php echo esc_html( $accent ); ?></em> <?php endif; ?><?php echo esc_html( ltrim( substr( $title, strlen( $accent ) ) ) ); ?></h2>
 		<?php $summary = vp_resource_summary( $id ); if ( $summary ) : ?><div class="resource-description"><?php echo $summary; ?></div><?php endif; ?>
 		<?php if ( get_post_meta( $id, 'resource_inline_form', true ) ) {
-			get_template_part( 'template-parts/resource-request-form', null, array( 'id' => $id, 'label' => get_post_meta( $id, 'resource_button', true ) ?: 'Download' ) );
+			get_template_part( 'template-parts/resource-request-form', null, array( 'id' => $id, 'label' => get_post_meta( $id, 'resource_button', true ) ?: vp_ui( 'Download' ) ) );
 		} else {
 			get_template_part( 'template-parts/resource-request-link', null, array( 'id' => $id, 'button' => true ) );
 		} ?>

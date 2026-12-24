@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) || exit;
 
 function vp_starter_page_url( $key ) {
 	$ids = get_option( 'vp_starter_v1_ids', array() );
-	$id = $ids[ $key ] ?? 0;
+	$id = vp_language_post( $ids[ $key ] ?? 0 );
 	return $id && 'publish' === get_post_status( $id ) ? get_permalink( $id ) : '';
 }
 

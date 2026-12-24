@@ -30,7 +30,7 @@ add_action( 'acf/init', function () {
 
 function vp_blog_page_id() {
 	$manifest = get_option( 'vp_starter_v1_ids', array() );
-	return (int) ( get_option( 'page_for_posts' ) ?: ( $manifest['post:blog'] ?? 0 ) );
+	return (int) vp_language_post( get_option( 'page_for_posts' ) ?: ( $manifest['post:blog'] ?? 0 ) );
 }
 
 function vp_editorial_sections( $kind, $id ) {

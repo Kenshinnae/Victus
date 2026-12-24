@@ -14,7 +14,7 @@ get_header();
 	</header>
 	<?php echo vp_photo( $cover, 'full', array( 'class' => 'longform-cover', 'sizes' => '(min-width:1280px) 1140px, 92vw', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
 	<div class="longform-columns">
-		<nav class="post-toc" aria-label="Table of contents" hidden><h2>Table of Contents</h2><ol></ol></nav>
+		<nav class="post-toc" aria-label="<?php echo esc_attr( vp_ui( 'Table of Contents' ) ); ?>" hidden><h2><?php echo esc_html( vp_ui( 'Table of Contents' ) ); ?></h2><ol></ol></nav>
 		<div class="post-copy"><?php the_content(); wp_link_pages(); ?></div>
 	</div>
 	<?php if ( ! post_password_required() ) { get_template_part( 'template-parts/editorial/byline' ); } ?>

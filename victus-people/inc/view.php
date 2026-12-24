@@ -2,7 +2,14 @@
 defined( 'ABSPATH' ) || exit;
 
 function vp_field( $name, $id = false ) {
-	return function_exists( 'get_field' ) ? get_field( $name, $id ?: get_queried_object_id() ) : null;
+	$value = function_exists( 'get_field' ) ? get_field( $name, $id ?: get_queried_object_id() ) : null;
+	if ( 'option' === $id && is_string( $value ) && isset( vp_shared_labels()[ $name ] ) ) {
+		return vp_ui( $value );
+	}
+	if ( 'option' === $id && is_string( $value ) && ( 'header_cta_url' === $name || 0 === strpos( $name, 'resource_' ) ) ) {
+		return vp_language_option_url( $value );
+	}
+	return $value;
 }
 function vp_text( $key, $id = false ) {
 	return esc_html( (string) vp_field( $key, $id ) );
@@ -31,7 +38,7 @@ function vp_url( $url, $local_anchor = false ) {
 		return '';
 	}
 	if ( preg_match( '/^#form(?:-[0-9]+)?$/D', $url ) ) { return esc_url( $url ); }
-	return esc_url( ! $local_anchor && '#' === $url[0] && '#contact' !== $url && ! is_front_page() ? home_url( '/' ) . $url : $url );
+	return esc_url( ! $local_anchor && '#' === $url[0] && '#contact' !== $url && ! is_front_page() ? vp_language_home() . $url : $url );
 }
 function vp_button( $name, $style = 'orange', $id = false ) {
 	$url = vp_field( $name . '_url', $id );
@@ -51,7 +58,7 @@ function vp_heading( $row, $section ) {
 	echo '<h2>' . nl2br( esc_html( $row[ $section . '_title' ] ) ) . '</h2>';
 }
 function vp_posts( $type ) {
-	return get_posts( array( 'post_type' => $type, 'posts_per_page' => -1, 'post_status' => 'publish', 'orderby' => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ) ) );
+	return get_posts( array( 'suppress_filters' => false, 'post_type' => $type, 'posts_per_page' => -1, 'post_status' => 'publish', 'orderby' => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ) ) );
 }
 
 // Unpublished services are omitted from both service navigation locations.
@@ -134,7 +141,7 @@ function vp_social_destination( $value ) {
 }
 
 function vp_socials( $top = false ) {
-	$platforms = array( 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'mail' => 'Email', 'phone' => 'Phone', 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube' );
+	$platforms = array( 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'mail' => vp_ui( 'Email' ), 'phone' => vp_ui( 'Phone' ), 'linkedin' => 'LinkedIn', 'youtube' => 'YouTube' );
 	$location = $top ? 'header' : 'footer';
 	$new_tab = vp_field( 'social_new_tab', 'option' );
 	$icons = array();

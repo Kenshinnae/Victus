@@ -20,7 +20,7 @@ get_header();
 				<button class="resource-dialog-close" type="button" aria-label="Close">
 					<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
 				</button>
-				<p class="eyebrow">Free resource</p>
+				<p class="eyebrow"><?php echo esc_html( vp_ui( 'Free resource' ) ); ?></p>
 				<h2 id="resource-dialog-title">Get this resource</h2>
 			</div>
 			<?php get_template_part( 'template-parts/resource-request-form', null, array( 'id' => 0, 'label' => 'Download', 'dialog' => true ) ); ?>
